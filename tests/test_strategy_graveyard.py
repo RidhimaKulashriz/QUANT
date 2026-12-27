@@ -45,3 +45,12 @@ def test_known_duplicate_setting_is_disclosed_on_page():
     dups = {k for k in keys if keys.count(k) > 1}
     assert dups == {("engle_granger", 2.0, 4.0)}
     assert "logged twice" in (ROOT / "site" / "strategy_graveyard.html").read_text()
+
+
+def test_hub_links_only_to_pages_that_exist():
+    import re
+    hub = (ROOT / "site" / "scenes.html").read_text()
+    links = re.findall(r'href="([^"]+\.html)"', hub)
+    assert len(links) == 6
+    for href in links:
+        assert (ROOT / "site" / href).exists(), href
