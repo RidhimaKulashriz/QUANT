@@ -92,6 +92,7 @@ A label that asked whether the pair still passed the test was dropped. It fired 
   - Mutation check: a last-in-first-out bug is caught by the price-time test (exit 1).
   - NOT DONE in the engine: the hot path still allocates (std::map, std::deque); no cache-aligned ladder, no intrusive queues, no SPSC queue, no binary feed handler, no pre-trade risk or kill switch, no deterministic replay, no latency measurement (p50/p99/p99.9 not measured), no hardware counters, no fuzzing beyond the differential test, no WASM build.
   - Verilog top-of-book: NOT DONE (iverilog and verilator are not installed; no simulator to test against).
+- **Spectrum: DEFINED by the user as ALL THREE views (not built).** (1) Spread of luck: how results vary across random seeds and settings. (2) Spectral view: frequency content of each pair's spread (cycles and half-lives). (3) Sector spectrum: how pair results vary by sector. Each needs its own data and tests.
 - **A1 Hedge sizing (Distance, PCA, Copula): DONE** (tests, fix, study rerun, README and charts corrected).
   - Proof: `tests/test_hedge_sizing.py` (6 tests, failing before the fix); study rerun in `results/study.json`; old numbers in `results/before_hedge_fix/study.json`; README correction note and table; charts 01 to 05 regenerated.
   - Result: Distance Sharpe 0.85 -> 0.46, DSR 0.68 -> 0.38, random-timing p 0.0006 -> 0.032, PBO 0.15 -> 0.35. PCA Sharpe 0.10 -> -0.11. Copula 0.29 -> 0.04. Signals unchanged, so trade counts unchanged.
