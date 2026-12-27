@@ -7,7 +7,7 @@ Status: DRAFT. The thresholds and the primary candidate below are proposals. The
 - No rule, parameter or universe change while the test runs. Any change starts a new test with a new start date.
 
 ## 2. Earlier evidence, and why it is not a test
-- The locked 252-day holdout (`results/holdout_locked.json`) is VOID. It was run on buggy code. It is a regression check only. No performance from it is reported as evidence.
+- The locked 252-day holdout (`results/void/holdout_run1_VOID.json`) is VOID. It was run on buggy code. It is a regression check only. No performance from it is reported as evidence.
 - The development study (17 windows) was used to choose the candidate. Anything measured on it is in-sample.
 
 ## 3. Candidate and multiplicity

@@ -161,7 +161,7 @@ def main() -> None:
     print("SPA vs distance", spa, "PBO", pbo)
 
     # --- 5. Holdout: run ONCE ----------------------------------------------
-    lock = RESULTS / "holdout_locked.json"
+    lock = RESULTS / "void" / "holdout_run1_VOID.json"
     if lock.exists():
         print("Holdout already run. Result is in", lock, "- not re-running.")
         holdout = json.loads(lock.read_text())

@@ -75,6 +75,23 @@ We planted 15 true pairs, 15 fake pairs and 15 pairs that break at day 600, then
 - Faster setting (persistence 0.90): it flags 57% of true pairs and 66% of broken pairs before their break.
 - Detection delay is not reported as a finding: the test rarely flags pairs before the break, so the delay figure says little.
 
+### 7. Bond Fragility Score: does it beat the simple baselines? (SYNTHETIC, negative result)
+
+The score estimates the chance that a pair which is linked today breaks within 126 trading days. We fit it on the first part of the synthetic history and scored it on the later part. The baselines are the plain base rate and the cointegration p-value alone. We checked each part: break labels come from the planted break dates, features use past data only, and a pair-level bootstrap gives the confidence intervals.
+
+![Bond Fragility Score calibration](docs/charts/07_bfs_calibration.png)
+
+| Setting | Test breaks | Score (Brier) | Base rate | p-value only |
+|---|---|---|---|---|
+| Faster spreads (persistence 0.90) | 59 of 890 | 0.0617 | 0.062 | 0.0618 |
+| Default spreads (persistence 0.97) | 6 of 287 | 0.0233 | 0.0208 | 0.0207 |
+
+Lower is better. **The score does not clearly beat the baselines.** Under the faster setting it is level with the base rate: the 95% interval for its Brier advantage over the base rate runs from about −0.0006 to +0.0001, so the advantage is not distinguishable from zero. Under the default setting it is worse than the base rate. There are too few breaks in the default setting for a useful test.
+
+Two things we found on the way:
+- A label based on the test's own verdict (did the pair stop passing the test?) was wrong. It fired on pairs that never broke, because the test has low power on these spreads. We dropped it from fitting and kept it only as a check.
+- The planted-break label is the one used. It is only available in synthetic data. On real data no such label exists, so the score cannot be validated there yet.
+
 ## What surprised me
 
 - **The simplest method was the best one.** The distance method (match stocks by how closely their normalised prices track each other) beat the more elaborate methods: the Kalman filter, copulas, PCA and the Ornstein-Uhlenbeck bands. More machinery did not help here.
@@ -111,7 +128,7 @@ python -m jodicheck.data.fetch        # downloads prices into data_cache/ (git-i
 PYTHONPATH=src python -m jodicheck.study
 PYTHONPATH=src python -m jodicheck.health_test
 python scripts/make_charts.py          # draws the charts in docs/charts/ from saved results only
-PYTHONPATH=src pytest                  # 100 tests (2 skipped without the price database)
+PYTHONPATH=src pytest                  # 106 tests (2 skipped without the price database)
 python verify.py record_chain --key <key>   # checks the sealed record chain
 ```
 

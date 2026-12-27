@@ -29,6 +29,7 @@ class UniverseSpec:
     spread_sd: float = 0.02      # innovation sd of the spread
     beta: float = 1.0            # hedge ratio of the planted pairs
     seed: int = 0
+    random_breaks: bool = False  # if True, each broken pair breaks on its own random day in [0.3T, 0.8T]
 
 
 def generate(spec: UniverseSpec = UniverseSpec()) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -51,6 +52,8 @@ def generate(spec: UniverseSpec = UniverseSpec()) -> tuple[pd.DataFrame, pd.Data
         break_day = None
         if kind == "broken":
             break_day = spec.break_day
+            if spec.random_breaks:
+                break_day = int(rng.integers(int(0.3 * T), int(0.8 * T)))
             # After the break the spread is a random walk: the link is gone.
             for t in range(break_day, T):
                 spread[t] = spread[t - 1] + eps[t]
