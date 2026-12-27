@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TETHER: Constellation (SYNTHETIC)</title>
+<style>
+body{margin:0;background:#F5F7FB;color:#0A1128;font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.5}
+main{max-width:880px;margin:0 auto;padding:24px 16px}
+h1{font-family:'Space Grotesk',system-ui,sans-serif;font-size:28px;margin:8px 0}
+.tag{display:inline-block;font:600 12px 'IBM Plex Mono',monospace;border:1px solid #0A1128;padding:2px 8px;margin-right:6px}
+.takeaway{font-size:18px;margin:14px 0 20px}
+details{margin-top:16px;background:#fff;padding:10px 14px;border:1px solid #D8DEEA}
+summary{cursor:pointer;font-weight:600}
+code{font-family:'IBM Plex Mono',monospace;font-size:13px}
+a:focus,summary:focus{outline:3px solid #4C6FFF}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style></head><body><main>
+<span class="tag">SYNTHETIC</span><span class="tag">Known answers</span>
+<h1>Constellation: the planted pairs</h1>
+<p class="takeaway">Linked pairs are flagged about twice as often as fake pairs, but the test flags a severed pair no more often than a fake one, so it cannot see a pair that has stopped working.</p>
+<figure style="margin:0"><svg viewBox="0 0 760 360" width="100%" role="img" aria-labelledby="cons-title">
+<title id="cons-title">Each dot is one planted pair. Horizontal: share of days flagged as linked.</title>
+<line x1="190.0" y1="40" x2="190.0" y2="300" stroke="#D8DEEA"/>
+<text x="190.0" y="318" font-size="12" text-anchor="middle" fill="#0A1128" font-family="IBM Plex Mono, monospace">0%</text>
+<line x1="325.0" y1="40" x2="325.0" y2="300" stroke="#D8DEEA"/>
+<text x="325.0" y="318" font-size="12" text-anchor="middle" fill="#0A1128" font-family="IBM Plex Mono, monospace">25%</text>
+<line x1="460.0" y1="40" x2="460.0" y2="300" stroke="#D8DEEA"/>
+<text x="460.0" y="318" font-size="12" text-anchor="middle" fill="#0A1128" font-family="IBM Plex Mono, monospace">50%</text>
+<line x1="595.0" y1="40" x2="595.0" y2="300" stroke="#D8DEEA"/>
+<text x="595.0" y="318" font-size="12" text-anchor="middle" fill="#0A1128" font-family="IBM Plex Mono, monospace">75%</text>
+<line x1="730.0" y1="40" x2="730.0" y2="300" stroke="#D8DEEA"/>
+<text x="730.0" y="318" font-size="12" text-anchor="middle" fill="#0A1128" font-family="IBM Plex Mono, monospace">100%</text>
+<text x="178" y="87.3" font-size="13" text-anchor="end" fill="#0A1128" font-family="IBM Plex Sans, sans-serif">planted: linked</text>
+<circle cx="190.0" cy="72.3" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_00: flagged on 0% of days</title></circle>
+<circle cx="403.2" cy="81.1" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_01: flagged on 39% of days</title></circle>
+<circle cx="275.3" cy="89.9" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_02: flagged on 16% of days</title></circle>
+<circle cx="190.0" cy="74.5" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_03: flagged on 0% of days</title></circle>
+<circle cx="218.4" cy="83.3" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_04: flagged on 5% of days</title></circle>
+<circle cx="232.6" cy="92.1" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_05: flagged on 8% of days</title></circle>
+<circle cx="232.6" cy="76.7" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_06: flagged on 8% of days</title></circle>
+<circle cx="360.5" cy="85.5" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_07: flagged on 32% of days</title></circle>
+<circle cx="232.6" cy="94.3" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_08: flagged on 8% of days</title></circle>
+<circle cx="261.1" cy="78.9" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_09: flagged on 13% of days</title></circle>
+<circle cx="275.3" cy="87.7" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_10: flagged on 16% of days</title></circle>
+<circle cx="232.6" cy="72.3" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_11: flagged on 8% of days</title></circle>
+<circle cx="275.3" cy="81.1" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_12: flagged on 16% of days</title></circle>
+<circle cx="246.8" cy="89.9" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_13: flagged on 11% of days</title></circle>
+<circle cx="232.6" cy="74.5" r="5.5" fill="#4C6FFF" fill-opacity="0.85"><title>true_14: flagged on 8% of days</title></circle>
+<text x="178" y="174.0" font-size="13" text-anchor="end" fill="#0A1128" font-family="IBM Plex Sans, sans-serif">planted: linked, then severed</text>
+<circle cx="190.0" cy="159.0" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_15: flagged on 0% of days</title></circle>
+<circle cx="250.0" cy="167.8" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_16: flagged on 11% of days</title></circle>
+<circle cx="220.0" cy="176.6" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_17: flagged on 6% of days</title></circle>
+<circle cx="250.0" cy="161.2" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_18: flagged on 11% of days</title></circle>
+<circle cx="190.0" cy="170.0" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_19: flagged on 0% of days</title></circle>
+<circle cx="190.0" cy="178.8" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_20: flagged on 0% of days</title></circle>
+<circle cx="190.0" cy="163.4" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_21: flagged on 0% of days</title></circle>
+<circle cx="190.0" cy="172.2" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_22: flagged on 0% of days</title></circle>
+<circle cx="220.0" cy="181.0" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_23: flagged on 6% of days</title></circle>
+<circle cx="340.0" cy="165.6" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_24: flagged on 28% of days</title></circle>
+<circle cx="250.0" cy="174.4" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_25: flagged on 11% of days</title></circle>
+<circle cx="220.0" cy="159.0" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_26: flagged on 6% of days</title></circle>
+<circle cx="190.0" cy="167.8" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_27: flagged on 0% of days</title></circle>
+<circle cx="280.0" cy="176.6" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_28: flagged on 17% of days</title></circle>
+<circle cx="190.0" cy="161.2" r="5.5" fill="#FFB020" fill-opacity="0.85"><title>broken_29: flagged on 0% of days</title></circle>
+<text x="178" y="260.7" font-size="13" text-anchor="end" fill="#0A1128" font-family="IBM Plex Sans, sans-serif">planted: never linked</text>
+<circle cx="204.2" cy="245.7" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_00: flagged on 3% of days</title></circle>
+<circle cx="190.0" cy="254.5" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_01: flagged on 0% of days</title></circle>
+<circle cx="204.2" cy="263.3" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_02: flagged on 3% of days</title></circle>
+<circle cx="232.6" cy="247.9" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_03: flagged on 8% of days</title></circle>
+<circle cx="218.4" cy="256.7" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_04: flagged on 5% of days</title></circle>
+<circle cx="190.0" cy="265.5" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_05: flagged on 0% of days</title></circle>
+<circle cx="232.6" cy="250.1" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_06: flagged on 8% of days</title></circle>
+<circle cx="246.8" cy="258.9" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_07: flagged on 11% of days</title></circle>
+<circle cx="317.9" cy="267.7" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_08: flagged on 24% of days</title></circle>
+<circle cx="204.2" cy="252.3" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_09: flagged on 3% of days</title></circle>
+<circle cx="218.4" cy="261.1" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_10: flagged on 5% of days</title></circle>
+<circle cx="232.6" cy="245.7" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_11: flagged on 8% of days</title></circle>
+<circle cx="204.2" cy="254.5" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_12: flagged on 3% of days</title></circle>
+<circle cx="232.6" cy="263.3" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_13: flagged on 8% of days</title></circle>
+<circle cx="204.2" cy="247.9" r="5.5" fill="#8A93A6" fill-opacity="0.85"><title>fake_14: flagged on 3% of days</title></circle>
+<text x="460.0" y="346" font-size="13" text-anchor="middle" fill="#0A1128" font-family="IBM Plex Sans, sans-serif">share of evaluation days flagged as linked</text>
+</svg>
+<figcaption style="font-size:14px">Each dot is one planted pair. Colour: <span style="color:#4C6FFF">linked</span>,
+<span style="color:#FFB020">linked then severed</span>, <span style="color:#8A93A6">never linked</span>.
+Mean flag share: linked 0.12, severed 0.06, fake 0.06.
+Hover a dot for its pair name.</figcaption></figure>
+<details><summary>Show the maths</summary>
+<p>Flag: Engle-Granger cointegration test on the trailing 250 days, re-tested every 20 days, alpha 0.05.
+Share = flagged days divided by evaluation days. For a severed pair, days after the break are dropped.
+Universe: 15 linked, 15 severed, 15 fake pairs, 1,000 days, seed 0, spread persistence 0.97.</p>
+<p>Source: <code>scripts/build_constellation.py</code>, <code>results/tether_constellation.json</code>,
+<code>results/tether_flags_default_phi_0.97.csv</code>.</p></details>
+</main></body></html>

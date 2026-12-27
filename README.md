@@ -26,8 +26,8 @@ Two stocks that usually move together can drift apart. A "pair trade" bets that 
 
 | Question | Plain-language answer | Where to look |
 |---|---|---|
-| Does the result survive trading costs? | Only the distance method stays positive at the default cost, and even it falls as costs rise. | Chart 1 |
-| Is the result better than luck? | Only the distance method beats random timing (p ≈ 0.001). The others do not. | Charts 2 and 3 |
+| Does the result survive trading costs? | Only the distance method stays positive at the default cost (total return 12.5%), and it falls as costs rise. | Chart 1 |
+| Is the result better than luck? | Only the distance method beats random timing, and only at the 5% level (p ≈ 0.03, down from 0.001 before the hedge fix). The others do not. | Charts 2 and 3 |
 | Does a "Healthy" label predict which pairs keep working? | No. Healthy pairs survive at 9.8%, Broken pairs at 8.8%. The difference is noise. | Chart 4 |
 | Does the warning flag add information? | No. It warns on 90.9% of pairs, the same share that break anyway. Its lift is 1.000. | Chart 4 |
 
@@ -35,17 +35,29 @@ Two stocks that usually move together can drift apart. A "pair trade" bets that 
 
 ## Results
 
+> **Correction (hedge sizing fix).** Earlier numbers in this README were wrong. The distance method's hedge was about 1 for any pair, so pairs with very different prices were not hedged in dollars. Distance, PCA and Copula now size each leg in equal dollars at the last training close. Re-running the study moved the headline numbers: distance Sharpe fell from 0.85 to 0.46, and its deflated Sharpe from 0.68 to 0.38. The old and new numbers are side by side in `results/before_hedge_fix/` and `DECISIONS.md`. A later change moved the copula to log returns (see the last row of the table). That made the copula worse, not better. The trade counts did not change, because signals did not change.
+
+| Method (development period, REAL data) | Sharpe before fix | Sharpe after fix | Total return after fix (default cost) |
+|---|---|---|---|
+| Distance | 0.85 | 0.46 | 12.5% |
+| Engle-Granger | -0.26 | -0.26 | -9.9% |
+| Kalman hedge | -0.57 | -0.57 | -19.3% |
+| OU bands | 0.08 | 0.08 | 1.7% |
+| Copula (after the hedge fix) | 0.29 | 0.04 | 0.7% |
+| Copula (on returns, latest) | 0.04 | -0.31 | -7.6% |
+| PCA | 0.10 | -0.11 | -6.9% |
+
 ### 1. Costs: how much of the result is left after trading costs?
 
 ![Total return as costs rise](docs/charts/01_cost_sweep.png)
 
-Costs are applied as a multiple of the default. Every method is worse as costs rise. The distance method is the only one that stays clearly positive at the default cost (the development total return is 45%).
+Costs are applied as a multiple of the default. Every method is worse as costs rise. After the hedge fix the distance method is still the only one positive at the default cost, but the total return is 12.5%, not the 45% reported before the fix.
 
 ### 2. Risk-adjusted return, and the luck check
 
 ![Sharpe ratio by method](docs/charts/02_sharpe_by_method.png)
 
-The Sharpe ratio measures return for each unit of risk. The label "DSR" is the deflated Sharpe ratio: the chance that the result is real after correcting for the fact that we tried 15 settings. A DSR of 0.95 or more is the usual bar. The distance method reaches 0.68, which is **below** that bar. So the result is encouraging but not confirmed.
+The Sharpe ratio measures return for each unit of risk. The label "DSR" is the deflated Sharpe ratio: the chance that the result is real after correcting for the fact that we tried 15 settings. A DSR of 0.95 or more is the usual bar. After the fix the distance method reaches 0.37, which is **below** that bar. So the result is weaker than reported before, and not confirmed.
 
 ### 3. Random timing: could the same bets, at random dates, do as well?
 

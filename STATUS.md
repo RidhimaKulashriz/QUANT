@@ -34,10 +34,10 @@ Last updated: 2026-12-27. Branch `round-3-audit-fixes`.
 Source: `results/study.json`, `results/health_test.json`. Charts 01–05 in `docs/charts/`.
 
 - Universe: 51 stocks plus the NIFTY index column. VEDL excluded permanently (DECISIONS R3-10).
-- Distance method: Sharpe 0.85, DSR 0.68 (below the 0.95 bar), 61 trades, random-timing p = 0.001. It is the only method that beats random timing.
+- Distance method (after hedge fix): Sharpe 0.46, DSR 0.38 (below the 0.95 bar), 61 trades, random-timing p = 0.032. Before the fix: Sharpe 0.85, DSR 0.68, p = 0.0006. It is still the only method below 0.05 on random timing.
 - Other methods (dev Sharpe): Engle-Granger −0.26, Kalman −0.57, OU 0.08, copula 0.29, PCA 0.10. None beats random timing.
-- Costs: only the distance method stays positive at the default cost (total return 45%).
-- PBO 0.15 (252 combinations, 15 trials). SPA vs distance p = 0.98.
+- Costs: only the distance method stays positive at the default cost (total return 12.5% after the fix; 45% before).
+- PBO 0.35 after the fix (0.15 before), 252 combinations, 15 trials. SPA vs distance p = 0.974 after the fix (0.980 before). Simplified Hansen SPA, not the full studentised version (D33).
 - Health labels: no skill. Healthy minus Broken +1.0 point, p = 0.79. Warning lift 1.000, p = 0.85.
 
 ## Holdout
@@ -60,6 +60,54 @@ A label that asked whether the pair still passed the test was dropped. It fired 
 - `site/index.html`: the **Tether** scene as a static page. Two synthetic pairs (one holds, one breaks, with the break marked), the plain test's results, and the Bond Fragility Score verdict with its interval. Palette and fonts follow the brief. Labelled SYNTHETIC. No external resources.
 - Tests: `tests/test_site.py` checks that the page builds, loads nothing external, carries the palette and labels, and states the verdict.
 - **Not checked:** a visual screenshot (no browser is set up here), so overlaps and mobile layout are unverified.
+
+## Branch fix/hedge-sizing: task log
+
+- **A3 Copula on returns (user-chosen, "returns not prices"): DONE, RESULT NEGATIVE.**
+  - Bug: copula ranked price LEVELS against the training sample. Out-of-range test prices pinned to 0 or 1, so the signal went flat. Test `tests/test_copula_returns.py::test_copula_signal_does_not_saturate_outside_training_range` failed on the old code (std of signal = 0) and passes now.
+  - Fix: copula fit and ranked on log returns; mispricing index = cumulated gap (zero at end of training).
+  - Scale test: `test_copula_signal_built_from_returns_is_scale_free` passes.
+  - Full suite: 121 passed; lint clean.
+  - Study rerun (REAL data), copula only: Sharpe 0.04 -> -0.31; total return 0.7% -> -7.6%; trades 49 -> 60; random-timing p 0.48 -> 0.84; DSR 0.06 -> 0.005. Other methods unchanged; SPA p 0.974 -> 0.968; PBO 0.349 -> 0.313.
+  - Old study kept at results/before_copula_returns_study.json. The returns-based copula is not better. It is reported as is, and not tuned.
+  - PCA already used returns, so no change was needed there.
+- **TETHER Constellation scene (SYNTHETIC): DONE.** site/constellation.html; 45 planted pairs; flag share linked 0.125, severed 0.063, fake 0.060. Tests: tests/test_constellation.py (4 tests). Layout checked at 1280 and 390 px. Other eight scenes: NOT DONE.
+- **TETHER Luck Machine scene (REAL, development period only): DONE.** site/luck_machine.html; random-timing nulls (5,000 per method) vs real results; p recomputed from saved samples and matches study.json exactly. Tests: tests/test_luck_machine.py (4). Layout checked at 1280 and 390 px. Not corrected for the 15 settings tried; the deflated Sharpe is.
+- **TETHER Strategy Graveyard scene (REAL, development period only): DONE.** site/strategy_graveyard.html; all 15 logged trials. Takeaway computed from the log: 10 of 15 buried; Engle-Granger grid spans -0.50 to +0.28. Tests: tests/test_strategy_graveyard.py (5). Layout checked at 1280 and 390 px.
+  - DECIDED (R3-20): keep 15 trials. Removing the duplicate gives DSR 0.366 vs 0.374; conclusion unchanged. Closed.
+  - (Original note:) Engle-Granger at entry 2, stop 4 is logged twice (default run and grid). Distinct settings = 14. The deflated Sharpe still uses 15. Decision needed: fix the count (and rerun DSR) or keep 15 and disclose. Not changed here.
+- **TETHER Autopsy scene (SYNTHETIC): DONE.** site/autopsy.html; pair chosen by rule (broken pair with most pre-break flags): broken_24, flagged on 5 of 18 days before the break and 1 of 20 after. Tests: tests/test_autopsy.py (4). Layout checked at 1280 and 390 px. Scenes done: Constellation, Luck Machine, Strategy Graveyard, Autopsy (4 of 9). Not done: Tether (full), Parameter Terrain, Spectrum, Order Book City, Symbol Atlas.
+- **TETHER Parameter Terrain scene (REAL, development period only): DONE.** site/parameter_terrain.html; Engle-Granger entry x stop grid (3 x 3) from the logged trials; range -0.50 to +0.28, 3 of 9 positive. Tests: tests/test_parameter_terrain.py (3). Layout checked at 1280 and 390 px. The grid is a sensitivity check, not a search.
+  - Scene status: 5 of 9 signature scenes done (Constellation, Luck Machine, Parameter Terrain, Autopsy, Strategy Graveyard). Not done: Tether (full), Spectrum, Order Book City, Symbol Atlas.
+- **DATA QUALITY (systematic check of moves of 25% or more: DONE; smaller moves and level accuracy: NOT checked).** Source: `results/data_check_large_moves.csv`, all 50 stocks, from the study panel.
+  - 8 moves of 25% or more. All 8 match news reports, and none is a bad print found so far:
+    - 2017-10-25: BANKBARODA +31%, CANBK +39%, PNB +46%, SBIN +28%, UNIONBANK +34% (PSU bank rally after the recapitalisation announcement). Close-to-close figures differ from the intraday figures in the news (e.g. PNB +36% intraday).
+    - 2020-03-23: AXISBANK -28% (COVID crash; news reports -27% to -30% intraday).
+    - 2020-03-26: INDUSINDBK +45% (news: close 436.95 from 301.2).
+    - 2025-03-11: INDUSINDBK -27% (news: close 656.8, -27.06%, after the derivatives accounting disclosure).
+  - NOT CHECKED: moves below 25%; whether adjusted closes match quoted prices (UNIONBANK level differs: 19.17 cached vs about 22.65 quoted in May 2020; the drawdown magnitude is roughly consistent).
+  - Study impact: no bad print found among the large moves. The check is not a full audit.
+- **TETHER Symbol Atlas scene (REAL, development period only): BUILT, TESTED (5 tests), DATA CHECK OPEN.** site/symbol_atlas.html; 50 stocks (study universe, TMPV and VEDL excluded, index excluded), last 252 days removed. Survivorship caveat stated. Layout checked at 1280 px (after fixing an inverted drawdown axis). The takeaway includes the UNIONBANK -90% max drawdown; it is roughly consistent with quoted prices (see the data-quality item).
+  - Scene status: 6 of 9 signature scenes built. Not done: Tether (full), Spectrum (not defined in the brief), Order Book City (needs the C++ engine).
+- **C++ order book, correctness baseline: DONE (not the target design).** engine/include/book.hpp, engine/src/book.cpp, engine/tests/test_book.cpp, engine/run_tests.sh.
+  - Price-time priority, partial fills, cancels, input rejection. Differential test vs a brute-force reference (20 runs x 2,000 random ops, every fill and invariant checked).
+  - Build: g++ -std=c++20 with -Werror and AddressSanitizer + UndefinedBehaviorSanitizer. Result: all tests passed, exit 0.
+  - Mutation check: a last-in-first-out bug is caught by the price-time test (exit 1).
+  - NOT DONE in the engine: the hot path still allocates (std::map, std::deque); no cache-aligned ladder, no intrusive queues, no SPSC queue, no binary feed handler, no pre-trade risk or kill switch, no deterministic replay, no latency measurement (p50/p99/p99.9 not measured), no hardware counters, no fuzzing beyond the differential test, no WASM build.
+  - Verilog top-of-book: NOT DONE (iverilog and verilator are not installed; no simulator to test against).
+- **Spectrum: DEFINED by the user as ALL THREE views (not built).** (1) Spread of luck: how results vary across random seeds and settings. (2) Spectral view: frequency content of each pair's spread (cycles and half-lives). (3) Sector spectrum: how pair results vary by sector. Each needs its own data and tests.
+- **A1 Hedge sizing (Distance, PCA, Copula): DONE** (tests, fix, study rerun, README and charts corrected).
+  - Proof: `tests/test_hedge_sizing.py` (6 tests, failing before the fix); study rerun in `results/study.json`; old numbers in `results/before_hedge_fix/study.json`; README correction note and table; charts 01 to 05 regenerated.
+  - Result: Distance Sharpe 0.85 -> 0.46, DSR 0.68 -> 0.38, random-timing p 0.0006 -> 0.032, PBO 0.15 -> 0.35. PCA Sharpe 0.10 -> -0.11. Copula 0.29 -> 0.04. Signals unchanged, so trade counts unchanged.
+  - SPA re-derived by the study rerun: p = 0.974 after the fix (was 0.980). Simplified SPA, see D33.
+  - Previously (historical): PARTLY.
+  - Bug: Distance used a ratio of averages of normalised prices (about 1 for any pair), so pairs with very different prices were not hedged in dollars. Copula hard-coded hedge = 1. PCA used a return beta as a price-unit hedge.
+  - Test: `tests/test_hedge_sizing.py` uses stocks at Rs 10 and Rs 5000. Before the fix, 6 tests failed (Distance x2, Distance control, Copula x2, PCA).
+  - Fix: hedge = last training close ratio y/x (Distance, Copula); hedge = beta_returns * y/x (PCA, beta exposed in fit_info).
+  - Proof: 6 hedge tests pass; full suite 119 passed; ruff clean.
+  - NOT DONE yet: study rerun with old vs new numbers side by side; README and chart corrections for this change.
+- Remaining work from the brief: NOT DONE. The labels "A2 to D16" used in earlier replies were shorthand, not a written plan; no task list exists in the repo. Open items: copula and PCA on returns and sectors (exact requirement unclear, needs user confirmation); the universe and trade-count explanations; fresh-clone rerun; risk limits; research methods; C++ engine and WASM; Verilog top-of-book; remaining TETHER scenes and charts; screenshots; paper; DEFENCE.md; static site; CI on GitHub; Dockerfile.
+- Push: not pushed. The branch is local only. Pushing to main is not permitted by the rules of this request, and the token provided in chat was not used.
 
 ## TETHER: e-value alarm (SYNTHETIC; guarantee does not hold as implemented)
 

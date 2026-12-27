@@ -1,0 +1,321 @@
+{
+  "label": "SYNTHETIC",
+  "setting": "default_phi_0.97",
+  "points": [
+    {
+      "pair": "true_00",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.0,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_01",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.3947,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_02",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.1579,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_03",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.0,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_04",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.0526,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_05",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.0789,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_06",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.0789,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_07",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.3158,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_08",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.0789,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_09",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.1316,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_10",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.1579,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_11",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.0789,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_12",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.1579,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_13",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.1053,
+      "n_eval": 38
+    },
+    {
+      "pair": "true_14",
+      "kind": "true",
+      "break_day": NaN,
+      "flag_share": 0.0789,
+      "n_eval": 38
+    },
+    {
+      "pair": "broken_15",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.0,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_16",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.1111,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_17",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.0556,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_18",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.1111,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_19",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.0,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_20",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.0,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_21",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.0,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_22",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.0,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_23",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.0556,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_24",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.2778,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_25",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.1111,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_26",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.0556,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_27",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.0,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_28",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.1667,
+      "n_eval": 18
+    },
+    {
+      "pair": "broken_29",
+      "kind": "broken",
+      "break_day": 600.0,
+      "flag_share": 0.0,
+      "n_eval": 18
+    },
+    {
+      "pair": "fake_00",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0263,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_01",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_02",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0263,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_03",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0789,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_04",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0526,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_05",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_06",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0789,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_07",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.1053,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_08",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.2368,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_09",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0263,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_10",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0526,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_11",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0789,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_12",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0263,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_13",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0789,
+      "n_eval": 38
+    },
+    {
+      "pair": "fake_14",
+      "kind": "fake",
+      "break_day": NaN,
+      "flag_share": 0.0263,
+      "n_eval": 38
+    }
+  ]
+}

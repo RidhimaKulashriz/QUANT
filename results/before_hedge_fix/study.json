@@ -1,0 +1,743 @@
+{
+  "panel": {
+    "stocks": [
+      "AUROPHARMA",
+      "AXISBANK",
+      "BAJAJ-AUTO",
+      "BANKBARODA",
+      "BIOCON",
+      "BPCL",
+      "BRITANNIA",
+      "CANBK",
+      "CIPLA",
+      "COALINDIA",
+      "DABUR",
+      "DIVISLAB",
+      "DRREDDY",
+      "EICHERMOT",
+      "FEDERALBNK",
+      "GAIL",
+      "HCLTECH",
+      "HDFCBANK",
+      "HEROMOTOCO",
+      "HINDALCO",
+      "HINDUNILVR",
+      "ICICIBANK",
+      "INDIANB",
+      "INDUSINDBK",
+      "INFY",
+      "ITC",
+      "JSWSTEEL",
+      "KOTAKBANK",
+      "LUPIN",
+      "M&M",
+      "MARICO",
+      "MARUTI",
+      "NATIONALUM",
+      "NESTLEIND",
+      "NMDC",
+      "NTPC",
+      "ONGC",
+      "PNB",
+      "POWERGRID",
+      "RELIANCE",
+      "SAIL",
+      "SBIN",
+      "SUNPHARMA",
+      "TATACONSUM",
+      "TATASTEEL",
+      "TCS",
+      "TECHM",
+      "TVSMOTOR",
+      "UNIONBANK",
+      "WIPRO",
+      "^NSEI"
+    ],
+    "flagged_dropped": [
+      "TMPV",
+      "VEDL"
+    ],
+    "first": "2015-01-01",
+    "last": "2026-12-24",
+    "dev_windows": 17,
+    "holdout_windows": 2
+  },
+  "dev_summary": {
+    "distance": {
+      "return_ann": 0.04494341341116681,
+      "vol_ann": 0.0537025421899924,
+      "sharpe": 0.8453696005774931,
+      "sortino": 1.4330653536062692,
+      "max_drawdown": -0.05940049421425442,
+      "n_trades": 61,
+      "avg_holding_days": 30.80327868852459,
+      "turnover_ann": 2.4941176470588236,
+      "total_return": 0.4530768007849595,
+      "var_95": 0.0033195269725209095,
+      "es_95": 0.006809061724042755,
+      "beta_nifty": -0.1367809549072901
+    },
+    "engle_granger": {
+      "return_ann": -0.012231981563055938,
+      "vol_ann": 0.04404944732610174,
+      "sharpe": -0.25737658764718496,
+      "sortino": -0.35323071383697385,
+      "max_drawdown": -0.20749071056022395,
+      "n_trades": 62,
+      "avg_holding_days": 31.629032258064516,
+      "turnover_ann": 2.5411764705882356,
+      "total_return": -0.09932695524215374,
+      "var_95": 0.0033831564681734263,
+      "es_95": 0.00711865083820882,
+      "beta_nifty": 0.08220175123727656
+    },
+    "kalman": {
+      "return_ann": -0.024904159482500354,
+      "vol_ann": 0.042641325924822865,
+      "sharpe": -0.5700934887763733,
+      "sortino": -0.7655237410873144,
+      "max_drawdown": -0.22398782261259653,
+      "n_trades": 58,
+      "avg_holding_days": 30.74137931034483,
+      "turnover_ann": 2.3058823529411763,
+      "total_return": -0.19294695051533606,
+      "var_95": 0.0030316533363675667,
+      "es_95": 0.006729916000532288,
+      "beta_nifty": 0.08810859720168905
+    },
+    "ou_bertram": {
+      "return_ann": 0.0020035233676674036,
+      "vol_ann": 0.029206479944060566,
+      "sharpe": 0.08314252033472903,
+      "sortino": 0.11417243411146624,
+      "max_drawdown": -0.10239102073464224,
+      "n_trades": 81,
+      "avg_holding_days": 20.28395061728395,
+      "turnover_ann": 3.576470588235294,
+      "total_return": 0.017158455208260426,
+      "var_95": 0.002771787842047891,
+      "es_95": 0.004840812071186014,
+      "beta_nifty": 0.007450893320189904
+    },
+    "copula": {
+      "return_ann": 0.010808795205775823,
+      "vol_ann": 0.03963137710984195,
+      "sharpe": 0.29095409433409347,
+      "sortino": 0.4841660967061938,
+      "max_drawdown": -0.07978736402182063,
+      "n_trades": 49,
+      "avg_holding_days": 29.06122448979592,
+      "turnover_ann": 1.9764705882352942,
+      "total_return": 0.09568723763042142,
+      "var_95": 0.002703954961432059,
+      "es_95": 0.005169722118258729,
+      "beta_nifty": -0.06425875277550154
+    },
+    "pca": {
+      "return_ann": 0.0038386557588370174,
+      "vol_ann": 0.05411726720448326,
+      "sharpe": 0.09774981238999707,
+      "sortino": 0.1489361076597702,
+      "max_drawdown": -0.122655995854836,
+      "n_trades": 60,
+      "avg_holding_days": 32.61666666666667,
+      "turnover_ann": 2.51764705882353,
+      "total_return": 0.03310218805534859,
+      "var_95": 0.004538701241114778,
+      "es_95": 0.008245865985789667,
+      "beta_nifty": 0.05864197339311746
+    }
+  },
+  "dev_selected_pairs_per_window": {
+    "distance": [
+      {
+        "test_start": "2017-04-19 00:00:00",
+        "test_end": "2017-10-18 00:00:00",
+        "n_tested": 0,
+        "pairs": []
+      },
+      {
+        "test_start": "2017-10-19 00:00:00",
+        "test_end": "2018-04-23 00:00:00",
+        "n_tested": 3,
+        "pairs": [
+          [
+            "BPCL",
+            "POWERGRID",
+            0.0012,
+            8.9
+          ],
+          [
+            "DABUR",
+            "NESTLEIND",
+            0.0022,
+            11.8
+          ],
+          [
+            "BPCL",
+            "NTPC",
+            0.0028,
+            10.1
+          ]
+        ]
+      },
+      {
+        "test_start": "2018-04-24 00:00:00",
+        "test_end": "2018-10-25 00:00:00",
+        "n_tested": 0,
+        "pairs": []
+      },
+      {
+        "test_start": "2018-10-26 00:00:00",
+        "test_end": "2019-05-06 00:00:00",
+        "n_tested": 3,
+        "pairs": [
+          [
+            "AXISBANK",
+            "ICICIBANK",
+            0.001,
+            11.0
+          ],
+          [
+            "HINDALCO",
+            "TATASTEEL",
+            0.0017,
+            9.0
+          ],
+          [
+            "EICHERMOT",
+            "HEROMOTOCO",
+            0.0018,
+            10.1
+          ]
+        ]
+      },
+      {
+        "test_start": "2019-05-07 00:00:00",
+        "test_end": "2019-11-08 00:00:00",
+        "n_tested": 2,
+        "pairs": [
+          [
+            "CANBK",
+            "UNIONBANK",
+            0.0005,
+            9.2
+          ],
+          [
+            "CANBK",
+            "PNB",
+            0.0009,
+            9.0
+          ]
+        ]
+      },
+      {
+        "test_start": "2019-11-11 00:00:00",
+        "test_end": "2020-05-15 00:00:00",
+        "n_tested": 4,
+        "pairs": [
+          [
+            "INFY",
+            "TCS",
+            0.0007,
+            15.8
+          ],
+          [
+            "HINDALCO",
+            "NATIONALUM",
+            0.0011,
+            8.8
+          ],
+          [
+            "SAIL",
+            "TATASTEEL",
+            0.0026,
+            14.8
+          ],
+          [
+            "HINDALCO",
+            "SAIL",
+            0.0032,
+            13.7
+          ]
+        ]
+      },
+      {
+        "test_start": "2020-05-18 00:00:00",
+        "test_end": "2020-11-11 00:00:00",
+        "n_tested": 3,
+        "pairs": [
+          [
+            "INFY",
+            "TCS",
+            0.0011,
+            12.0
+          ],
+          [
+            "HINDUNILVR",
+            "NESTLEIND",
+            0.0015,
+            11.3
+          ],
+          [
+            "JSWSTEEL",
+            "NATIONALUM",
+            0.0029,
+            16.3
+          ]
+        ]
+      },
+      {
+        "test_start": "2020-11-12 00:00:00",
+        "test_end": "2021-05-19 00:00:00",
+        "n_tested": 9,
+        "pairs": [
+          [
+            "LUPIN",
+            "SUNPHARMA",
+            0.0,
+            12.5
+          ],
+          [
+            "BIOCON",
+            "SUNPHARMA",
+            0.0009,
+            13.8
+          ],
+          [
+            "HINDUNILVR",
+            "NESTLEIND",
+            0.0011,
+            10.9
+          ],
+          [
+            "HCLTECH",
+            "TCS",
+            0.0022,
+            10.0
+          ],
+          [
+            "BANKBARODA",
+            "CANBK",
+            0.0025,
+            13.5
+          ]
+        ]
+      },
+      {
+        "test_start": "2021-05-20 00:00:00",
+        "test_end": "2021-11-18 00:00:00",
+        "n_tested": 1,
+        "pairs": [
+          [
+            "NTPC",
+            "ONGC",
+            0.0002,
+            10.6
+          ]
+        ]
+      },
+      {
+        "test_start": "2021-11-22 00:00:00",
+        "test_end": "2022-05-24 00:00:00",
+        "n_tested": 0,
+        "pairs": []
+      },
+      {
+        "test_start": "2022-05-25 00:00:00",
+        "test_end": "2022-11-24 00:00:00",
+        "n_tested": 1,
+        "pairs": [
+          [
+            "INDIANB",
+            "SBIN",
+            0.0019,
+            9.1
+          ]
+        ]
+      },
+      {
+        "test_start": "2022-11-25 00:00:00",
+        "test_end": "2023-05-30 00:00:00",
+        "n_tested": 0,
+        "pairs": []
+      },
+      {
+        "test_start": "2023-05-31 00:00:00",
+        "test_end": "2023-12-01 00:00:00",
+        "n_tested": 0,
+        "pairs": []
+      },
+      {
+        "test_start": "2023-12-04 00:00:00",
+        "test_end": "2024-06-10 00:00:00",
+        "n_tested": 1,
+        "pairs": [
+          [
+            "CANBK",
+            "UNIONBANK",
+            0.0004,
+            13.7
+          ]
+        ]
+      },
+      {
+        "test_start": "2024-06-11 00:00:00",
+        "test_end": "2024-12-11 00:00:00",
+        "n_tested": 0,
+        "pairs": []
+      },
+      {
+        "test_start": "2024-12-12 00:00:00",
+        "test_end": "2025-06-16 00:00:00",
+        "n_tested": 0,
+        "pairs": []
+      },
+      {
+        "test_start": "2025-06-17 00:00:00",
+        "test_end": "2025-12-16 00:00:00",
+        "n_tested": 0,
+        "pairs": []
+      }
+    ]
+  },
+  "cost_sweep": {
+    "distance": {
+      "0.0": 0.4967665644847272,
+      "gross_sharpe": 0.9095261648509617,
+      "1.0": 0.4530768007849595,
+      "2.0": 0.4066895030302702,
+      "3.0": 0.3579435360543395
+    },
+    "engle_granger": {
+      "0.0": -0.07186877868443209,
+      "gross_sharpe": -0.17756004659650987,
+      "1.0": -0.09932695524215374,
+      "2.0": -0.12847877336532187,
+      "3.0": -0.15910758668336122
+    },
+    "kalman": {
+      "0.0": -0.1700172134672021,
+      "gross_sharpe": -0.49246559466978657,
+      "1.0": -0.19294695051533606,
+      "2.0": -0.21734545902170976,
+      "3.0": -0.24304173034273813
+    },
+    "ou_bertram": {
+      "0.0": 0.003687654552496644,
+      "gross_sharpe": 0.029437088494088947,
+      "1.0": 0.017158455208260426,
+      "2.0": -0.03737866831590464,
+      "3.0": -0.10735722881176213
+    },
+    "copula": {
+      "0.0": 0.12239383542748805,
+      "gross_sharpe": 0.3626268092371667,
+      "1.0": 0.09568723763042142,
+      "2.0": 0.06719358450799406,
+      "3.0": 0.0370842550716326
+    },
+    "pca": {
+      "0.0": 0.0609513392618779,
+      "gross_sharpe": 0.15566308448639754,
+      "1.0": 0.03310218805534859,
+      "2.0": 0.00319558591494018,
+      "3.0": -0.02854805216860523
+    }
+  },
+  "eg_grid_sharpe": {
+    "entry=1.5,stop=3.0": -0.3496890352099587,
+    "entry=1.5,stop=4.0": -0.4966113176963647,
+    "entry=1.5,stop=5.0": -0.4966113176963647,
+    "entry=2.0,stop=3.0": -0.274598029575781,
+    "entry=2.0,stop=4.0": -0.25737658764718496,
+    "entry=2.0,stop=5.0": -0.25737658764718496,
+    "entry=2.5,stop=3.0": 0.2814733062074212,
+    "entry=2.5,stop=4.0": 0.2318375728063095,
+    "entry=2.5,stop=5.0": 0.2318375728063095
+  },
+  "luck": {
+    "distance": {
+      "bootstrap": {
+        "sharpe_daily": 0.053253279263382185,
+        "sharpe_ann": 0.8453696005774932,
+        "ci_low_ann": 0.11596645030622964,
+        "ci_high_ann": 1.4468443791360253,
+        "n_paths": 1000,
+        "block": 21
+      },
+      "deflated_sharpe": {
+        "sharpe_daily": 0.053253279263382185,
+        "sr_benchmark_daily": 0.043848319848530874,
+        "n_trials": 15,
+        "dsr_probability": 0.6780575432443487,
+        "skew": 2.9627773304150335,
+        "kurtosis": 63.02965675500709,
+        "T": 2142
+      },
+      "random_timing": {
+        "observed_gross_pnl": 2.077684309568294,
+        "null_mean": 0.39845102165648855,
+        "p_value": 0.0005998800239952009,
+        "n_shifts": 5000
+      }
+    },
+    "engle_granger": {
+      "bootstrap": {
+        "sharpe_daily": -0.01621320105249691,
+        "sharpe_ann": -0.257376587647185,
+        "ci_low_ann": -0.8769675654670841,
+        "ci_high_ann": 0.44311775945141524,
+        "n_paths": 1000,
+        "block": 21
+      },
+      "deflated_sharpe": {
+        "sharpe_daily": -0.01621320105249691,
+        "sr_benchmark_daily": 0.043848319848530874,
+        "n_trials": 15,
+        "dsr_probability": 0.002764834285986823,
+        "skew": 0.05472259578306307,
+        "kurtosis": 38.68344677254607,
+        "T": 2142
+      },
+      "random_timing": {
+        "observed_gross_pnl": -0.33183331128277505,
+        "null_mean": -0.1900642257646575,
+        "p_value": 0.6122775444911018,
+        "n_shifts": 5000
+      }
+    },
+    "kalman": {
+      "bootstrap": {
+        "sharpe_daily": -0.035912514175225625,
+        "sharpe_ann": -0.5700934887763733,
+        "ci_low_ann": -1.0821430092265756,
+        "ci_high_ann": -0.012619322890218273,
+        "n_paths": 1000,
+        "block": 21
+      },
+      "deflated_sharpe": {
+        "sharpe_daily": -0.035912514175225625,
+        "sr_benchmark_daily": 0.043848319848530874,
+        "n_trials": 15,
+        "dsr_probability": 0.00014495062488613055,
+        "skew": 0.23530779079870118,
+        "kurtosis": 89.56318747846937,
+        "T": 2142
+      },
+      "random_timing": {
+        "observed_gross_pnl": -0.8930460461606812,
+        "null_mean": -0.2041262550527957,
+        "p_value": 0.9390121975604879,
+        "n_shifts": 5000
+      }
+    },
+    "ou_bertram": {
+      "bootstrap": {
+        "sharpe_daily": 0.005237486480495803,
+        "sharpe_ann": 0.08314252033472905,
+        "ci_low_ann": -0.4922291755948602,
+        "ci_high_ann": 0.7101516938079541,
+        "n_paths": 1000,
+        "block": 21
+      },
+      "deflated_sharpe": {
+        "sharpe_daily": 0.005237486480495803,
+        "sr_benchmark_daily": 0.043848319848530874,
+        "n_trials": 15,
+        "dsr_probability": 0.03734190525702548,
+        "skew": -0.8673418003794522,
+        "kurtosis": 19.764472982030846,
+        "T": 2142
+      },
+      "random_timing": {
+        "observed_gross_pnl": 0.30033491903823983,
+        "null_mean": 0.0722712330243246,
+        "p_value": 0.2705458908218356,
+        "n_shifts": 5000
+      }
+    },
+    "copula": {
+      "bootstrap": {
+        "sharpe_daily": 0.01832838515581044,
+        "sharpe_ann": 0.2909540943340935,
+        "ci_low_ann": -0.7184670355754967,
+        "ci_high_ann": 1.062661375518635,
+        "n_paths": 1000,
+        "block": 21
+      },
+      "deflated_sharpe": {
+        "sharpe_daily": 0.01832838515581044,
+        "sr_benchmark_daily": 0.043848319848530874,
+        "n_trials": 15,
+        "dsr_probability": 0.1108224241649296,
+        "skew": 4.008463681921375,
+        "kurtosis": 84.00448986222577,
+        "T": 2142
+      },
+      "random_timing": {
+        "observed_gross_pnl": 0.6104413713424985,
+        "null_mean": 0.46596969423355594,
+        "p_value": 0.4117176564687063,
+        "n_shifts": 5000
+      }
+    },
+    "pca": {
+      "bootstrap": {
+        "sharpe_daily": 0.006157659387789345,
+        "sharpe_ann": 0.09774981238999707,
+        "ci_low_ann": -0.5119014501217419,
+        "ci_high_ann": 0.6141028008731818,
+        "n_paths": 1000,
+        "block": 21
+      },
+      "deflated_sharpe": {
+        "sharpe_daily": 0.006157659387789345,
+        "sr_benchmark_daily": 0.043848319848530874,
+        "n_trials": 15,
+        "dsr_probability": 0.03986289319884503,
+        "skew": 1.5770561864747208,
+        "kurtosis": 28.790815145508322,
+        "T": 2142
+      },
+      "random_timing": {
+        "observed_gross_pnl": 0.35771732184905836,
+        "null_mean": -0.04410279532304404,
+        "p_value": 0.2725454909018196,
+        "n_shifts": 5000
+      }
+    }
+  },
+  "spa_vs_distance": {
+    "statistic": -1.4469289541548738,
+    "p_value": 0.98001998001998,
+    "n_boot": 1000,
+    "n_methods": 5
+  },
+  "pbo": {
+    "pbo": 0.14682539682539683,
+    "n_combinations": 252,
+    "median_logit": 1.466337068793427,
+    "n_trials": 15,
+    "n_splits": 10
+  },
+  "n_trials_logged": 15,
+  "holdout": {
+    "run_at_utc": "2026-12-27T08:57:39.372635+00:00",
+    "period": [
+      "2025-12-17",
+      "2026-12-24"
+    ],
+    "methods": {
+      "distance": {
+        "summary": {
+          "return_ann": -0.0016664260679608578,
+          "vol_ann": 0.027926810195067344,
+          "sharpe": -0.04580683159164347,
+          "sortino": -0.06252103521216344,
+          "max_drawdown": -0.02150716601217917,
+          "n_trades": 5,
+          "avg_holding_days": NaN,
+          "turnover_ann": NaN,
+          "total_return": -0.0016664260679608578,
+          "var_95": 0.0032859375043021357,
+          "es_95": 0.00473022957104498,
+          "beta_nifty": NaN
+        },
+        "total_cost": 0.0025364697021037557,
+        "net_return": -0.0016664260679608578
+      },
+      "engle_granger": {
+        "summary": {
+          "return_ann": -0.014205591313582233,
+          "vol_ann": 0.020814130326284947,
+          "sharpe": -0.6769995169897559,
+          "sortino": -0.8838842477144019,
+          "max_drawdown": -0.022548227905086704,
+          "n_trades": 5,
+          "avg_holding_days": NaN,
+          "turnover_ann": NaN,
+          "total_return": -0.014205591313582233,
+          "var_95": 0.002185924271026276,
+          "es_95": 0.0036145904300696266,
+          "beta_nifty": NaN
+        },
+        "total_cost": 0.0028159409626210405,
+        "net_return": -0.014205591313582233
+      },
+      "kalman": {
+        "summary": {
+          "return_ann": -0.003590095609048438,
+          "vol_ann": 0.02120109502777271,
+          "sharpe": -0.15907390573728147,
+          "sortino": -0.2128533841791818,
+          "max_drawdown": -0.021601080381396298,
+          "n_trades": 5,
+          "avg_holding_days": NaN,
+          "turnover_ann": NaN,
+          "total_return": -0.003590095609048438,
+          "var_95": 0.0022172183333017815,
+          "es_95": 0.003602172889015907,
+          "beta_nifty": NaN
+        },
+        "total_cost": 0.002803449763653317,
+        "net_return": -0.003590095609048438
+      },
+      "ou_bertram": {
+        "summary": {
+          "return_ann": -0.0062298106893383665,
+          "vol_ann": 0.010988337073211611,
+          "sharpe": -0.563244279288146,
+          "sortino": -0.8460752587365018,
+          "max_drawdown": -0.007565899080243743,
+          "n_trades": 10,
+          "avg_holding_days": NaN,
+          "turnover_ann": NaN,
+          "total_return": -0.0062298106893383665,
+          "var_95": 0.0011380992503747672,
+          "es_95": 0.001751339487492877,
+          "beta_nifty": NaN
+        },
+        "total_cost": 0.004663145812566516,
+        "net_return": -0.0062298106893383665
+      },
+      "copula": {
+        "summary": {
+          "return_ann": -0.012416252189330734,
+          "vol_ann": 0.028944136573813145,
+          "sharpe": -0.4172309098676723,
+          "sortino": -0.5766218319180465,
+          "max_drawdown": -0.03198811527245882,
+          "n_trades": 5,
+          "avg_holding_days": NaN,
+          "turnover_ann": NaN,
+          "total_return": -0.012416252189330734,
+          "var_95": 0.0037636197192313595,
+          "es_95": 0.004718983517682719,
+          "beta_nifty": NaN
+        },
+        "total_cost": 0.003041773563963757,
+        "net_return": -0.012416252189330734
+      },
+      "pca": {
+        "summary": {
+          "return_ann": 0.018230776619115208,
+          "vol_ann": 0.02293575860778277,
+          "sharpe": 0.7991490940106394,
+          "sortino": 1.1846417148016368,
+          "max_drawdown": -0.019464175096822967,
+          "n_trades": 4,
+          "avg_holding_days": NaN,
+          "turnover_ann": NaN,
+          "total_return": 0.018230776619115208,
+          "var_95": 0.0025923538717803674,
+          "es_95": 0.0036225031591297888,
+          "beta_nifty": NaN
+        },
+        "total_cost": 0.00179159833883765,
+        "net_return": 0.018230776619115208
+      }
+    },
+    "status": "void"
+  }
+}
