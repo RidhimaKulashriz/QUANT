@@ -86,6 +86,12 @@ A label that asked whether the pair still passed the test was dropped. It fired 
   - Study impact: no evidence of bad prints found so far. The check is partial, and it stays open until a systematic check is done.
 - **TETHER Symbol Atlas scene (REAL, development period only): BUILT, TESTED (5 tests), DATA CHECK OPEN.** site/symbol_atlas.html; 50 stocks (study universe, TMPV and VEDL excluded, index excluded), last 252 days removed. Survivorship caveat stated. Layout checked at 1280 px (after fixing an inverted drawdown axis). The takeaway includes the UNIONBANK -90% max drawdown; it is roughly consistent with quoted prices (see the data-quality item).
   - Scene status: 6 of 9 signature scenes built. Not done: Tether (full), Spectrum (not defined in the brief), Order Book City (needs the C++ engine).
+- **C++ order book, correctness baseline: DONE (not the target design).** engine/include/book.hpp, engine/src/book.cpp, engine/tests/test_book.cpp, engine/run_tests.sh.
+  - Price-time priority, partial fills, cancels, input rejection. Differential test vs a brute-force reference (20 runs x 2,000 random ops, every fill and invariant checked).
+  - Build: g++ -std=c++20 with -Werror and AddressSanitizer + UndefinedBehaviorSanitizer. Result: all tests passed, exit 0.
+  - Mutation check: a last-in-first-out bug is caught by the price-time test (exit 1).
+  - NOT DONE in the engine: the hot path still allocates (std::map, std::deque); no cache-aligned ladder, no intrusive queues, no SPSC queue, no binary feed handler, no pre-trade risk or kill switch, no deterministic replay, no latency measurement (p50/p99/p99.9 not measured), no hardware counters, no fuzzing beyond the differential test, no WASM build.
+  - Verilog top-of-book: NOT DONE (iverilog and verilator are not installed; no simulator to test against).
 - **A1 Hedge sizing (Distance, PCA, Copula): DONE** (tests, fix, study rerun, README and charts corrected).
   - Proof: `tests/test_hedge_sizing.py` (6 tests, failing before the fix); study rerun in `results/study.json`; old numbers in `results/before_hedge_fix/study.json`; README correction note and table; charts 01 to 05 regenerated.
   - Result: Distance Sharpe 0.85 -> 0.46, DSR 0.68 -> 0.38, random-timing p 0.0006 -> 0.032, PBO 0.15 -> 0.35. PCA Sharpe 0.10 -> -0.11. Copula 0.29 -> 0.04. Signals unchanged, so trade counts unchanged.
