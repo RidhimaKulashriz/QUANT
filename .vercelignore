@@ -1,0 +1,14 @@
+# The static site is built from site/ and results/ only. Keep Python app files out of
+# Vercel's build so app.py (Streamlit) is not treated as a serverless function.
+app.py
+src/
+engine/
+tests/
+scripts/
+data_cache/
+*.py
+requirements*.txt
+pyproject.toml
+ruff.toml
+Dockerfile
+.dockerignore

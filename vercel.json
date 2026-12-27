@@ -1,0 +1,5 @@
+{
+  "buildCommand": "mkdir -p public && cp -r site/. public/ && cp -r results public/results",
+  "outputDirectory": "public",
+  "installCommand": "true"
+}
