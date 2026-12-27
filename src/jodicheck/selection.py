@@ -85,13 +85,16 @@ def select_pairs(
                 cand.sector = sector
                 candidates.append(cand)
 
-    # Benjamini-Hochberg across all pairs that passed the hard filters, using the
-    # Engle-Granger p-value as the test statistic.
-    screened = [c for c in candidates if c.accepted]
-    pvals = [c.eg_p for c in screened]
-    rejected = benjamini_hochberg(pvals, s["bh_fdr"])
-    for c, ok in zip(screened, rejected, strict=True):
-        c.accepted = ok
-    accepted = [c for c in screened if c.accepted]
+    return accept_pairs(candidates, s["bh_fdr"])
+
+
+def accept_pairs(candidates: list[PairCandidate], fdr: float) -> list[PairCandidate]:
+    """Benjamini-Hochberg over EVERY pair tested, then keep those that also pass the filters.
+
+    The family of hypotheses is all candidate pairs, not only the survivors of the
+    hard filters. Filtering first would shrink the family and make the correction too lenient.
+    """
+    rejected = benjamini_hochberg([c.eg_p for c in candidates], fdr)
+    accepted = [c for c, ok in zip(candidates, rejected, strict=True) if ok and c.accepted]
     accepted.sort(key=lambda c: c.eg_p)
     return accepted

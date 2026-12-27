@@ -100,6 +100,7 @@ def main() -> None:
 
     # --- 1. Six methods, default settings, development period -----------
     dev = {}
+    null_samples: dict[str, object] = {}
     for name in METHODS:
         out = run_portfolio(panel, sector_of, cfg, name, cost, windows=dev_windows, selection_cache=cache)
         m = summary(out["returns"], market=market_ret(panel, out["returns"]), turnover=out["turnover"],
@@ -149,6 +150,7 @@ def main() -> None:
         boot = luck.block_bootstrap_sharpe_ci(r.values, n_paths=1000, block=cfg["luck"]["bootstrap_block_days"], seed=0)
         dsr = luck.deflated_sharpe(r.values, n_trials=n_trials, trial_sharpes=trial_sh)
         timing = luck.random_timing_pvalue(dev[n]["timing_inputs"], n_shifts=cfg["luck"]["random_timing_shifts"], seed=0)
+        null_samples[n] = timing.pop("null")
         luck_res[n] = {"bootstrap": boot, "deflated_sharpe": dsr, "random_timing": timing}
         print("luck", n, round(boot["sharpe_ann"], 3), "DSR", round(dsr["dsr_probability"], 3),
               "timing p", round(timing["p_value"], 4))
@@ -195,6 +197,11 @@ def main() -> None:
         "holdout": holdout,
     }
     (RESULTS / "study.json").write_text(json.dumps(out_json, indent=2, default=_jsonable))
+    # Series for the charts (chart script reads these; nothing is recomputed there).
+    pd.DataFrame({n: dev[n]["returns"] for n in names}).rename_axis("date").to_csv(RESULTS / "dev_returns.csv")
+    pd.DataFrame({"method": [m for m, v in null_samples.items() for _ in v],
+                  "null_gross_pnl": [x for v in null_samples.values() for x in np.asarray(v)]}
+                 ).to_csv(RESULTS / "timing_null.csv", index=False)
     print("wrote results/study.json")
 
 

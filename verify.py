@@ -78,12 +78,18 @@ def check(chain_dir: Path, key: str | None) -> list[tuple[str, bool, list[str]]]
 
 
 def head_check(chain_dir: Path) -> list[str]:
-    """Compare the public chain with public/head.json. Standalone: no package import."""
+    """Compare the public chain with public/head.json. Standalone: no package import.
+
+    An empty chain with a head is a failure. Records without a head are a failure too.
+    """
     head_path = chain_dir / "public" / "head.json"
+    chain_path = chain_dir / "public" / "chain.jsonl"
+    lines = []
+    if chain_path.exists():
+        lines = [json.loads(x) for x in chain_path.read_text().splitlines() if x.strip()]
     if not head_path.exists():
-        return ["head anchor is missing"]
+        return ["head anchor is missing; the chain cannot be checked against it"] if lines else []
     head = json.loads(head_path.read_text())
-    lines = [json.loads(x) for x in (chain_dir / "public" / "chain.jsonl").read_text().splitlines() if x.strip()]
     problems = []
     if len(lines) != head["count"]:
         problems.append(f"chain has {len(lines)} records, head anchor says {head['count']}")
@@ -100,10 +106,10 @@ def main() -> int:
     args = ap.parse_args()
     chain_dir = Path(args.chain_dir)
     results = check(chain_dir, args.key or None)
-    if not results:
+    head_problems = head_check(chain_dir)
+    if not results and not head_problems:
         print(f"No records found in {chain_dir}/public/chain.jsonl")
         return 0
-    head_problems = head_check(chain_dir)
     failed = 0
     if head_problems:
         failed += 1

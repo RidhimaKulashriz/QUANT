@@ -76,6 +76,11 @@ class _KalmanHedge:
             q = (q + q.T) / 2.0
             vals, vecs = np.linalg.eigh(q)
             self.Q = vecs @ np.diag(np.clip(vals, 1e-10, None)) @ vecs.T
+        # Keep the filtered state at the end of training, so the test window continues it.
+        # Before this fix the filter kept the OLS starting values.
+        xf, Pf, _, _, _, _ = self._filter(xs, ys)
+        self.x = xf[-1].copy()
+        self.P = Pf[-1].copy()
         return self
 
     def _filter(self, xs, ys):
@@ -116,7 +121,8 @@ class _KalmanHedge:
             C = Pf[t] @ Pp_inv
             xs[t] = xf[t] + C @ (xs[t + 1] - xp[t + 1])
             Ps[t] = Pf[t] + C @ (Ps[t + 1] - Pp[t + 1]) @ C.T
-            Pcross[t + 1] = Pf[t] @ C.T
+            # Lag-one smoothed covariance: Cov(x_{t+1}, x_t | all data) = Ps[t+1] @ C_t^T.
+            Pcross[t + 1] = Ps[t + 1] @ C.T
         return xs, Ps, Pcross
 
 

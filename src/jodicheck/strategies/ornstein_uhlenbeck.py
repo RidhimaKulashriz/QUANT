@@ -65,6 +65,15 @@ def _band_net_return(phi: float, L: float, cost: float, stop_mult: float, seed: 
 
 
 @lru_cache(maxsize=4096)
+def ou_cost_in_z(cost_fraction: float, notional: float, sigma_stat: float) -> float:
+    """Convert a cost given as a fraction of gross notional into z-units.
+
+    The band is chosen in z-units, but costs are a fraction of notional in price units.
+    A cost of c * notional in price units equals c * notional / sigma_stat in z-units.
+    """
+    return float(cost_fraction) * float(notional) / float(sigma_stat)
+
+
 def _choose_band_cached(phi_r: float, cost_r: float, seed: int) -> tuple:
     best = _choose_band_uncached(phi_r, cost_r, seed)
     return (best["L"], best["net"])
@@ -108,7 +117,7 @@ class OrnsteinUhlenbeckMethod(PairStrategy):
     ) -> StrategyResult:
         spread = test_y - self._hedge * test_x
         mu = self._ou["mu"]
-        sigma = self._ou["sigma"]
+        sigma = self._ou["sigma_stat"]
         if not np.isfinite(sigma) or sigma <= 0 or not np.isfinite(self._ou["theta"]):
             # Not mean-reverting on training data: emit a flat z so the engine
             # never trades (honest: no signal).
@@ -120,7 +129,8 @@ class OrnsteinUhlenbeckMethod(PairStrategy):
             )
         z = (spread - mu) / sigma
         # Choose the band net of the round-trip cost.
-        cost = max(cost_fraction, 1e-4)
+        notional = float(np.nanmean(np.abs(train_y.values) + abs(self._hedge) * np.abs(train_x.values)))
+        cost = max(ou_cost_in_z(cost_fraction, notional, sigma), 1e-4)
         band = _choose_band(self._ou["phi"], cost, seed=1)
         L = band["L"]
         return StrategyResult(
