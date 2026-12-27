@@ -7,7 +7,7 @@ const ENTRIES = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3], COSTS = [0, 10, 20,
 const cache = {}
 export const load = s => cache[s] ||= fetch('/api/prices?symbol=' + encodeURIComponent(s)).then(r => r.json()).then(j => new Map(j.days)).catch(() => { delete cache[s]; return null })
 const demo = (k, i) => { const a = 100 + i * .05 + 6 * Math.sin(i / 40 + k); return [a, a * .8 + 2.5 * Math.sin(i / 7 + k) + Math.sin(i / 3)] }
-async function evaluate(x, y, k, entry, bps) {
+export async function evaluate(x, y, k, entry, bps) {
   const [a, b] = await Promise.all([load(x), load(y)])
   let dates = a && b ? [...a.keys()].filter(d => b.has(d)) : [], real = dates.length >= 100
   const px = real ? dates.map(d => [a.get(d), b.get(d)]) : Array.from({ length: 500 }, (_, i) => demo(k, i))

@@ -14,16 +14,17 @@ export function run(text, entry, bps) {
   if (sd < 1e-9) return null
   const z = res.map(v => v / sd)
   let pos = 0, eq = 1, trades = 0
-  const curve = []
+  const curve = [], log = []
   for (let i = cut; i < p.length; i++) {
     if (i > cut) eq *= 1 + pos * (y[i] - y[i - 1] - beta * (x[i] - x[i - 1])) / (1 + Math.abs(beta))
     let next = pos
     if (!pos && Math.abs(z[i]) > entry && Math.abs(z[i]) < entry + 2) next = -Math.sign(z[i])
     else if (pos && (pos * z[i] >= 0 || Math.abs(z[i]) > entry + 2)) next = 0
-    if (next !== pos) { eq *= 1 - Math.abs(next - pos) * bps / 1e4; if (next) trades++; pos = next }
+    const before = eq
+    if (next !== pos) { eq *= 1 - Math.abs(next - pos) * bps / 1e4; if (next) trades++; log.push({ day: i - cut, pos: next, z: z[i], before, after: eq }); pos = next }
     curve.push(eq)
   }
-  return { z: z.slice(cut), curve, trades, pos, beta }
+  return { z: z.slice(cut), curve, trades, pos, beta, log, mx, my, sd }
 }
 export default function Lab() {
   const [text, set] = useState(sample), [entry, setE] = useState(2), [bps, setB] = useState(10)
