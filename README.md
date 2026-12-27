@@ -35,7 +35,7 @@ Two stocks that usually move together can drift apart. A "pair trade" bets that 
 
 ## Results
 
-> **Correction (hedge sizing fix).** Earlier numbers in this README were wrong. The distance method's hedge was about 1 for any pair, so pairs with very different prices were not hedged in dollars. Distance, PCA and Copula now size each leg in equal dollars at the last training close. Re-running the study moved the headline numbers: distance Sharpe fell from 0.85 to 0.46, and its deflated Sharpe from 0.68 to 0.38. The old and new numbers are side by side in `results/before_hedge_fix/` and `DECISIONS.md`. The trade counts did not change, because signals did not change.
+> **Correction (hedge sizing fix).** Earlier numbers in this README were wrong. The distance method's hedge was about 1 for any pair, so pairs with very different prices were not hedged in dollars. Distance, PCA and Copula now size each leg in equal dollars at the last training close. Re-running the study moved the headline numbers: distance Sharpe fell from 0.85 to 0.46, and its deflated Sharpe from 0.68 to 0.38. The old and new numbers are side by side in `results/before_hedge_fix/` and `DECISIONS.md`. A later change moved the copula to log returns (see the last row of the table). That made the copula worse, not better. The trade counts did not change, because signals did not change.
 
 | Method (development period, REAL data) | Sharpe before fix | Sharpe after fix | Total return after fix (default cost) |
 |---|---|---|---|
@@ -43,7 +43,8 @@ Two stocks that usually move together can drift apart. A "pair trade" bets that 
 | Engle-Granger | -0.26 | -0.26 | -9.9% |
 | Kalman hedge | -0.57 | -0.57 | -19.3% |
 | OU bands | 0.08 | 0.08 | 1.7% |
-| Copula | 0.29 | 0.04 | 0.7% |
+| Copula (after the hedge fix) | 0.29 | 0.04 | 0.7% |
+| Copula (on returns, latest) | 0.04 | -0.31 | -7.6% |
 | PCA | 0.10 | -0.11 | -6.9% |
 
 ### 1. Costs: how much of the result is left after trading costs?

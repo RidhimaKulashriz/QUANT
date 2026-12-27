@@ -63,6 +63,14 @@ A label that asked whether the pair still passed the test was dropped. It fired 
 
 ## Branch fix/hedge-sizing: task log
 
+- **A3 Copula on returns (user-chosen, "returns not prices"): DONE, RESULT NEGATIVE.**
+  - Bug: copula ranked price LEVELS against the training sample. Out-of-range test prices pinned to 0 or 1, so the signal went flat. Test `tests/test_copula_returns.py::test_copula_signal_does_not_saturate_outside_training_range` failed on the old code (std of signal = 0) and passes now.
+  - Fix: copula fit and ranked on log returns; mispricing index = cumulated gap (zero at end of training).
+  - Scale test: `test_copula_signal_built_from_returns_is_scale_free` passes.
+  - Full suite: 121 passed; lint clean.
+  - Study rerun (REAL data), copula only: Sharpe 0.04 -> -0.31; total return 0.7% -> -7.6%; trades 49 -> 60; random-timing p 0.48 -> 0.84; DSR 0.06 -> 0.005. Other methods unchanged; SPA p 0.974 -> 0.968; PBO 0.349 -> 0.313.
+  - Old study kept at results/before_copula_returns_study.json. The returns-based copula is not better. It is reported as is, and not tuned.
+  - PCA already used returns, so no change was needed there.
 - **A1 Hedge sizing (Distance, PCA, Copula): DONE** (tests, fix, study rerun, README and charts corrected).
   - Proof: `tests/test_hedge_sizing.py` (6 tests, failing before the fix); study rerun in `results/study.json`; old numbers in `results/before_hedge_fix/study.json`; README correction note and table; charts 01 to 05 regenerated.
   - Result: Distance Sharpe 0.85 -> 0.46, DSR 0.68 -> 0.38, random-timing p 0.0006 -> 0.032, PBO 0.15 -> 0.35. PCA Sharpe 0.10 -> -0.11. Copula 0.29 -> 0.04. Signals unchanged, so trade counts unchanged.

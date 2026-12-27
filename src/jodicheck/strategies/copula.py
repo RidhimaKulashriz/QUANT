@@ -23,6 +23,11 @@ def _ecdf_against(train: np.ndarray, new: np.ndarray) -> np.ndarray:
     return np.clip((ranks + 0.5) / (n + 1), 1e-6, 1 - 1e-6)
 
 
+def _log_returns(p: np.ndarray) -> np.ndarray:
+    p = np.asarray(p, dtype=float)
+    return np.diff(np.log(p))
+
+
 def _pseudo_obs(a: np.ndarray, b: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     n = len(a)
     u = (stats.rankdata(a) - 0.5) / n
@@ -127,7 +132,11 @@ class CopulaMethod(PairStrategy):
     name = "copula"
 
     def fit(self, train_x: pd.Series, train_y: pd.Series) -> CopulaMethod:
-        u, v = _pseudo_obs(train_x.values, train_y.values)
+        # Fit on LOG RETURNS (stationary). Price-level ranks drift out of the training
+        # range in the test window and saturate.
+        rx = _log_returns(train_x.values)
+        ry = _log_returns(train_y.values)
+        u, v = _pseudo_obs(rx, ry)
         tau = _kendall_tau(u, v)
         self._families = _fit_families(u, v, tau)
         self._best = min(self._families, key=lambda k: self._families[k]["aic"])
@@ -145,14 +154,20 @@ class CopulaMethod(PairStrategy):
         cost_fraction: float = 0.0,
         **kwargs: object,
     ) -> StrategyResult:
-        # Rank each test value against the TRAINING sample only. Ranking inside the
-        # test window would let future prices change today's rank (lookahead).
-        u = _ecdf_against(train_x.values, test_x.values)
-        v = _ecdf_against(train_y.values, test_y.values)
+        # Returns anchored at the last training close, so day 1 of the test window has a
+        # return. Each test return is ranked against the TRAINING returns only.
+        ax = np.concatenate([[train_x.values[-1]], test_x.values])
+        ay = np.concatenate([[train_y.values[-1]], test_y.values])
+        rtx = _log_returns(ax)
+        rty = _log_returns(ay)
+        u = _ecdf_against(_log_returns(train_x.values), rtx)
+        v = _ecdf_against(_log_returns(train_y.values), rty)
         # gap between observed v and copula-predicted v given u
         h = np.clip(_h_function(self._best, self._params, u, v), 1e-6, 1 - 1e-6)
         resid = v - h
-        spread = pd.Series(resid, index=test_x.index)
+        # Mispricing index: the cumulated gap, starting from zero at the end of training
+        # (a price-like path the z-score rule can use).
+        spread = pd.Series(np.cumsum(resid), index=test_x.index)
         # The copula signal is a rank gap (dimensionless), but the position is still two
         # legs. Size them in equal dollars at the last training close (known at entry).
         hedge = float(train_y.iloc[-1] / train_x.iloc[-1])
