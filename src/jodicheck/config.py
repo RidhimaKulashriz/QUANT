@@ -53,25 +53,6 @@ class Config:
     def record(self) -> dict[str, Any]:
         return self.raw["record"]
 
-    def sector_tickers(self) -> dict[str, list[str]]:
-        return dict(self.data["sectors"])
-
-    def all_tickers(self) -> list[str]:
-        out: list[str] = []
-        for tickers in self.data["sectors"].values():
-            out.extend(tickers)
-        # index
-        nifty = self.data.get("index", {}).get("nifty50")
-        if nifty:
-            out.append(nifty)
-        return out
-
-    def with_end_date(self, end: date) -> Config:
-        """Return a copy whose data end date is pinned (used by the 30-day block)."""
-        raw = yaml.safe_load(yaml.safe_dump(self.raw))
-        raw["data"]["end"] = end.isoformat()
-        return Config(raw=raw, path=self.path)
-
 
 def _resolve_end(end: str) -> str:
     if end in ("today", "now", "latest"):
@@ -93,7 +74,3 @@ def load_config(path: str | Path = DEFAULT_CONFIG_PATH) -> Config:
     return Config(raw=raw, path=path)
 
 
-def save_config(cfg: Config, path: str | Path) -> None:
-    path = Path(path)
-    with path.open("w", encoding="utf-8") as fh:
-        yaml.safe_dump(cfg.raw, fh, sort_keys=False)

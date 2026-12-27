@@ -92,9 +92,3 @@ def check_app_text(text: str) -> list[str]:
     return found
 
 
-def guard_app_text(text: str) -> str:
-    """Assert app text has no banned words; return it unchanged if clean."""
-    bad = check_app_text(text)
-    if bad:
-        raise ValueError(f"App copy contains banned advice words: {bad}")
-    return text

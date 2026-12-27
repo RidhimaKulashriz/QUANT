@@ -85,21 +85,3 @@ def breakeven_cost_fraction(
     return float(c_star)
 
 
-def capacity_estimate(
-    cost: CostModel, daily_edge: float, adv_per_stock: float
-) -> float:
-    """Rough capacity: notional at which impact eats half the daily edge.
-
-    This is an order-of-magnitude estimate, not a market simulator. Fill
-    ``adv_per_stock`` with the actual average daily value traded per stock.
-    """
-    if daily_edge <= 0:
-        return 0.0
-    # Solve impact_coef * sqrt(N/ADV) * N_per_stock*2 = 0.5*daily_edge, assuming
-    # notional split equally across both legs.
-    per_leg = daily_edge / 2.0
-    if cost.impact_coef <= 0:
-        return float("inf")
-    inner = (per_leg / cost.impact_coef) ** 2
-    notional_per_leg = inner * adv_per_stock
-    return float(notional_per_leg)

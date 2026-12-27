@@ -8,7 +8,6 @@ standard-normal innovations.
 from __future__ import annotations
 
 import numpy as np
-from scipy.optimize import minimize
 
 
 def _neg_loglik(params: np.ndarray, r: np.ndarray) -> float:
@@ -26,29 +25,6 @@ def _neg_loglik(params: np.ndarray, r: np.ndarray) -> float:
     return -ll
 
 
-def fit_garch11(returns: np.ndarray) -> dict:
-    r = np.asarray(returns, dtype=float)
-    r = r[~np.isnan(r)]
-    if len(r) < 10:
-        return {"omega": np.nan, "alpha": np.nan, "beta": np.nan, "ok": False}
-    # Uncond variance as a scale hint.
-    var = np.var(r)
-    x0 = np.array([0.05 * var, 0.08, 0.90])
-    res = minimize(
-        _neg_loglik, x0, args=(r,),
-        method="L-BFGS-B",
-        bounds=[(1e-8, None), (0, 0.5), (0, 0.99)],
-    )
-    omega, alpha, beta = res.x
-    return {
-        "omega": float(omega),
-        "alpha": float(alpha),
-        "beta": float(beta),
-        "ok": bool(res.success) and (alpha + beta < 0.999),
-        "uncond_var": float(omega / max(1.0 - alpha - beta, 1e-6)),
-    }
-
-
 def conditional_vol(returns: np.ndarray, params: dict) -> np.ndarray:
     """Return the GARCH(1,1) conditional standard deviation series."""
     r = np.asarray(returns, dtype=float)
@@ -62,15 +38,3 @@ def conditional_vol(returns: np.ndarray, params: dict) -> np.ndarray:
     return np.sqrt(sigma2)
 
 
-def vol_adjust_factor(returns: np.ndarray, params: dict) -> np.ndarray:
-    """Ratio of local GARCH vol to its long-run mean (clipped to [0.5, 3]).
-
-    Multiply a z threshold by this to make it volatility-aware: when the pair
-    is unusually noisy, require a bigger z before acting.
-    """
-    vol = conditional_vol(returns, params)
-    mean_vol = np.nanmean(vol)
-    if not np.isfinite(mean_vol) or mean_vol == 0:
-        return np.ones_like(vol)
-    factor = vol / mean_vol
-    return np.clip(factor, 0.5, 3.0)

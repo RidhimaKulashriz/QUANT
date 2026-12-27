@@ -37,10 +37,6 @@ def load():
     return study, health, bfs, fast, base, spec
 
 
-def esc(s: str) -> str:
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
 def build() -> None:
     study, health, bfs, fast, base, spec = load()
     dev = study["dev_summary"]

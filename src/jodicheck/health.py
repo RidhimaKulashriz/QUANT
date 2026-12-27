@@ -82,26 +82,3 @@ def health_label(x: pd.Series, y: pd.Series, lookback: int = 252, prior_gap: int
     return HealthResult(points, label_from_points(points), detail, expl)
 
 
-def cusum_breaks(spread: pd.Series, k: float = 0.5, h: float = 5.0, train_len: int = 252) -> pd.DatetimeIndex:
-    """Two-sided CUSUM on standardised gap changes after a training window.
-
-    The mean and sd come from the first ``train_len`` days only, so the test
-    does not peek. Returns the dates where the cumulative sum crosses ``h``.
-    """
-    s = spread.dropna()
-    if len(s) <= train_len + 5:
-        return pd.DatetimeIndex([])
-    mu = s.iloc[:train_len].mean()
-    sd = s.iloc[:train_len].std(ddof=1)
-    if not np.isfinite(sd) or sd == 0:
-        return pd.DatetimeIndex([])
-    z = ((s - mu) / sd).values
-    pos = neg = 0.0
-    hits = []
-    for i in range(train_len, len(z)):
-        pos = max(0.0, pos + z[i] - k)
-        neg = min(0.0, neg + z[i] + k)
-        if pos > h or neg < -h:
-            hits.append(s.index[i])
-            pos = neg = 0.0
-    return pd.DatetimeIndex(hits)
