@@ -1,0 +1,16 @@
+{
+  "status": "void",
+  "lock_file": "results/holdout_locked.json",
+  "run_at_utc": "2026-12-27T08:57:39Z (see lock file)",
+  "why": [
+    "The locked holdout was run once, using the code as it stood at that time.",
+    "Bug 1 (pair selection): the Benjamini-Hochberg step-up rule was wrong. Its extra condition meant that at most one pair per window could pass. The fixed rule lets every pair that meets the step-up test through, as the spec asks. So the holdout used different pairs from the spec.",
+    "Bug 2 (copula): ranks were computed inside the test window, so future prices could change today's rank. This is lookahead.",
+    "Bug 3 (PCA): principal components were re-estimated on the test window, so future returns entered the factors. This is lookahead.",
+    "Both lookahead bugs are fixed. Tests in tests/test_lookahead.py now pass for all six methods. The tests did not exist when the holdout was run."
+  ],
+  "consequence": "No holdout result from this lock file can be reported as a finding. The 252-day holdout is spent. The lock file is kept for transparency only.",
+  "what_would_be_valid": "A new holdout: the next 252 trading days after the code is frozen, checked through the sealed weekday record. The rules must not change during that period.",
+  "use": "Engineering and regression check only. Its numbers are not evidence and must not be reported as performance.",
+  "user_ruling_2026_12_27": "Mark void. Use only as a regression sanity check. Do not report performance. No OOS claim until a prospective test completes."
+}

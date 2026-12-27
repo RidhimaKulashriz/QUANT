@@ -1,0 +1,30 @@
+name: Reveal records older than 31 days
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reveal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Decrypt records older than 31 days
+        env:
+          JODICHECK_RECORD_KEY: ${{ secrets.JODICHECK_RECORD_KEY }}
+        run: PYTHONPATH=src python -m jodicheck.record.reveal
+      - name: Commit revealed records
+        run: |
+          git config user.name "jodicheck-record-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add record_chain/revealed || true
+          git commit -m "Reveal old records" || echo "nothing to commit"
+          git push

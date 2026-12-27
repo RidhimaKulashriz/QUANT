@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Data caches (downloaded prices) — not committed.
+data_cache/
+*.duckdb
+*.duckdb.wal
+
+# Secrets — never commit.
+*.key
+secrets/
+.env
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

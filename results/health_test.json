@@ -1,0 +1,38 @@
+{
+  "n_observations": 3857,
+  "forward_days": 126,
+  "step_days": 63,
+  "period_end_of_test": "2025-12-16",
+  "stay_rate_by_label": {
+    "Healthy": {
+      "rate": 0.09836065573770492,
+      "n": 61
+    },
+    "Weakening": {
+      "rate": 0.09163346613545817,
+      "n": 3263
+    },
+    "Broken": {
+      "rate": 0.08818011257035648,
+      "n": 533
+    }
+  },
+  "healthy_minus_broken": {
+    "difference": 0.010180543167348441,
+    "z": 0.2642141830550199,
+    "p_value_two_sided": 0.7916148827870826
+  },
+  "warning": {
+    "precision_break_given_warning": 0.9088514225500527,
+    "recall_warning_given_break": 0.9843081312410842,
+    "warnings": 3796,
+    "breaks": 3505,
+    "median_first_fail_day_among_true_warnings": 21.0,
+    "share_of_true_warnings_failing_by_day_21": 0.9078260869565218
+  },
+  "label_counts": {
+    "Weakening": 3263,
+    "Broken": 533,
+    "Healthy": 61
+  }
+}

@@ -1,0 +1,93 @@
+# JodiCheck configuration.
+# Edit freely. These are the RULES the sealed record version 1.0.0 is built on.
+# If you change the trading or selection rules, bump RULE_VERSION in
+# src/jodicheck/_metadata.py and start a new sealed-record chain.
+
+# ---- Data ---------------------------------------------------------------
+data:
+  # yfinance base tickers per sector. The loader appends ".NS".
+  # These are ILLUSTRATIVE liquid NSE names current as of late 2024.
+  # IMPORTANT: using today's list causes survivorship bias (delisted and
+  # merged stocks are missing). Verify and extend this list yourself.
+  start: "2015-01-01"
+  end: "today"            # replaced with the run date at load time (exclusive)
+  cache_db: "data_cache/prices.duckdb"
+  index:
+    nifty50: "^NSEI"          # Yahoo symbol for the Nifty 50 index
+  sectors:
+    private_banks: [HDFCBANK, ICICIBANK, KOTAKBANK, AXISBANK, INDUSINDBK, FEDERALBNK, IDFCFIRSTB]
+    public_banks:  [SBIN, PNB, BANKBARODA, CANBK, UNIONBANK, INDIANB]
+    it:            [INFY, TCS, WIPRO, HCLTECH, TECHM, LTM]        # LTIM renamed LTM, 2026-02-27 (LTI history continuous)
+    auto:          [MARUTI, "M&M", BAJAJ-AUTO, EICHERMOT, HEROMOTOCO, TVSMOTOR]  # TATAMOTORS pending: choose TMPV or TMCV
+    metals:        [TATASTEEL, JSWSTEEL, HINDALCO, SAIL, NATIONALUM, NMDC]  # VEDL: see manual_exclude
+    pharma:        [SUNPHARMA, DRREDDY, CIPLA, LUPIN, AUROPHARMA, DIVISLAB, BIOCON]
+    energy:        [RELIANCE, ONGC, NTPC, POWERGRID, COALINDIA, GAIL, BPCL]
+    fmcg:          [HINDUNILVR, ITC, NESTLEIND, BRITANNIA, DABUR, MARICO, TATACONSUM]
+  # Stocks removed on purpose, with the reason. Applied in study.load_study_panel.
+  manual_exclude:
+    VEDL: "1:1 demerger into four companies, ex-date 2026-04-30 (NSE circular 49/2026). The -64.9% move is a price reset, not a loss. No clean continuous series exists. Kept excluded permanently (user decision)."
+  # Data-quality rules (see src/jodicheck/data/checks.py).
+  max_missing_days_pct: 2.0     # exclude a stock with more missing days
+  max_forward_fill_days: 2      # never forward-fill more than this
+  extreme_move_pct: 30.0        # flag daily moves above this for checking
+
+# ---- Pair selection (inside each training window only) -------------------
+selection:
+  bh_fdr: 0.10                  # Benjamini-Hochberg false-discovery rate
+  half_life_min: 2              # trading days
+  half_life_max: 40             # trading days
+  adf_p_max: 0.05
+  kpss_p_min: 0.05              # KPSS null = stationary, so we want p > 0.05
+  eg_p_max: 0.05
+  johansen_trace_p_max: 0.05
+  require_positive_hedge: true
+
+# ---- Backtest / walk-forward --------------------------------------------
+backtest:
+  train_days: 504
+  test_days: 126
+  roll_days: 126
+  z_window_min: 20
+  z_window_max: 90
+  z_window_factor: 2.0          # z window = 2 * training half-life, clamped
+  z_entry: 2.0
+  z_exit: 0.0
+  z_stop: 4.0
+  time_stop_half_lives: 3.0
+  wait_after_stop_z: 2.0        # after a stop, wait until |z| < this
+  max_pairs: 5
+  max_pairs_per_stock: 2
+
+# ---- Costs (editable). Share prices stand in for futures; ignore basis. --
+costs:
+  brokerage_pct: 0.0003         # 0.03% per trade side (edit to your broker)
+  exchange_pct: 0.00002         # NSE turnover / exchange charges per side
+  stamp_duty_pct: 0.00015       # on buy side (equity delivery, approx)
+  gst_pct: 0.18                 # applied to (brokerage + exchange) per side
+  slippage_pct: 0.0005          # 0.05% per trade side (default)
+  stt_pct: 0.0005               # STT 0.05% on FUTURES SELLS only (edit if diff)
+  # Leave your own NSE lot size here; we do not guess it. 0 = "not set".
+  futures_lot_size: 0
+
+# ---- Risk ----------------------------------------------------------------
+risk:
+  vol_target_annual: 0.15       # volatility target for the whole book
+  max_per_stock_pct: 0.25
+  max_per_sector_pct: 0.50
+  drawdown_kill_switch_pct: 0.20
+  confidence: 0.95              # for VaR / ES
+  equal_risk: true
+
+# ---- Luck / robustness ---------------------------------------------------
+luck:
+  random_timing_shifts: 5000
+  block_bootstrap_paths: 1000
+  bootstrap_block_days: 21
+  cscv_splits: 10
+
+# ---- Sealed record -------------------------------------------------------
+record:
+  timezone: "Asia/Kolkata"
+  run_hour_ist: 19              # 7 pm IST weekdays
+  reveal_days: 31
+  key_secret_name: "JODICHECK_RECORD_KEY"

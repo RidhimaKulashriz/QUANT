@@ -1,0 +1,101 @@
+{
+  "source": "yfinance (live download, adjusted closes)",
+  "checksum_sha256": "96144faf4c3716ee99b087b1884b93f9383ac96cdf54d7717bdb985d16a80a48",
+  "n_tickers_requested": 53,
+  "n_tickers_kept": 51,
+  "rows": 150857,
+  "first_date": "2015-01-01",
+  "last_date": "2026-12-24",
+  "failed_downloads": [],
+  "excluded_missing_gt_limit": {
+    "IDFCFIRSTB": 7.099,
+    "LTM": 12.914
+  },
+  "extreme_moves_over_30pct": {
+    "INDUSINDBK": [
+      {
+        "date": "2020-03-26",
+        "ret_pct": 44.67
+      }
+    ],
+    "PNB": [
+      {
+        "date": "2017-10-25",
+        "ret_pct": 46.2
+      }
+    ],
+    "BANKBARODA": [
+      {
+        "date": "2017-10-25",
+        "ret_pct": 31.44
+      }
+    ],
+    "CANBK": [
+      {
+        "date": "2017-10-25",
+        "ret_pct": 38.73
+      }
+    ],
+    "UNIONBANK": [
+      {
+        "date": "2017-10-25",
+        "ret_pct": 34.17
+      }
+    ]
+  },
+  "possible_splits": {},
+  "survivorship_bias": "We use the list of stocks that are liquid TODAY. Stocks that were delisted, merged, or became illiquid since 2015 are missing. This survivorship bias makes past pairs look more stable than they were, so real results are likely weaker than backtests suggest.",
+  "sector_of": {
+    "HDFCBANK": "private_banks",
+    "ICICIBANK": "private_banks",
+    "KOTAKBANK": "private_banks",
+    "AXISBANK": "private_banks",
+    "INDUSINDBK": "private_banks",
+    "FEDERALBNK": "private_banks",
+    "SBIN": "public_banks",
+    "PNB": "public_banks",
+    "BANKBARODA": "public_banks",
+    "CANBK": "public_banks",
+    "UNIONBANK": "public_banks",
+    "INDIANB": "public_banks",
+    "INFY": "it",
+    "TCS": "it",
+    "WIPRO": "it",
+    "HCLTECH": "it",
+    "TECHM": "it",
+    "MARUTI": "auto",
+    "M&M": "auto",
+    "BAJAJ-AUTO": "auto",
+    "EICHERMOT": "auto",
+    "HEROMOTOCO": "auto",
+    "TVSMOTOR": "auto",
+    "TATASTEEL": "metals",
+    "JSWSTEEL": "metals",
+    "HINDALCO": "metals",
+    "SAIL": "metals",
+    "NATIONALUM": "metals",
+    "NMDC": "metals",
+    "SUNPHARMA": "pharma",
+    "DRREDDY": "pharma",
+    "CIPLA": "pharma",
+    "LUPIN": "pharma",
+    "AUROPHARMA": "pharma",
+    "DIVISLAB": "pharma",
+    "BIOCON": "pharma",
+    "RELIANCE": "energy",
+    "ONGC": "energy",
+    "NTPC": "energy",
+    "POWERGRID": "energy",
+    "COALINDIA": "energy",
+    "GAIL": "energy",
+    "BPCL": "energy",
+    "HINDUNILVR": "fmcg",
+    "ITC": "fmcg",
+    "NESTLEIND": "fmcg",
+    "BRITANNIA": "fmcg",
+    "DABUR": "fmcg",
+    "MARICO": "fmcg",
+    "TATACONSUM": "fmcg",
+    "^NSEI": "index"
+  }
+}

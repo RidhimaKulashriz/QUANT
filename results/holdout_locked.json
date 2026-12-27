@@ -1,0 +1,117 @@
+{
+  "run_at_utc": "2026-12-27T08:57:39.372635+00:00",
+  "period": [
+    "2025-12-17",
+    "2026-12-24"
+  ],
+  "methods": {
+    "distance": {
+      "summary": {
+        "return_ann": -0.0016664260679608578,
+        "vol_ann": 0.027926810195067344,
+        "sharpe": -0.04580683159164347,
+        "sortino": -0.06252103521216344,
+        "max_drawdown": -0.02150716601217917,
+        "n_trades": 5,
+        "avg_holding_days": NaN,
+        "turnover_ann": NaN,
+        "total_return": -0.0016664260679608578,
+        "var_95": 0.0032859375043021357,
+        "es_95": 0.00473022957104498,
+        "beta_nifty": NaN
+      },
+      "total_cost": 0.0025364697021037557,
+      "net_return": -0.0016664260679608578
+    },
+    "engle_granger": {
+      "summary": {
+        "return_ann": -0.014205591313582233,
+        "vol_ann": 0.020814130326284947,
+        "sharpe": -0.6769995169897559,
+        "sortino": -0.8838842477144019,
+        "max_drawdown": -0.022548227905086704,
+        "n_trades": 5,
+        "avg_holding_days": NaN,
+        "turnover_ann": NaN,
+        "total_return": -0.014205591313582233,
+        "var_95": 0.002185924271026276,
+        "es_95": 0.0036145904300696266,
+        "beta_nifty": NaN
+      },
+      "total_cost": 0.0028159409626210405,
+      "net_return": -0.014205591313582233
+    },
+    "kalman": {
+      "summary": {
+        "return_ann": -0.003590095609048438,
+        "vol_ann": 0.02120109502777271,
+        "sharpe": -0.15907390573728147,
+        "sortino": -0.2128533841791818,
+        "max_drawdown": -0.021601080381396298,
+        "n_trades": 5,
+        "avg_holding_days": NaN,
+        "turnover_ann": NaN,
+        "total_return": -0.003590095609048438,
+        "var_95": 0.0022172183333017815,
+        "es_95": 0.003602172889015907,
+        "beta_nifty": NaN
+      },
+      "total_cost": 0.002803449763653317,
+      "net_return": -0.003590095609048438
+    },
+    "ou_bertram": {
+      "summary": {
+        "return_ann": -0.0062298106893383665,
+        "vol_ann": 0.010988337073211611,
+        "sharpe": -0.563244279288146,
+        "sortino": -0.8460752587365018,
+        "max_drawdown": -0.007565899080243743,
+        "n_trades": 10,
+        "avg_holding_days": NaN,
+        "turnover_ann": NaN,
+        "total_return": -0.0062298106893383665,
+        "var_95": 0.0011380992503747672,
+        "es_95": 0.001751339487492877,
+        "beta_nifty": NaN
+      },
+      "total_cost": 0.004663145812566516,
+      "net_return": -0.0062298106893383665
+    },
+    "copula": {
+      "summary": {
+        "return_ann": -0.012416252189330734,
+        "vol_ann": 0.028944136573813145,
+        "sharpe": -0.4172309098676723,
+        "sortino": -0.5766218319180465,
+        "max_drawdown": -0.03198811527245882,
+        "n_trades": 5,
+        "avg_holding_days": NaN,
+        "turnover_ann": NaN,
+        "total_return": -0.012416252189330734,
+        "var_95": 0.0037636197192313595,
+        "es_95": 0.004718983517682719,
+        "beta_nifty": NaN
+      },
+      "total_cost": 0.003041773563963757,
+      "net_return": -0.012416252189330734
+    },
+    "pca": {
+      "summary": {
+        "return_ann": 0.018230776619115208,
+        "vol_ann": 0.02293575860778277,
+        "sharpe": 0.7991490940106394,
+        "sortino": 1.1846417148016368,
+        "max_drawdown": -0.019464175096822967,
+        "n_trades": 4,
+        "avg_holding_days": NaN,
+        "turnover_ann": NaN,
+        "total_return": 0.018230776619115208,
+        "var_95": 0.0025923538717803674,
+        "es_95": 0.0036225031591297888,
+        "beta_nifty": NaN
+      },
+      "total_cost": 0.00179159833883765,
+      "net_return": 0.018230776619115208
+    }
+  }
+}
