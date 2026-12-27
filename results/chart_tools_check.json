@@ -37,6 +37,15 @@
       "errors": []
     },
     {
+      "page": "luck_machine_3d.html",
+      "svg_charts": 1,
+      "toolbars": 1,
+      "zoom_changes_view": true,
+      "reset_restores_view": true,
+      "png_bytes": 43680,
+      "errors": []
+    },
+    {
       "page": "order_book_city.html",
       "svg_charts": 1,
       "toolbars": 1,
