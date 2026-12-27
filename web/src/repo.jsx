@@ -5,13 +5,14 @@ const docs = import.meta.glob(['../../*.md', '../../docs/*.md', '../../results/*
 const pdf = import.meta.glob('../../docs/paper/*.pdf', { query: '?url', import: 'default', eager: true })
 const short = f => f.replace('../../', '')
 const lines = t => t.split('\n').length
-const paths = Object.keys(code)
+export const paths = Object.keys(code)
 const total = paths.reduce((s, f) => s + lines(code[f]), 0)
 const groups = [['Python research package', 'src/'], ['Tests', 'tests/'], ['C++ order book', 'engine/'], ['Verilog hardware', 'hw/'], ['Scripts', 'scripts/']]
   .map(([n, d]) => { const f = paths.filter(p => short(p).startsWith(d)); return [n, d, f.length, f.reduce((s, p) => s + lines(code[p]), 0)] })
 
 export function Code() {
   const [f, set] = useState(paths.find(p => p.endsWith('book.hpp')) || paths[0]), [q, find] = useState('')
+  useEffect(() => { const on = e => code[e.detail] && (set(e.detail), find('')); addEventListener('pick', on); return () => removeEventListener('pick', on) }, [])
   const hits = paths.filter(p => !q || (short(p) + code[p]).toLowerCase().includes(q.toLowerCase()))
   return <section id="code"><h2>{total.toLocaleString()} lines of code, all readable here</h2>
     <div className="stats">{groups.map(([n, d, c, l]) => <button key={d} className="card" onClick={() => find(d)}><b>{l.toLocaleString()}</b>{n}, {c} files</button>)}</div>

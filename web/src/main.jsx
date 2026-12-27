@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Lines, Bars, Heat, charts, nice, INK } from './charts'
 import Lab from './lab'
+import { Galaxy, Search } from './wow'
 import { Game, Replay, Mixer } from './play'
-import { Code, Docs, Book } from './repo'
+import { Code, Docs, Book, paths } from './repo'
 import './index.css'
 const files = import.meta.glob('../../results/**/*.{json,csv,md}', { query: '?raw', import: 'default', eager: true })
 const pngs = import.meta.glob('../../docs/charts/*.png', { eager: true, query: '?url', import: 'default' })
@@ -46,6 +47,7 @@ function Network() {
 
 function Stocks() {
   const [q, set] = useState(''), [sel, setSel] = useState(atlas.rows[0])
+  useEffect(() => { const on = e => { const f = atlas.rows.find(r => r.symbol === e.detail); f && setSel(f) }; addEventListener('pick', on); return () => removeEventListener('pick', on) }, [])
   const R = atlas.rows, mv = Math.max(...R.map(r => r.vol_ann)), lo = Math.min(...R.map(r => r.vol_ann))
   const match = r => r.symbol.includes(q.toUpperCase())
   return <section id="stocks"><h2>{R.length} stocks: risk map</h2>
@@ -76,7 +78,10 @@ function Explorer() {
 
 const nav = [['play', 'Play'], ['replay', 'Replay'], ['mix', 'Mixer'], ['methods', 'Methods'], ['lab', 'Pair lab'], ['book', 'Order book'], ['code', 'Code'], ['docs', 'Reports'], ['network', 'Pairs'], ['stocks', 'Stocks'], ['research', 'Research']]
 function App() {
-  return <><header><h1>A research lab for stocks that move together.</h1>
+  return <><Search items={[...nav.map(([i, l]) => [l, i]), ...atlas.rows.map(r => [r.symbol, 'stocks', r.symbol]), ...paths.map(p => [p.replace('../../', ''), 'code', p])]} />
+    <Galaxy pairs={spectrum.pairs} stocks={atlas.rows} />
+    <div className="ticker" aria-hidden="true"><div>{[...atlas.rows, ...atlas.rows].map((r, i) => <span key={i}>{r.symbol} <b>{(r.vol_ann * 100).toFixed(0)}% vol</b></span>)}</div></div>
+    <header><h1>A research lab for stocks that move together.</h1>
     <p>JodiCheck tests six pairs-trading methods on Indian listed companies, with costs, luck checks and a C++ order book behind it. The distance method beat random timing; its edge is not yet confirmed.</p>
     <svg className="spectrum" viewBox="0 0 1000 100" preserveAspectRatio="none">{equity('distance').filter((_, i) => i % 12 === 0).map((v, i, a) => <rect key={i} x={i / a.length * 1000} width={3 + Math.abs(v - 1) * 40} height="100" />)}</svg>
     <div className="index">{nav.map(([i, l]) => <a key={i} href={'#' + i}><b>{l}</b>{{ play: 'Trade live against a bot', replay: 'Watch history unfold', mix: 'Blend methods, test luck', methods: 'Equity, drawdown, costs, heatmaps', lab: 'Upload prices, paper backtest', book: 'Live C++ engine in your browser', code: 'Python, C++, Verilog and tests', docs: 'Paper, decisions, Q&A', network: 'Interactive pair network', stocks: 'Risk map and search', research: 'Every data file, charted' }[i]}</a>)}</div>
