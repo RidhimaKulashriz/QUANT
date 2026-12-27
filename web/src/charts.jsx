@@ -25,14 +25,14 @@ export const Heat = ({ rows, cols, get, scale }) => <div className="scroll"><tab
 
 // turns any result file into bar charts
 export function charts(node, path = '', out = []) {
-  if (out.length >= 12 || !node || typeof node !== 'object') return out
+  if (out.length >= 40 || !node || typeof node !== 'object') return out
   const e = Object.entries(node), nums = e.filter(([, v]) => Number.isFinite(v))
   if (Array.isArray(node) && node.length && typeof node[0] === 'object' && node[0]) {
     const label = Object.keys(node[0]).find(k => typeof node[0][k] === 'string')
-    Object.keys(node[0]).filter(k => Number.isFinite(node[0][k])).slice(0, 2).forEach(k =>
-      out.push([`${path} ${k}`, node.slice(0, 25).map((r, i) => [label ? r[label] : i + 1, r[k] ?? 0])]))
+    Object.keys(node[0]).filter(k => Number.isFinite(node[0][k])).slice(0, 4).forEach(k =>
+      out.push([`${path} ${k}`, node.slice(0, 60).map((r, i) => [label ? r[label] : i + 1, r[k] ?? 0])]))
   } else {
-    if (nums.length > 1) out.push([path || 'summary', nums.slice(0, 25)])
+    if (nums.length > 1) out.push([path || 'summary', nums.slice(0, 60)])
     e.forEach(([k, v]) => charts(v, `${path} ${k}`.trim(), out))
   }
   return out

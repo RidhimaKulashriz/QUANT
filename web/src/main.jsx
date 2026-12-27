@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Lines, Bars, Heat, charts, nice, INK } from './charts'
 import Lab from './lab'
+import { Code, Docs, Book } from './repo'
 import './index.css'
 const files = import.meta.glob('../../results/**/*.{json,csv,md}', { query: '?raw', import: 'default', eager: true })
 const pngs = import.meta.glob('../../docs/charts/*.png', { eager: true, query: '?url', import: 'default' })
@@ -53,28 +54,33 @@ function Stocks() {
     <div className="stats"><div><b>{sel.symbol}</b>selected</div><div><b>{(sel.vol_ann * 100).toFixed(1)}%</b>yearly volatility</div><div><b>{(sel.max_drawdown * 100).toFixed(1)}%</b>worst fall</div></div></section>
 }
 
-function Explorer() {
-  const names = Object.keys(files).filter(f => !f.endsWith('.md')), [f, set] = useState(names[0])
-  let body
-  if (f.endsWith('.json')) body = charts(parse(files[f])).map(([t, items]) => <div key={t}><h3>{nice(t)}</h3><Bars items={items} /></div>)
-  else {
+const visuals = { ...pngs, ...import.meta.glob('../../docs/visual/**/*.svg', { eager: true, query: '?url', import: 'default' }) }
+function Result({ f, start }) {
+  const [open, set] = useState(start)
+  let body = null
+  if (open && f.endsWith('.json')) body = charts(parse(files[f])).map(([t, items]) => <div key={t}><h3>{nice(t)}</h3><Bars items={items} /></div>)
+  else if (open) {
     const [h, ...r] = files[f].trim().split('\n').map(l => l.split(','))
-    body = h.map((c, i) => [c, r.map(x => Number(x[i]))]).filter(([, d]) => d.every(Number.isFinite)).slice(0, 6).map(([c, d]) => <div key={c}><h3>{nice(c)}</h3><Lines series={[{ n: c, c: '#000', d }]} /></div>)
+    body = h.map((c, i) => [c, r.map(x => Number(x[i]))]).filter(([, d]) => d.every(Number.isFinite)).map(([c, d]) => <div key={c}><h3>{nice(c)}</h3><Lines series={[{ n: c, c: '#0070f3', d }]} /></div>)
   }
-  return <section id="research"><h2>All research results</h2>
-    <select value={f} onChange={e => set(e.target.value)}>{names.map(n => <option key={n} value={n}>{nice(n.replace('../../results/', ''))}</option>)}</select>
-    <div className="two">{body.length ? body : <p>This file holds text only. <a href={'https://github.com/RidhimaKulashriz/QUANT/blob/main/' + f.slice(6)}>Open it on GitHub</a></p>}</div>
-    <h2>Charts from the study</h2><div className="two">{Object.entries(pngs).map(([k, u]) => <img key={k} src={u} loading="lazy" alt={nice(k.split('/').pop())} />)}</div></section>
+  return <details open={open} onToggle={e => set(e.currentTarget.open)}><summary>{nice(f.replace('../../results/', ''))}</summary>
+    {open && <div className="two">{body.length ? body : <p>Text only. <a href={'https://github.com/RidhimaKulashriz/QUANT/blob/main/' + f.slice(6)}>Open on GitHub</a></p>}</div>}</details>
+}
+function Explorer() {
+  const names = Object.keys(files).filter(f => !f.endsWith('.md'))
+  return <section id="research"><h2>All {names.length} result files, charted</h2>
+    {names.map((f, i) => <Result key={f} f={f} start={i < 4} />)}
+    <h2>Study visuals</h2><div className="two">{Object.entries(visuals).map(([k, u]) => <img key={k} src={u} loading="lazy" alt={nice(k.split('/').pop())} />)}</div></section>
 }
 
-const nav = [['methods', 'Methods'], ['lab', 'Pair lab'], ['network', 'Pairs'], ['stocks', 'Stocks'], ['research', 'Research']]
+const nav = [['methods', 'Methods'], ['lab', 'Pair lab'], ['book', 'Order book'], ['code', 'Code'], ['docs', 'Reports'], ['network', 'Pairs'], ['stocks', 'Stocks'], ['research', 'Research']]
 function App() {
   return <><header><h1>A research lab for stocks that move together.</h1>
     <p>JodiCheck tests six pairs-trading methods on Indian listed companies, with costs, luck checks and a C++ order book behind it. The distance method beat random timing; its edge is not yet confirmed.</p>
     <svg className="spectrum" viewBox="0 0 1000 100" preserveAspectRatio="none">{equity('distance').filter((_, i) => i % 12 === 0).map((v, i, a) => <rect key={i} x={i / a.length * 1000} width={3 + Math.abs(v - 1) * 40} height="100" />)}</svg>
-    <div className="index">{nav.map(([i, l]) => <a key={i} href={'#' + i}><b>{l}</b>{{ methods: 'Equity, drawdown, costs, heatmaps', lab: 'Upload prices, paper backtest', network: 'Interactive pair network', stocks: 'Risk map and search', research: 'Every data file, charted' }[i]}</a>)}</div>
+    <div className="index">{nav.map(([i, l]) => <a key={i} href={'#' + i}><b>{l}</b>{{ methods: 'Equity, drawdown, costs, heatmaps', lab: 'Upload prices, paper backtest', book: 'Live C++ engine in your browser', code: 'Python, C++, Verilog and tests', docs: 'Paper, decisions, Q&A', network: 'Interactive pair network', stocks: 'Risk map and search', research: 'Every data file, charted' }[i]}</a>)}</div>
     <dl>{[['Project', 'JodiCheck'], ['Researcher', 'Ridhima Kulashri'], ['Data', 'Indian listed companies, development period'], ['Deflated Sharpe', '0.37 (bar 0.95)']].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></header>
-    <main><Compare /><Lab /><Network /><Stocks /><Explorer /></main>
+    <main><Compare /><Lab /><Book /><Code /><Network /><Stocks /><Explorer /><Docs /></main>
     <footer><a href="https://github.com/RidhimaKulashriz/QUANT">Source code</a>. Historical research, not trading advice.</footer>
     <nav>{nav.map(([i, l]) => <a key={i} href={'#' + i}>{l}</a>)}</nav></>
 }
