@@ -93,9 +93,15 @@ A label that asked whether the pair still passed the test was dropped. It fired 
   - Price-time priority, partial fills, cancels, input rejection. Differential test vs a brute-force reference (20 runs x 2,000 random ops, every fill and invariant checked).
   - Build: g++ -std=c++20 with -Werror and AddressSanitizer + UndefinedBehaviorSanitizer. Result: all tests passed, exit 0.
   - Mutation check: a last-in-first-out bug is caught by the price-time test (exit 1).
-  - NOT DONE in the engine: the hot path still allocates (std::map, std::deque); no cache-aligned ladder, no intrusive queues, no SPSC queue, no binary feed handler, no pre-trade risk or kill switch, no deterministic replay, no latency measurement (p50/p99/p99.9 not measured), no hardware counters, no fuzzing beyond the differential test, no WASM build.
+  - NOT DONE in the engine: the hot path still allocates (std::map, std::deque); no cache-aligned ladder, no intrusive queues, no SPSC queue, no binary feed handler, no pre-trade risk or kill switch, no deterministic replay, latency measured for the baseline only (see below; not for an optimised design), no hardware counters, no fuzzing beyond the differential test, no WASM build.
   - Verilog top-of-book: NOT DONE (iverilog and verilator are not installed; no simulator to test against).
 - **Spectrum: DEFINED by the user as ALL THREE views (not built).** (1) Spread of luck: how results vary across random seeds and settings. (2) Spectral view: frequency content of each pair's spread (cycles and half-lives). (3) Sector spectrum: how pair results vary by sector. Each needs its own data and tests.
+- **Spectrum scene: BUILT (REAL, development period only), with two gaps against the definition.** site/spectrum.html; results/spectrum.json; scripts/build_spectrum.py; tests/test_spectrum.py (6 tests, all numbers recomputed from saved files). Hub link added; hub test count updated 6 to 7.
+  - View 1 (spread of luck): Sharpe of the 15 logged trials across methods and settings. GAP: no random-seed variation is in the saved results, so seeds are not shown.
+  - View 2 (spectrum of spreads): histogram of reversion half-lives of the 23 accepted pair-windows. Not a frequency transform.
+  - View 2b (spectral view, frequency content): BUILT, scripts/build_spectral_view.py, results/spectral_view.json. Periodogram of an OLS log-spread over the 126-day test span, detrended, three period bands, control = 5 random partners per window (seed 20261227). RESULT (negative): accepted pairs do not show more slow-band power than control. Slow band 68.1% vs 69.8%; difference -1.7 points, 95% bootstrap interval -8.0 to +4.0 (includes zero). Lowest band is least resolved over 126 days. Pair-windows are not independent.
+  - View 3 (sector spectrum): accepted pair-windows per sector with median half-life. Selection is within-sector only, and the test confirms every accepted pair has both legs in one sector.
+  - Needs your confirmation: whether these three views match what you meant. Gaps 1 and 2 are open.
 - **A1 Hedge sizing (Distance, PCA, Copula): DONE** (tests, fix, study rerun, README and charts corrected).
   - Proof: `tests/test_hedge_sizing.py` (6 tests, failing before the fix); study rerun in `results/study.json`; old numbers in `results/before_hedge_fix/study.json`; README correction note and table; charts 01 to 05 regenerated.
   - Result: Distance Sharpe 0.85 -> 0.46, DSR 0.68 -> 0.38, random-timing p 0.0006 -> 0.032, PBO 0.15 -> 0.35. PCA Sharpe 0.10 -> -0.11. Copula 0.29 -> 0.04. Signals unchanged, so trade counts unchanged.
@@ -147,3 +153,11 @@ Still not built, and not claimed: the other eight scenes; 3D views; the shareabl
 - **Fresh-clone run with the data download:** not done.
 - **`results/holdout_locked.json`:** moved to `results/void/` with the name `holdout_run1_VOID.json`. It is still in the git history and is still readable.
 - **Holdout:** you approved the protocol thresholds. The protocol is not yet locked, because the code is still changing. Lock it once the code is frozen.
+
+## Engine latency (SYNTHETIC workload, measured on the baseline book)
+
+- Build: g++ 14.2.0, -std=c++20 -O2 -DNDEBUG, Intel Xeon 2.60 GHz, x86_64. Script: engine/bench/run_bench.sh. Output: results/engine_latency.json. Test: tests/test_engine_latency.py (2 tests).
+- Workload: 1,000,000 ops, fixed seed. 10% cancel, 70% resting limit orders, 20% aggressive orders that may cross. First 10% of ops are not timed.
+- Five runs. Median throughput 2.07 million ops/s (range 1.97M to 2.25M). Median latency across runs: p50 167 ns, p90 432 ns, p99 6.9 µs, p99.9 14.0 µs.
+- Not measured: timer overhead (steady_clock per op). Not corrected for coordinated omission. Hot path still allocates, so these are baseline numbers, not the target design.
+- The benchmark uses random orders, not a market replay. No claim about live latency.
