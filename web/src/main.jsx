@@ -6,6 +6,7 @@ import Desk from './desk'
 import Quant from './quant'
 import More from './more'
 import Money from './money'
+import Fool from './fool'
 import Pitch from './pitch'
 import { Search } from './search'
 import Tape from './tape'
@@ -82,7 +83,7 @@ function Explorer() {
     <h2>Study visuals</h2><div className="two">{Object.entries(visuals).map(([k, u]) => <img key={k} src={u} loading="lazy" alt={nice(k.split('/').pop())} />)}</div></section>
 }
 
-const nav = [['summary', 'Summary'], ['money', 'P&L 3D'], ['desk', 'Desk'], ['replay', 'Replay'], ['mix', 'Mixer'], ['quant', 'Analytics'], ['deep', 'Deep dive'], ['methods', 'Methods'], ['lab', 'Pair lab'], ['book', 'Order book'], ['code', 'Code'], ['docs', 'Reports'], ['network', 'Pairs'], ['stocks', 'Stocks'], ['research', 'Research']]
+const nav = [['summary', 'Summary'], ['fool', 'Skill or luck'], ['money', 'P&L 3D'], ['desk', 'Desk'], ['replay', 'Replay'], ['mix', 'Mixer'], ['quant', 'Analytics'], ['deep', 'Deep dive'], ['methods', 'Methods'], ['lab', 'Pair lab'], ['book', 'Order book'], ['code', 'Code'], ['docs', 'Reports'], ['network', 'Pairs'], ['stocks', 'Stocks'], ['research', 'Research']]
 function App() {
   const [short, setShort] = useState(false)
   return <><Search items={[...nav.map(([i, l]) => [l, i]), ...atlas.rows.map(r => [r.symbol, 'stocks', r.symbol]), ...paths.map(p => [p.replace('../../', ''), 'code', p])]} />
@@ -90,9 +91,9 @@ function App() {
     <p>JodiCheck tests six pairs-trading methods on Indian listed companies, with costs, luck checks and a C++ order book behind it. The distance method beat random timing; its edge is not yet confirmed.</p>
     <Tape />
     <div className="tabs"><button aria-pressed={short} onClick={() => setShort(!short)}>{short ? 'Show the full project' : 'Short view for reviewers'}</button></div>
-    <div className="index">{nav.map(([i, l]) => <a key={i} href={'#' + i}><b>{l}</b>{{ summary: 'Results, speed and mistakes', money: '3D profit and loss with proofs', desk: 'Scan pairs on NSE prices', deep: 'Calendar, fan chart, tails', quant: '3D surfaces, risk, correlation', replay: 'Watch history unfold', mix: 'Blend methods, test luck', methods: 'Equity, drawdown, costs, heatmaps', lab: 'Upload prices, paper backtest', book: 'Live C++ engine in your browser', code: 'Python, C++, Verilog and tests', docs: 'Paper, decisions, Q&A', network: 'Interactive pair network', stocks: 'Risk map and search', research: 'Every data file, charted' }[i]}</a>)}</div>
+    <div className="index">{nav.map(([i, l]) => <a key={i} href={'#' + i}><b>{l}</b>{{ summary: 'Results, speed and mistakes', fool: 'Can you spot the real strategy?', money: '3D profit and loss with proofs', desk: 'Scan pairs on NSE prices', deep: 'Calendar, fan chart, tails', quant: '3D surfaces, risk, correlation', replay: 'Watch history unfold', mix: 'Blend methods, test luck', methods: 'Equity, drawdown, costs, heatmaps', lab: 'Upload prices, paper backtest', book: 'Live C++ engine in your browser', code: 'Python, C++, Verilog and tests', docs: 'Paper, decisions, Q&A', network: 'Interactive pair network', stocks: 'Risk map and search', research: 'Every data file, charted' }[i]}</a>)}</div>
     <dl>{[['Project', 'JodiCheck'], ['Researcher', 'Ridhima Kulashri'], ['Data', 'Indian listed companies, development period'], ['Deflated Sharpe', '0.37 (bar 0.95)']].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></header>
-    <main className={short ? 'short' : ''}><Pitch /><Money pairs={spectrum.pairs} /><Desk pairs={spectrum.pairs} symbols={atlas.rows.map(r => r.symbol).sort()} /><Replay rets={rets} dates={dates} /><Mixer rets={rets} dates={dates} /><Quant rets={rets} dates={dates} terrain={get('parameter_terrain')} symbols={[...new Set(spectrum.pairs.flatMap(p => [p.x, p.y]))].sort()} /><More rets={rets} dates={dates} spectrum={spectrum} /><Compare /><Lab /><Book /><Code /><Network /><Stocks /><Explorer /><Docs /></main>
+    <main className={short ? 'short' : ''}><Pitch /><Fool returns={rets.distance} /><Money pairs={spectrum.pairs} /><Desk pairs={spectrum.pairs} symbols={atlas.rows.map(r => r.symbol).sort()} /><Replay rets={rets} dates={dates} /><Mixer rets={rets} dates={dates} /><Quant rets={rets} dates={dates} terrain={get('parameter_terrain')} symbols={[...new Set(spectrum.pairs.flatMap(p => [p.x, p.y]))].sort()} /><More rets={rets} dates={dates} spectrum={spectrum} /><Compare /><Lab /><Book /><Code /><Network /><Stocks /><Explorer /><Docs /></main>
     <footer><a href="https://github.com/RidhimaKulashriz/QUANT">Source code</a>. Historical research, not trading advice.</footer>
     <nav>{nav.map(([i, l]) => <a key={i} href={'#' + i}>{l}</a>)}</nav></>
 }
