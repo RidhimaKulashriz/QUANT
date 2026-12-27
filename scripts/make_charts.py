@@ -15,7 +15,7 @@ RES = ROOT / "results"
 OUT = ROOT / "docs" / "charts"
 OUT.mkdir(parents=True, exist_ok=True)
 
-NAMES = {"distance": "Distance\n(baseline)", "engle_granger": "Engle-Granger", "kalman": "Kalman hedge",
+NAMES = {"distance": "Distance\n(baseline)", "engle_granger": "Engle-\nGranger", "kalman": "Kalman\nhedge",
          "ou_bertram": "OU bands", "copula": "Copula", "pca": "PCA"}
 INK, PAPER, GREY, RED, BLUE = "#1b1f2a", "#fbfaf7", "#8a8f99", "#c0392b", "#2d5fa8"
 plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False,
@@ -59,11 +59,14 @@ cols = [BLUE if m == "distance" else GREY for m in ms]
 bars = ax.bar([NAMES[m] for m in ms], sh, color=cols)
 for b, m in zip(bars, ms, strict=True):
     d = luck[m]["deflated_sharpe"]["dsr_probability"]
-    ax.text(b.get_x() + b.get_width() / 2, b.get_height() + (0.03 if b.get_height() >= 0 else -0.08),
-            f"{b.get_height():.2f}\nDSR {d:.2f}", ha="center", fontsize=9)
+    h = b.get_height()
+    if h >= 0:
+        ax.text(b.get_x() + b.get_width() / 2, h + 0.03, f"{h:.2f}\nDSR {d:.2f}", ha="center", va="bottom", fontsize=9)
+    else:
+        ax.text(b.get_x() + b.get_width() / 2, h - 0.03, f"{h:.2f}\nDSR {d:.2f}", ha="center", va="top", fontsize=9)
 ax.axhline(0, color=INK, lw=0.8)
 ax.set_ylabel("Annualised Sharpe ratio (development)")
-ax.set_ylim(-0.8, 1.2)
+ax.set_ylim(-0.95, 1.2)
 ax.set_title("Development period: Sharpe ratio and deflated Sharpe (DSR)", loc="left", fontweight="bold")
 save(fig, "02_sharpe_by_method.png")
 
