@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import wasm from '../../engine/wasm/order_book.wasm?url'
+import { loadBook } from './engine'
 const code = import.meta.glob(['../../{src,scripts,tests}/**/*.py', '../../engine/**/*.{cpp,hpp,sh}', '../../hw/**/*.{v,sh}', '../../{app,verify}.py', '../../config.yaml'], { query: '?raw', import: 'default', eager: true })
 const docs = import.meta.glob(['../../*.md', '../../docs/*.md', '../../results/*.md'], { query: '?raw', import: 'default', eager: true })
 const pdf = import.meta.glob('../../docs/paper/*.pdf', { query: '?url', import: 'default', eager: true })
@@ -40,10 +40,8 @@ export function Book() {
   const reset = () => { api.current.book_reset(); setLog([]); for (let i = 1; i <= 8; i++) { add(0, 100 - i, 5 + i * 3); add(1, 100 + i, 5 + i * 3) } }
   useEffect(() => { (async () => {
     try {
-      const mod = await WebAssembly.compile(await (await fetch(wasm)).arrayBuffer()), imp = {}
-      WebAssembly.Module.imports(mod).forEach(i => (imp[i.module] ||= {})[i.name] = () => 0)
-      const x = (await WebAssembly.instantiate(mod, imp)).exports
-      x._initialize?.(); api.current = x; reset()
+      const x = await loadBook()
+      api.current = x; reset()
     } catch (e) { setErr('The order book could not load: ' + e.message) }
   })() }, [])
   const levels = api.current ? Array.from({ length: 25 }, (_, i) => 112 - i).map(p => [p, Number(api.current.book_qty_at(0, BigInt(p))), Number(api.current.book_qty_at(1, BigInt(p)))]).filter(l => l[1] || l[2]) : []

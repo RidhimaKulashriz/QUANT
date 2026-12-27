@@ -11,7 +11,16 @@ async function evaluate(x, y, k, entry, bps) {
   const px = real ? dates.map(d => [a.get(d), b.get(d)]) : Array.from({ length: 500 }, (_, i) => demo(k, i))
   if (!real) dates = px.map((_, i) => 'day ' + (i + 1))
   const r = run(px.map(p => p.join(',')).join('\n'), entry, bps)
-  return r && { ...r, x, y, real, last: px.at(-1), dates: dates.slice(-r.z.length), now: r.z.at(-1) }
+  return r && { ...r, x, y, real, last: px.at(-1), kf: kalman(px), dates: dates.slice(-r.z.length), now: r.z.at(-1) }
+}
+function kalman(px) {
+  let a = Math.log(px[0][0]) - Math.log(px[0][1]), b = 1, p = 1, q = 0, s = 1
+  return px.map(([A, B]) => {
+    const x = Math.log(B); p += 1e-5; s += 1e-5
+    const h0 = p + x * q, h1 = q + x * s, S = h0 + x * h1 + 1e-3, v = Math.log(A) - a - b * x, k0 = h0 / S, k1 = h1 / S
+    a += k0 * v; b += k1 * v; p -= k0 * h0; q -= k0 * h1; s -= k1 * h1
+    return b
+  }).slice(30)
 }
 const action = r => r.pos > 0 ? `Buy ${r.x}, sell ${r.y}` : r.pos < 0 ? `Sell ${r.x}, buy ${r.y}` : 'Wait'
 const pct = v => ((v - 1) * 100).toFixed(1) + '%'
@@ -38,6 +47,7 @@ export default function Desk({ pairs, symbols }) {
           {cur && <><div className="stats"><div><b>{action(cur)}</b>paper position</div><div><b>{pct(cur.curve.at(-1))}</b>test return, {cur.trades} trades</div></div>
             <p>With ₹{money.toLocaleString('en-IN')}: about {Math.floor(legA / cur.last[0])} shares of {cur.x} and {Math.floor((money - legA) / cur.last[1])} of {cur.y}, on opposite sides{cur.beta < 0 ? ' (negative hedge ratio: avoid this pair)' : ''}. Holding a short overnight in India needs futures, which trade in fixed lots.</p>
             <h3>Gap (z-score)</h3><Lines series={[{ n: 'z', c: '#0070f3', d: cur.z.slice(0, shown) }]} x={cur.dates} guides={[-entry, 0, entry]} />
-            <h3>Paper profit and loss after costs</h3><Lines series={[{ n: 'equity', c: '#000', d: cur.curve.slice(0, shown) }]} x={cur.dates} guides={[1]} /></>}</div></div></>}
+            <h3>Paper profit and loss after costs</h3><Lines series={[{ n: 'equity', c: '#000', d: cur.curve.slice(0, shown) }]} x={cur.dates} guides={[1]} />
+            <h3>Kalman filter hedge ratio, updated day by day</h3><Lines series={[{ n: 'beta', c: '#8e4ec6', d: cur.kf }]} /></>}</div></div></>}
   </section>
 }
