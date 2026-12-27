@@ -1,7 +1,7 @@
 /* Advanced interactions layer */
 #scrollbar-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cobalt),var(--amber));z-index:200;width:0%}
 #spot{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(91,127,255,.14),transparent 65%);transform:translate(-50%,-50%);left:50%;top:20%}
-.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,17,40,.85);overflow:hidden;white-space:nowrap;font-family:var(--mono);font-size:12px}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(245,247,251,.92);overflow:hidden;white-space:nowrap;font-family:var(--mono);font-size:12px}
 .ticker-track{display:inline-block;padding:9px 0;animation:tick 38s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}

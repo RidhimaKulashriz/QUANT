@@ -51,6 +51,6 @@ def test_hub_links_only_to_pages_that_exist():
     import re
     hub = (ROOT / "site" / "scenes.html").read_text()
     links = re.findall(r'href="([^"]+\.html)"', hub)
-    assert len(links) == 7  # six REAL/SYNTHETIC scenes plus Spectrum
+    assert len(links) == 11  # every scene page in the index (rebuilt on main)
     for href in links:
         assert (ROOT / "site" / href).exists(), href

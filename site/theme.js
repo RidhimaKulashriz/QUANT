@@ -53,15 +53,7 @@
      Charts were generated with light-theme ink (#0A1128) and pale grid lines.
      Remap presentation attributes + inline styles to dark-safe tones so text
      stays readable on the dark background. Data colors (cobalt/amber/red) stay. */
-  var MAP = {
-    "#0a1128": "#DCE6FA", /* ink text / dark strokes -> light */
-    "#4a5573": "#93A4C8", /* secondary text -> muted light */
-    "#f5f7fb": "#0D1526", /* page bg fills -> panel */
-    "#e3e8f3": "#26365B", /* grid lines -> dark line */
-    "#d8deea": "#26365B", /* card borders */
-    "#ffffff": "#111C33", /* white fills -> panel2 */
-    "#8a93a6": "#7C8AA8"  /* grey data -> muted (still distinct from cobalt) */
-  };
+  var MAP = {}; /* light theme: charts keep their own colours */
   function swap(v) {
     if (!v) return v;
     var key = String(v).trim().toLowerCase();
@@ -83,7 +75,7 @@
     });
     /* SVG <text> defaults to black when no fill is set */
     svg.querySelectorAll("text").forEach(function (t) {
-      if (!t.hasAttribute("fill") && !(t.style && t.style.fill)) t.setAttribute("fill", "#DCE6FA");
+      if (!t.hasAttribute("fill") && !(t.style && t.style.fill)) t.setAttribute("fill", "#0A1128");
     });
   });
 

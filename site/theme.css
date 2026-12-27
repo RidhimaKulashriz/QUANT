@@ -46,7 +46,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 ::-webkit-scrollbar-thumb:hover{background:var(--cobalt)}
 
 /* ---- top bar (injected by theme.js) ---- */
-.tbar{position:sticky; top:0; z-index:50; backdrop-filter:blur(10px); background:rgba(7,11,20,.86); border-bottom:1px solid var(--line)}
+.tbar{position:sticky; top:0; z-index:50; backdrop-filter:blur(10px); background:rgba(245,247,251,.92); border-bottom:1px solid var(--line)}
 .tbar-in{max-width:1060px; margin:0 auto; padding:0 22px; height:56px; display:flex; align-items:center; gap:18px}
 .brand{display:flex; align-items:center; gap:10px; font-family:var(--disp); font-weight:700; letter-spacing:.14em; font-size:15px; color:var(--ink)!important; text-decoration:none!important}
 .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 10px var(--cobalt);animation:pulse 2.4s infinite}
@@ -96,7 +96,7 @@ canvas{display:block; border-radius:12px}
 .hero{padding:44px 0 10px}
 .hero .kick{font-family:var(--mono); font-size:12px; letter-spacing:.22em; color:var(--amber); text-transform:uppercase}
 .hero h1{font-size:clamp(38px,6.4vw,68px)!important; margin:14px 0 14px!important}
-.hero h1 .hl{color:var(--cobalt2)}
+.hero h1 .hl{color:inherit}
 .hero .sub{font-size:clamp(16px,2vw,19px); color:var(--ink2); max-width:42em}
 .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin:26px 0 8px}
 .btn{display:inline-block; font-family:var(--mono); font-size:13px; font-weight:600; letter-spacing:.05em; padding:12px 20px; border-radius:8px; text-decoration:none!important; transition:transform .15s ease, background .15s ease}
@@ -126,3 +126,33 @@ canvas{display:block; border-radius:12px}
 .tbl-wrap table{margin:0}
 .tbl-wrap th,.tbl-wrap td{border-bottom:1px solid var(--line)}
 .pos{color:var(--green); font-family:var(--mono)} .neg{color:var(--red); font-family:var(--mono)}
+
+/* ===== Light editorial theme (brand palette from the brief) =====
+   Overrides the dark variables above. Black ink on paper, one cobalt accent,
+   large display type, thin rules, quiet motion. Charts stay light. */
+:root{
+  --bg:#F5F7FB; --bg2:#FFFFFF; --panel:#FFFFFF; --panel2:#F0F3FA;
+  --line:#E3E8F3; --line2:#C9D2E6;
+  --ink:#0A1128; --ink2:#2B3A5E; --muted:#4A5573;
+  --cobalt:#4C6FFF; --cobalt2:#2F4FE0; --amber:#FFB020; --red:#FF4D4D; --green:#1F9D6B;
+}
+body::before{display:none!important}
+body{
+  background:var(--bg)!important; color:var(--ink)!important;
+  font-family:var(--sans)!important; line-height:1.6!important;
+}
+h1,h2{font-family:var(--disp)!important; color:var(--ink)!important; letter-spacing:-.035em}
+h1{font-size:clamp(40px,7.2vw,92px)!important; line-height:.96!important; font-weight:700!important; margin:.2em 0 .35em!important}
+h2{font-size:clamp(26px,3.6vw,40px)!important; line-height:1.05!important; font-weight:600!important}
+main{max-width:1180px!important}
+a{color:var(--cobalt)}
+a:hover{color:var(--ink)}
+.tag,.ct-btn,button{letter-spacing:.02em}
+::selection{background:var(--amber);color:var(--ink)}
+
+html,body{background:var(--bg)!important;color:var(--ink)!important}
+.tbar{background:rgba(245,247,251,.92)!important}
+.tnav a{color:var(--ink2)}
+.tnav a:hover{color:var(--ink)!important;background:var(--panel2)!important}
+.tnav a.on{color:var(--cobalt)!important;border-color:rgba(76,111,255,.45)!important;background:rgba(76,111,255,.08)!important}
+.card,details,.panel,figure{box-shadow:0 1px 2px rgba(10,17,40,.06)!important}

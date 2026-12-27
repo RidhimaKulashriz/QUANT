@@ -10,5 +10,137 @@
     "view": "phone",
     "file": "docs/visual/index_phone.png",
     "errors": []
+  },
+  {
+    "page": "scenes",
+    "view": "desktop",
+    "file": "docs/visual/scenes_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "scenes",
+    "view": "phone",
+    "file": "docs/visual/scenes_phone.png",
+    "errors": []
+  },
+  {
+    "page": "autopsy",
+    "view": "desktop",
+    "file": "docs/visual/autopsy_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "autopsy",
+    "view": "phone",
+    "file": "docs/visual/autopsy_phone.png",
+    "errors": []
+  },
+  {
+    "page": "constellation",
+    "view": "desktop",
+    "file": "docs/visual/constellation_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "constellation",
+    "view": "phone",
+    "file": "docs/visual/constellation_phone.png",
+    "errors": []
+  },
+  {
+    "page": "tether_3d",
+    "view": "desktop",
+    "file": "docs/visual/tether_3d_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "tether_3d",
+    "view": "phone",
+    "file": "docs/visual/tether_3d_phone.png",
+    "errors": []
+  },
+  {
+    "page": "luck_machine",
+    "view": "desktop",
+    "file": "docs/visual/luck_machine_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "luck_machine",
+    "view": "phone",
+    "file": "docs/visual/luck_machine_phone.png",
+    "errors": []
+  },
+  {
+    "page": "luck_machine_3d",
+    "view": "desktop",
+    "file": "docs/visual/luck_machine_3d_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "luck_machine_3d",
+    "view": "phone",
+    "file": "docs/visual/luck_machine_3d_phone.png",
+    "errors": []
+  },
+  {
+    "page": "order_book_city",
+    "view": "desktop",
+    "file": "docs/visual/order_book_city_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "order_book_city",
+    "view": "phone",
+    "file": "docs/visual/order_book_city_phone.png",
+    "errors": []
+  },
+  {
+    "page": "spectrum",
+    "view": "desktop",
+    "file": "docs/visual/spectrum_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "spectrum",
+    "view": "phone",
+    "file": "docs/visual/spectrum_phone.png",
+    "errors": []
+  },
+  {
+    "page": "strategy_graveyard",
+    "view": "desktop",
+    "file": "docs/visual/strategy_graveyard_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "strategy_graveyard",
+    "view": "phone",
+    "file": "docs/visual/strategy_graveyard_phone.png",
+    "errors": []
+  },
+  {
+    "page": "symbol_atlas",
+    "view": "desktop",
+    "file": "docs/visual/symbol_atlas_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "symbol_atlas",
+    "view": "phone",
+    "file": "docs/visual/symbol_atlas_phone.png",
+    "errors": []
+  },
+  {
+    "page": "parameter_terrain",
+    "view": "desktop",
+    "file": "docs/visual/parameter_terrain_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "parameter_terrain",
+    "view": "phone",
+    "file": "docs/visual/parameter_terrain_phone.png",
+    "errors": []
   }
 ]
