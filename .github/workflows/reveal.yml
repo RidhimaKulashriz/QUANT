@@ -23,8 +23,8 @@ jobs:
         run: PYTHONPATH=src python -m jodicheck.record.reveal
       - name: Commit revealed records
         run: |
-          git config user.name "jodicheck-record-bot"
-          git config user.email "actions@users.noreply.github.com"
+          git config user.name "QUANT AGENT"
+          git config user.email "quant-agent@users.noreply.github.com"
           git add record_chain/revealed || true
           git commit -m "Reveal old records" || echo "nothing to commit"
           git push
