@@ -12,7 +12,8 @@ from jodicheck.safety import assert_no_future_prices, clip_to_allowed, max_allow
 
 
 def _panel():
-    idx = pd.bdate_range("2025-01-01", date.today().isoformat())
+    # Pinned end date: the test must not depend on the wall clock.
+    idx = pd.bdate_range("2025-01-01", date(2026, 12, 27).isoformat())
     return pd.DataFrame({"A": np.arange(len(idx), dtype=float)}, index=idx)
 
 
