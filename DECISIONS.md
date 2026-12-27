@@ -226,6 +226,7 @@ The universe change was made after the first study results had been seen. The re
 - Chain truncation was not detected. `public/head.json` now records the count and last hash, and `verify_head` and `verify.py` check it. Limit: someone who can rewrite both files can rewrite both. A copy outside the repo is needed to close that.
 - Student-t copula used a Gaussian bivariate density on t-quantiles. Now the bivariate t density over the marginals.
 - Gumbel density used the wrong exponent. Now the standard Nelsen form. Verified by integration to 1 and by a finite-difference mixed derivative of the CDF.
+- Fresh clone crashed with a raw DuckDB error: the price database is git-ignored. `PriceStore.load_panel` now raises `NoPriceData` with the fetch command.
 - SPA bootstrap resampled the raw differences, so the null centred on the observed mean and clearly better methods looked average (p = 0.47 for a method with t = 17). Now demeaned before resampling. Pure noise across three methods gives p = 0.44.
 
 **D62. Health warning claim withdrawn.** The README said the warning flag "predicts breaks" with precision 0.91. The base rate of breaks is also 0.909, so the lift is 1.00 (p = 0.85). The flag has no skill. `health_test.warning_lift` now reports lift against the base rate, and the README uses it.

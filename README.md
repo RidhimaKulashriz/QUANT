@@ -44,7 +44,7 @@ src/jodicheck/
   study.py              Full development study and holdout lock. Writes results/study.json
   record/               Sealed daily record: build, encrypted publish, delayed reveal
   app/                  Streamlit pages, plain-language text, cached data access, safety guard
-tests/                  80 tests (lookahead, hand-calculated trade, costs, BH, luck tools, record and truncation, copula densities, SPA, health-warning lift, safety, reproducibility)
+tests/                  81 tests (lookahead, hand-calculated trade, costs, BH, luck tools, record and truncation, copula densities, SPA, health-warning lift, safety, reproducibility)
 results/                Study output, health-test output, freeze manifest, void-holdout note, draft protocol
 DECISIONS.md            Numbered decisions (D1–D60) with reasons. Read this before trusting any number
 .github/workflows/      CI (tests), daily record, daily reveal
@@ -209,6 +209,10 @@ pip install -r requirements.txt
 
 # Tests
 pytest
+
+# Refresh the price cache FIRST. The database is git-ignored, so a fresh clone has none.
+# Without it the study and health test stop with a clear message.
+PYTHONPATH=src python -m jodicheck.data.fetch
 
 # Development study (writes results/study.json)
 PYTHONPATH=src python -m jodicheck.study

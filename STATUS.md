@@ -19,7 +19,7 @@ This file lists what is done, what is not, and what is still open. It is updated
 
 ## Research fixes (brief list, checked one by one)
 
-Fixed, with a test that failed before the fix (`tests/test_audit_fixes.py`):
+Fixed, with a test that failed before the fix (`tests/test_audit_fixes.py`, 13 tests):
 
 1. **PCA included the index.** Fixed in `run_pair_window`.
 2. **Forced window-end trades not counted.** Their cost was charged, but they were missing from the trade list and `n_trades`. Fixed in `_force_close`.
@@ -41,7 +41,7 @@ Checked, not found wrong:
 Not yet checked (no test written):
 
 11. **Kalman smoother covariance**, **OU z-scale and cost units**, **hedge-weight units**, and **multiple testing applied after filtering**. These are open. They are not claimed as correct.
-12. **Fresh-clone crash.** To be checked by cloning the pushed repo and running the suite there. Result: see the push log in the README or commit message, not this file.
+12. **Fresh-clone crash.** Reproduced: a fresh clone run of the study crashed with a raw DuckDB "table prices does not exist" error, because the price database is git-ignored. Fixed: `PriceStore.load_panel` now raises `NoPriceData` with the fetch command (tested). The full suite passes in a fresh clone, with two tests skipped because they need the price database.
 
 ## Results that changed in this audit
 

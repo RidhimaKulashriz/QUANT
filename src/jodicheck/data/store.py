@@ -14,6 +14,10 @@ import duckdb
 import pandas as pd
 
 
+class NoPriceData(RuntimeError):
+    """The price database exists but has no prices yet (for example, a fresh clone)."""
+
+
 class PriceStore:
     """Store/load a price panel and its checksum in a DuckDB file."""
 
@@ -39,6 +43,14 @@ class PriceStore:
         return self.checksum()
 
     def load_panel(self) -> pd.DataFrame:
+        has_table = self._con.execute(
+            "SELECT count(*) FROM information_schema.tables WHERE table_name = 'prices'"
+        ).fetchone()[0]
+        if not has_table:
+            raise NoPriceData(
+                f"No price data in {self.db_path}. The price database is git-ignored, so a fresh "
+                "clone does not have it. Run:  PYTHONPATH=src python -m jodicheck.data.fetch"
+            )
         df = self._con.execute(
             "SELECT date, ticker, close FROM prices ORDER BY date, ticker"
         ).df()

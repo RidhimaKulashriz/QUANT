@@ -178,3 +178,14 @@ def test_spa_rejects_nothing_for_clearly_bad_methods_and_accepts_good_ones():
     p_good = spa_pvalue(np.column_stack([good - bench]), n_boot=300)["p_value"]
     assert p_bad > 0.5
     assert p_good < 0.05
+
+
+# ---------------------------------------------------------------- fresh clone
+
+def test_missing_price_database_gives_a_clear_message(tmp_path):
+    from jodicheck.data.store import NoPriceData, PriceStore
+
+    store = PriceStore(tmp_path / "empty.duckdb")
+    with pytest.raises(NoPriceData, match="jodicheck.data.fetch"):
+        store.load_panel()
+    store.close()
