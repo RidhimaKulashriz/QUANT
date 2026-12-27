@@ -37,7 +37,7 @@ Source: `results/study.json`, `results/health_test.json`. Charts 01–05 in `doc
 - Distance method (after hedge fix): Sharpe 0.46, DSR 0.38 (below the 0.95 bar), 61 trades, random-timing p = 0.032. Before the fix: Sharpe 0.85, DSR 0.68, p = 0.0006. It is still the only method below 0.05 on random timing.
 - Other methods (dev Sharpe): Engle-Granger −0.26, Kalman −0.57, OU 0.08, copula 0.29, PCA 0.10. None beats random timing.
 - Costs: only the distance method stays positive at the default cost (total return 12.5% after the fix; 45% before).
-- PBO 0.35 after the fix (0.15 before), 252 combinations, 15 trials. SPA vs distance p = 0.98 (not re-derived after fix; see task A2).
+- PBO 0.35 after the fix (0.15 before), 252 combinations, 15 trials. SPA vs distance p = 0.974 after the fix (0.980 before). Simplified Hansen SPA, not the full studentised version (D33).
 - Health labels: no skill. Healthy minus Broken +1.0 point, p = 0.79. Warning lift 1.000, p = 0.85.
 
 ## Holdout
@@ -66,7 +66,7 @@ A label that asked whether the pair still passed the test was dropped. It fired 
 - **A1 Hedge sizing (Distance, PCA, Copula): DONE** (tests, fix, study rerun, README and charts corrected).
   - Proof: `tests/test_hedge_sizing.py` (6 tests, failing before the fix); study rerun in `results/study.json`; old numbers in `results/before_hedge_fix/study.json`; README correction note and table; charts 01 to 05 regenerated.
   - Result: Distance Sharpe 0.85 -> 0.46, DSR 0.68 -> 0.38, random-timing p 0.0006 -> 0.032, PBO 0.15 -> 0.35. PCA Sharpe 0.10 -> -0.11. Copula 0.29 -> 0.04. Signals unchanged, so trade counts unchanged.
-  - Not re-derived after the fix: SPA (task A2).
+  - SPA re-derived by the study rerun: p = 0.974 after the fix (was 0.980). Simplified SPA, see D33.
   - Previously (historical): PARTLY.
   - Bug: Distance used a ratio of averages of normalised prices (about 1 for any pair), so pairs with very different prices were not hedged in dollars. Copula hard-coded hedge = 1. PCA used a return beta as a price-unit hedge.
   - Test: `tests/test_hedge_sizing.py` uses stocks at Rs 10 and Rs 5000. Before the fix, 6 tests failed (Distance x2, Distance control, Copula x2, PCA).
