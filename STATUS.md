@@ -72,6 +72,7 @@ A label that asked whether the pair still passed the test was dropped. It fired 
   - Old study kept at results/before_copula_returns_study.json. The returns-based copula is not better. It is reported as is, and not tuned.
   - PCA already used returns, so no change was needed there.
 - **TETHER Constellation scene (SYNTHETIC): DONE.** site/constellation.html; 45 planted pairs; flag share linked 0.125, severed 0.063, fake 0.060. Tests: tests/test_constellation.py (4 tests). Layout checked at 1280 and 390 px. Other eight scenes: NOT DONE.
+- **TETHER Luck Machine scene (REAL, development period only): DONE.** site/luck_machine.html; random-timing nulls (5,000 per method) vs real results; p recomputed from saved samples and matches study.json exactly. Tests: tests/test_luck_machine.py (4). Layout checked at 1280 and 390 px. Not corrected for the 15 settings tried; the deflated Sharpe is.
 - **A1 Hedge sizing (Distance, PCA, Copula): DONE** (tests, fix, study rerun, README and charts corrected).
   - Proof: `tests/test_hedge_sizing.py` (6 tests, failing before the fix); study rerun in `results/study.json`; old numbers in `results/before_hedge_fix/study.json`; README correction note and table; charts 01 to 05 regenerated.
   - Result: Distance Sharpe 0.85 -> 0.46, DSR 0.68 -> 0.38, random-timing p 0.0006 -> 0.032, PBO 0.15 -> 0.35. PCA Sharpe 0.10 -> -0.11. Copula 0.29 -> 0.04. Signals unchanged, so trade counts unchanged.
