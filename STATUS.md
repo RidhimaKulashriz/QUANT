@@ -79,11 +79,14 @@ A label that asked whether the pair still passed the test was dropped. It fired 
 - **TETHER Autopsy scene (SYNTHETIC): DONE.** site/autopsy.html; pair chosen by rule (broken pair with most pre-break flags): broken_24, flagged on 5 of 18 days before the break and 1 of 20 after. Tests: tests/test_autopsy.py (4). Layout checked at 1280 and 390 px. Scenes done: Constellation, Luck Machine, Strategy Graveyard, Autopsy (4 of 9). Not done: Tether (full), Parameter Terrain, Spectrum, Order Book City, Symbol Atlas.
 - **TETHER Parameter Terrain scene (REAL, development period only): DONE.** site/parameter_terrain.html; Engle-Granger entry x stop grid (3 x 3) from the logged trials; range -0.50 to +0.28, 3 of 9 positive. Tests: tests/test_parameter_terrain.py (3). Layout checked at 1280 and 390 px. The grid is a sensitivity check, not a search.
   - Scene status: 5 of 9 signature scenes done (Constellation, Luck Machine, Parameter Terrain, Autopsy, Strategy Graveyard). Not done: Tether (full), Spectrum, Order Book City, Symbol Atlas.
-- **DATA QUALITY (partly checked; not closed).** The price cache (yfinance adjusted closes, as README says) has large one-day moves.
-  - CHECKED against news: the 2017-10-25 public-sector bank rally was real (government recapitalisation package; Livemint reports PNB up 36% intraday, with the two-day rise after 24 October at about 55%). IndusInd +45% on 2020-03-26 is real (Moneycontrol and Fortune India: close 436.95 from 301.2).
-  - CHECKED: UNIONBANK. The cache's May 2020 low is 19.17 (adjusted); quoted lows are about 22.65 to 22.85. The drawdown magnitude is roughly consistent (about -90% in the cache, about -91% on quoted levels). Not an exact match.
-  - NOT CHECKED: the exact PNB daily close (cache +46% close-to-close not matched to a daily close). No systematic check of all 50 stocks. Adjusted-close levels are not quoted prices.
-  - Study impact: no evidence of bad prints found so far. The check is partial, and it stays open until a systematic check is done.
+- **DATA QUALITY (systematic check of moves of 25% or more: DONE; smaller moves and level accuracy: NOT checked).** Source: `results/data_check_large_moves.csv`, all 50 stocks, from the study panel.
+  - 8 moves of 25% or more. All 8 match news reports, and none is a bad print found so far:
+    - 2017-10-25: BANKBARODA +31%, CANBK +39%, PNB +46%, SBIN +28%, UNIONBANK +34% (PSU bank rally after the recapitalisation announcement). Close-to-close figures differ from the intraday figures in the news (e.g. PNB +36% intraday).
+    - 2020-03-23: AXISBANK -28% (COVID crash; news reports -27% to -30% intraday).
+    - 2020-03-26: INDUSINDBK +45% (news: close 436.95 from 301.2).
+    - 2025-03-11: INDUSINDBK -27% (news: close 656.8, -27.06%, after the derivatives accounting disclosure).
+  - NOT CHECKED: moves below 25%; whether adjusted closes match quoted prices (UNIONBANK level differs: 19.17 cached vs about 22.65 quoted in May 2020; the drawdown magnitude is roughly consistent).
+  - Study impact: no bad print found among the large moves. The check is not a full audit.
 - **TETHER Symbol Atlas scene (REAL, development period only): BUILT, TESTED (5 tests), DATA CHECK OPEN.** site/symbol_atlas.html; 50 stocks (study universe, TMPV and VEDL excluded, index excluded), last 252 days removed. Survivorship caveat stated. Layout checked at 1280 px (after fixing an inverted drawdown axis). The takeaway includes the UNIONBANK -90% max drawdown; it is roughly consistent with quoted prices (see the data-quality item).
   - Scene status: 6 of 9 signature scenes built. Not done: Tether (full), Spectrum (not defined in the brief), Order Book City (needs the C++ engine).
 - **C++ order book, correctness baseline: DONE (not the target design).** engine/include/book.hpp, engine/src/book.cpp, engine/tests/test_book.cpp, engine/run_tests.sh.
