@@ -51,3 +51,20 @@ def test_page_is_real_labelled_and_has_no_assistant_name():
     assert "real" in page and "development period" in page
     for word in ("assistant", "claude", "anthropic", "openai"):
         assert word not in page
+
+
+def test_spectral_view_matches_saved_rows_and_control_size():
+    sv = json.loads((ROOT / "results" / "spectral_view.json").read_text())
+    acc = sv["accepted_rows"]
+    assert sv["accepted"]["n"] == len(acc) == 23
+    assert sv["control"]["n"] == len(sv["control_rows"]) == 5 * len(acc)
+    for r in acc[:5]:
+        total = r["2-10d"] + r["10-40d"] + r["40-126d"]
+        assert abs(total - 1.0) < 1e-6  # bands cover every period once the lowest bin is included
+
+
+def test_spectral_difference_interval_is_reported_and_contains_estimate():
+    sv = json.loads((ROOT / "results" / "spectral_view.json").read_text())
+    dif = sv["slow_band_difference_accepted_minus_control"]
+    lo, hi = dif["ci95_bootstrap"]
+    assert lo <= dif["estimate"] <= hi

@@ -150,6 +150,26 @@ def _svg_view2(d: dict) -> str:
     return "".join(out)
 
 
+def _svg_view2b(sv: dict) -> str:
+    W, H = 720, 260
+    x0, bw_max, y0 = 120, 560, 30
+    bands = [f"{lo}-{hi}d" for lo, hi in sv["bands_days"]]
+    labels = {"2-10d": "2 to 10 days", "10-40d": "10 to 40 days", "40-126d": "40 to 126 days"}
+    out = [f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Share of spread power by period band, accepted pairs against control">']
+    for i, b in enumerate(bands):
+        y = y0 + i * 70
+        for j, (name, grp, col) in enumerate([("accepted", sv["accepted"], COBALT), ("control", sv["control"], GREY)]):
+            v = grp[b]
+            w = bw_max * v
+            yy = y + j * 26
+            tip = f"{name}: {v*100:.1f}% of spread power in {labels[b]} (mean over {grp['n']} series)"
+            out.append(f'<rect x="{x0}" y="{yy}" width="{w:.1f}" height="20" rx="4" fill="{col}" class="bar" style="animation-delay:{0.1*i+0.05*j:.2f}s"><title>{html.escape(tip)}</title></rect>')
+            out.append(f'<text x="{x0+w+8:.1f}" y="{yy+15}" font-size="12" fill="{INK}">{name} {v*100:.1f}%</text>')
+        out.append(f'<text x="{x0-10}" y="{y+18}" font-size="13" text-anchor="end" fill="{INK}">{labels[b]}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
 def _svg_view3(d: dict) -> str:
     rows = d["view3_sector_spectrum"]
     W, H = 720, 40 + 34 * len(rows)
@@ -173,6 +193,14 @@ def _svg_view3(d: dict) -> str:
 
 def build_html(d: dict) -> str:
     v1, v2, v3 = d["view1_spread_of_luck"], d["view2_spectrum_of_spreads"], d["view3_sector_spectrum"]
+    sv = json.loads((RES / "spectral_view.json").read_text())
+    dif = sv["slow_band_difference_accepted_minus_control"]
+    takeaway2b = (
+        f"Accepted pairs do not show more slow-moving power than random partners. "
+        f"Difference in the 40 to 126 day band: {dif['estimate']*100:+.1f} points, 95% interval {dif['ci95_bootstrap'][0]*100:+.1f} to {dif['ci95_bootstrap'][1]*100:+.1f}, which includes zero. "
+        f"Spreads are dominated by the slowest band, which is also the least resolved over a 126-day window."
+    )
+    maths2b = json.dumps({"accepted": sv["accepted"], "control": sv["control"], "difference": dif}, indent=1)
     best, worst = v1["best"], v1["worst"]
     eg_lo, eg_hi = v1["engle_granger_range"]
     eg_range = eg_hi - eg_lo
@@ -234,6 +262,15 @@ pre{{background:{PAPER};padding:10px;border-radius:8px;overflow:auto;font-size:1
 <p class="take">{takeaway2}</p>
 <details><summary>Show the maths</summary><pre>{html.escape(maths2)}</pre>
 <p class="src">{html.escape(v2["definition"])}</p></details>
+</div>
+
+<h2>2b. Frequency view of spreads</h2>
+<div class="card">
+<p class="src">Share of spread power in three period bands. Accepted pairs against 5 random partners per window (control). Hover a bar for its value.</p>
+{_svg_view2b(sv)}
+<p class="take">{takeaway2b}</p>
+<details><summary>Show the maths</summary><pre>{html.escape(maths2b)}</pre>
+<p class="src">{html.escape(sv["construction"])}. {html.escape(sv["limitation"])}</p></details>
 </div>
 
 <h2>3. Sector spectrum</h2>
