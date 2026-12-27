@@ -25,3 +25,4 @@ details{border-top:1px solid #000;padding:12px 0}summary{cursor:pointer;font-wei
 .tape canvas{width:100%;height:clamp(260px,45vw,520px);border:2px solid #000;border-radius:16px}.tabs span{align-self:center}header h1{margin-top:4vh}
 .index,.two,.stats{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}.stats{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}.two>*{min-width:0}
 .surface{width:100%}.surface polygon:hover{stroke-width:3}.matrix{display:grid;gap:1px;min-width:640px;font-size:11px;line-height:16px}.matrix i{min-height:16px}.matrix i:hover{outline:2px solid #000}
+.short>section:not(#summary,#quant,#book){display:none}.qq{width:100%;max-width:460px;background:#f7f7f7}.qq circle{fill:#0070f3}
