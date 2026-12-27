@@ -36,6 +36,8 @@ public:
     std::int64_t best_bid() const { return bids_.begin()->first; }
     std::int64_t best_ask() const { return asks_.begin()->first; }
     std::size_t resting_orders() const { return index_.size(); }
+    // Total resting quantity at one price on one side (0 if none).
+    std::int64_t qty_at(Side side, std::int64_t price) const;
 
 private:
     struct Resting {

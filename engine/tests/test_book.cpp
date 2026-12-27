@@ -168,6 +168,18 @@ static void test_differential_random() {
     }
 }
 
+static void test_qty_at_sums_resting_lots() {
+    Book b;
+    CHECK(b.add_limit(1, Side::Buy, 100, 5).empty());
+    CHECK(b.add_limit(2, Side::Buy, 100, 7).empty());
+    CHECK(b.add_limit(3, Side::Sell, 103, 4).empty());
+    CHECK(b.qty_at(Side::Buy, 100) == 12);
+    CHECK(b.qty_at(Side::Sell, 103) == 4);
+    CHECK(b.qty_at(Side::Buy, 101) == 0);
+    CHECK(b.add_limit(4, Side::Sell, 100, 6).size() == 2);  // fills 5 then 1 at 100
+    CHECK(b.qty_at(Side::Buy, 100) == 6);
+}
+
 int main() {
     test_price_time_priority();
     test_partial_fill_and_rest();
@@ -175,6 +187,7 @@ int main() {
     test_sweep_levels_at_maker_prices();
     test_cancel();
     test_rejects_bad_input();
+    test_qty_at_sums_resting_lots();
     test_differential_random();
     std::printf("all book tests passed\n");
     return 0;

@@ -86,4 +86,18 @@ bool Book::cancel(std::uint64_t id) {
     return true;
 }
 
+std::int64_t Book::qty_at(Side side, std::int64_t price) const {
+    std::int64_t total = 0;
+    if (side == Side::Buy) {
+        auto it = bids_.find(price);
+        if (it != bids_.end())
+            for (const Resting& r : it->second) total += r.qty;
+    } else {
+        auto it = asks_.find(price);
+        if (it != asks_.end())
+            for (const Resting& r : it->second) total += r.qty;
+    }
+    return total;
+}
+
 }  // namespace engine

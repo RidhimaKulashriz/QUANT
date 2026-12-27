@@ -161,3 +161,11 @@ Still not built, and not claimed: the other eight scenes; 3D views; the shareabl
 - Five runs. Median throughput 2.07 million ops/s (range 1.97M to 2.25M). Median latency across runs: p50 167 ns, p90 432 ns, p99 6.9 µs, p99.9 14.0 µs.
 - Not measured: timer overhead (steady_clock per op). Not corrected for coordinated omission. Hot path still allocates, so these are baseline numbers, not the target design.
 - The benchmark uses random orders, not a market replay. No claim about live latency.
+
+## Order Book City and WASM (SYNTHETIC)
+
+- BUILT: engine/wasm/wasm_api.cpp compiled with zig's clang (pip package ziglang 0.17.1): wasm32-wasi, reactor model, -Oz, exports limited to the book API. Module: engine/wasm/order_book.wasm, 38,778 bytes. Imports only fd_close, fd_seek, fd_write (stubbed in the page).
+- Added Book::qty_at (sum of resting lots at one price); native test added; engine/run_tests.sh passes.
+- Tests: tests/test_order_book_wasm.py (hand-worked sequence, expected values derived by hand; reset) under wasmtime; tests/test_order_book_city.py (embedded module equals the built file; SYNTHETIC label).
+- Page: site/order_book_city.html. Runs the WASM in the browser, orders generated from a seeded PRNG (70% rest, 20% cross, 10% cancel). Checked in headless Chromium: 200 orders, 69 fills, no JavaScript errors.
+- Not done: WASM is not timed in the browser; the latency numbers on the page come from the native benchmark (different build). Hot path still allocates. Order Book City is a synthetic demo, not a market feed.
