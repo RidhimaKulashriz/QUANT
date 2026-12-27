@@ -7,6 +7,7 @@ data_access.load_visible_panel, which drops anything newer than 30 days.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -24,7 +25,7 @@ from .guards import assert_chart_safe
 ACCENT = "#1f6feb"          # the one accent colour
 GRID = "#d0d7de"
 RESULTS = Path("results")
-RECORD = Path("record_chain")
+RECORD = Path(os.environ.get("JODICHECK_RECORD_DIR", "record_chain"))
 
 
 def _layout(fig: go.Figure, x_title: str, y_title: str) -> go.Figure:
@@ -236,13 +237,18 @@ def page_broken() -> None:
 def page_verify() -> None:
     st.header(T.NAV["verify"])
     st.write(T.VERIFY_INTRO)
-    from ..record.sealed import read_chain, verify_chain
+    from ..record.sealed import chain_status, read_chain
+    status = chain_status(RECORD, key=None)
+    if status["head_problems"]:
+        st.error("Head check failed: " + "; ".join(status["head_problems"]) +
+                 ". The public chain does not match its head anchor, so records may have been removed.")
     chain = read_chain(RECORD)
     if not chain:
-        st.info(T.VERIFY_EMPTY)
+        if not status["head_problems"]:
+            st.info(T.VERIFY_EMPTY)
         return
-    res = verify_chain(RECORD, key=None)
-    ok = all(r["ok"] for r in res)
+    res = status["records"]
+    ok = status["ok"]
     st.write(T.VERIFY_OK if ok else T.VERIFY_FAIL)
     st.dataframe(pd.DataFrame([
         {"Date": line["date"], "Rule version": line["rule_version"],

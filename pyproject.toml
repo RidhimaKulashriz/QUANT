@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jodicheck"
-version = "1.0.0"
+version = "0.1.0"
 description = "Education-only NSE pairs-cointegration research app (is this pair still a pair?)."
 readme = "README.md"
 requires-python = ">=3.12"

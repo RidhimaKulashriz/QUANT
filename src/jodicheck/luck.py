@@ -84,7 +84,7 @@ def random_timing_pvalue(windows: list[tuple[np.ndarray, np.ndarray]], n_shifts:
         shifts = [int(rng.integers(len(h))) if len(h) > 1 else 0 for h, _ in prepared]
         null[k] = pnl(shifts)
     p = float((np.sum(null >= observed) + 1) / (n_shifts + 1))
-    return {"observed_gross_pnl": observed, "null_mean": float(null.mean()),
+    return {"null": null, "observed_gross_pnl": observed, "null_mean": float(null.mean()),
             "p_value": p, "n_shifts": n_shifts}
 
 
@@ -135,7 +135,8 @@ def spa_pvalue(loss_diffs: np.ndarray, n_boot: int = 1000, block: int = 21, seed
     t_obs = np.sqrt(T) * mu / sd
     stat = float(np.nanmax(t_obs)) if np.isfinite(t_obs).any() else 0.0
     thresh = -np.sqrt(2 * np.log(np.log(max(T, 4))))
-    mu_c = np.where(t_obs <= thresh, mu, 0.0)
+    # Recentring as specified: keep the observed mean where t >= threshold, else 0.
+    mu_c = np.where(t_obs >= thresh, mu, 0.0)
     rng = np.random.default_rng(seed)
     p = 1.0 / block
     boots = np.empty(n_boot)
@@ -144,10 +145,8 @@ def spa_pvalue(loss_diffs: np.ndarray, n_boot: int = 1000, block: int = 21, seed
         idx[0] = rng.integers(T)
         for t in range(1, T):
             idx[t] = rng.integers(T) if rng.random() < p else (idx[t - 1] + 1) % T
-        # Demean before resampling. The null is then centred at zero, and only the
-        # recentring term mu_c moves it. Resampling the raw differences centres the
-        # bootstrap on the observed mean, which made clearly better methods look average.
-        db = d[idx] - mu
+        # Raw resampling, no demeaning (as specified).
+        db = d[idx]
         mb = db.mean(axis=0)
         tb = np.sqrt(T) * (mb - mu_c) / sd
         boots[b] = np.nanmax(tb) if np.isfinite(tb).any() else 0.0

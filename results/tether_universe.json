@@ -1,0 +1,71 @@
+{
+  "label": "SYNTHETIC",
+  "detector": "Engle-Granger on trailing 250 days, evaluated every 20 days, alpha 0.05",
+  "caveat": "median_detection_delay_days is not informative: the detector flags most broken pairs only weakly before the break, so the first unflagged day is close to the break by construction. Read it together with flag_rate_before_break.",
+  "settings": {
+    "default_phi_0.97": {
+      "spec": {
+        "n_days": 1000,
+        "n_true": 15,
+        "n_fake": 15,
+        "n_broken": 15,
+        "break_day": 600,
+        "daily_vol": 0.012,
+        "spread_phi": 0.97,
+        "spread_sd": 0.02,
+        "beta": 1.0,
+        "seed": 0
+      },
+      "score": {
+        "true": {
+          "pairs": 15,
+          "flag_rate": 0.12456140350877193,
+          "missed_rate": 0.8754385964912281
+        },
+        "fake": {
+          "pairs": 15,
+          "false_detection_rate": 0.05964912280701754
+        },
+        "broken": {
+          "pairs": 15,
+          "flag_rate_before_break": 0.06296296296296297,
+          "missed_breaks": 0,
+          "median_detection_delay_days": 10.0,
+          "horizon_days": 400
+        }
+      }
+    },
+    "faster_phi_0.90": {
+      "spec": {
+        "n_days": 1000,
+        "n_true": 15,
+        "n_fake": 15,
+        "n_broken": 15,
+        "break_day": 600,
+        "daily_vol": 0.012,
+        "spread_phi": 0.9,
+        "spread_sd": 0.02,
+        "beta": 1.0,
+        "seed": 0
+      },
+      "score": {
+        "true": {
+          "pairs": 15,
+          "flag_rate": 0.5701754385964912,
+          "missed_rate": 0.4298245614035088
+        },
+        "fake": {
+          "pairs": 15,
+          "false_detection_rate": 0.05964912280701754
+        },
+        "broken": {
+          "pairs": 15,
+          "flag_rate_before_break": 0.662962962962963,
+          "missed_breaks": 0,
+          "median_detection_delay_days": 30.0,
+          "horizon_days": 400
+        }
+      }
+    }
+  }
+}

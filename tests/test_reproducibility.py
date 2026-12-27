@@ -32,4 +32,9 @@ def test_luck_tests_identical_for_same_seed():
     mv = np.random.default_rng(1).normal(0, 0.01, 200)
     a = random_timing_pvalue([(held, mv)], n_shifts=300, seed=9)
     b = random_timing_pvalue([(held, mv)], n_shifts=300, seed=9)
-    assert a == b
+    assert a.keys() == b.keys()
+    for k in a:
+        if isinstance(a[k], np.ndarray):
+            assert np.array_equal(a[k], b[k])
+        else:
+            assert a[k] == b[k]

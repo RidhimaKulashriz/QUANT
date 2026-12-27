@@ -178,7 +178,9 @@ def run_vectorised(
     # Return of day t is earned by the position held over (t-1, t], with the
     # weights known at the close of day t-1.
     move = np.zeros(len(sig))
-    move[1:] = wy[:-1] * ry[1:] - wx[:-1] * rx[1:]
+    # The x leg carries the sign of the hedge: spread = y - h*x, so a negative hedge is a long x leg.
+    s_h = np.sign(h)
+    move[1:] = wy[:-1] * ry[1:] - s_h[:-1] * wx[:-1] * rx[1:]
     move = np.where(np.isfinite(move), move, 0.0)
     # Gross return of day t = position held over (t-1, t] times the move on day t.
     gross_t = np.concatenate([[0.0], held[:-1] * move[1:]])
@@ -243,6 +245,10 @@ class EventSimulator:
 
     def run(self, z, hedge, rx, ry, wy, wx) -> BacktestOutcome:
         n = len(z)
+        h_arr = np.asarray(hedge.values if hasattr(hedge, "values") else hedge, dtype=float)
+        if h_arr.ndim == 0:
+            h_arr = np.full(n, float(h_arr))
+        s_h = np.sign(h_arr)
         equity = np.ones(n)
         ret = np.zeros(n)
         cost_arr = np.zeros(n)
@@ -269,7 +275,7 @@ class EventSimulator:
                 # Book the return for bar t using the position held over (t-1, t]
                 # and the weights known at the previous close.
                 if np.isfinite(ry[t]) and np.isfinite(rx[t]) and np.isfinite(wy[t - 1]) and np.isfinite(wx[t - 1]):
-                    move_arr[t] = wy[t - 1] * ry[t] - wx[t - 1] * rx[t]
+                    move_arr[t] = wy[t - 1] * ry[t] - s_h[t - 1] * wx[t - 1] * rx[t]
                     ret[t] = pos_prev * move_arr[t]
                 if pos != 0.0 and pos_prev == 0.0:
                     open_trade = {"side": np.sign(pos), "entry_bar": t, "pnl": 0.0}

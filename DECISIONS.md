@@ -235,3 +235,17 @@ The universe change was made after the first study results had been seen. The re
 
 **D64. Checked, not found wrong, not yet tested.** Kalman state is saved between fit and generate (`_last_x`, `_last_P`), so the "unsaved state" concern does not apply. The Kalman smoother covariance, OU z-scale and cost units, hedge-weight units, and the order of multiple testing relative to filtering are NOT yet checked. See STATUS.md.
 
+
+## Round 3 (audit fixes, rerun)
+
+- R3-1. SPA recentring follows the spec: mu_c = mu where the statistic is at or above the threshold, else 0; resampling is raw (no demeaning). Consequence: a clearly bad method alone gets p ≈ 0.47 instead of 1.0. This is a resampling artifact, reported as such, not as evidence the method is good.
+- R3-2. Gumbel copula h-function corrected to C * A^(1/θ−1) * a^(θ−1) / u. Covered by a numerical-derivative test.
+- R3-3. Kalman: em_train keeps the final filtered state; smoother cross-covariance uses Ps[t+1] @ C.T. Covered by a brute-force posterior test.
+- R3-4. Selection: Benjamini-Hochberg runs over all candidate pairs first; hard filters are applied afterwards (accept_pairs).
+- R3-5. OU: z is measured in stationary-sd units (sigma_stat = sigma_eps / sqrt(1 − φ²)); costs are converted into z units (ou_cost_in_z).
+- R3-6. Backtest hedge sign: the x-leg move carries sign(hedge). Latent while require_positive_hedge is on.
+- R3-7. Emptied chain with public/head.json present fails in verify.py and the app (chain_status). Records without a head also fail.
+- R3-8. The study now saves dev_returns.csv and timing_null.csv; charts are drawn only from saved files (scripts/make_charts.py).
+- R3-9. Results after the round-3 rerun replace the pre-fix numbers (distance dev Sharpe 0.845, was 0.729; see results/study.json). Pre-fix numbers are not cited.
+- R3-10. VEDL stays excluded permanently (reason in config.yaml). Price history is not adjusted.
+- R3-11. The old holdout is void. results/holdout_locked.json is not cited and was not re-run.

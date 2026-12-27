@@ -115,9 +115,11 @@ def _h_function(family: str, params: dict, u: np.ndarray, v: np.ndarray) -> np.n
         return u ** (-th - 1) * base ** (-(1 + 1 / th))
     if family == "gumbel":
         th = params["theta"]
-        a = ((-np.log(u)) ** th + (-np.log(v)) ** th) ** (1.0 / th)
-        C = np.exp(-a)
-        return C / v * a ** (1 - 1 / th) * (-np.log(v)) ** (th - 1)
+        a, b = -np.log(u), -np.log(v)
+        A = a ** th + b ** th
+        C = np.exp(-(A ** (1.0 / th)))
+        # Derivative of C with respect to u, so h(v|u) is the conditional CDF of V given U.
+        return C * A ** (1.0 / th - 1.0) * a ** (th - 1.0) / u
     raise ValueError(family)
 
 

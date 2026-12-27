@@ -105,6 +105,22 @@ def append_record(chain_dir: Path, record: dict, key: str) -> dict:
     return line
 
 
+def chain_status(chain_dir: Path, key: str | None = None) -> dict:
+    """Whole-chain check used by verify.py and the app.
+
+    An empty chain with a head anchor is a failure: the records were removed.
+    Records without a head anchor are also a failure, because nothing can be checked against them.
+    """
+    chain_dir = Path(chain_dir)
+    head_exists = (chain_dir / "public" / "head.json").exists()
+    records = verify_chain(chain_dir, key) if (chain_dir / "public" / "chain.jsonl").exists() else []
+    if not records and not head_exists:
+        return {"ok": True, "empty": True, "records": [], "head_problems": []}
+    head_problems = verify_head(chain_dir)
+    ok = not head_problems and all(r["ok"] for r in records)
+    return {"ok": ok, "empty": not records, "records": records, "head_problems": head_problems}
+
+
 def verify_head(chain_dir: Path) -> list[str]:
     """Compare the public chain with the head anchor. Returns a list of problems (empty = ok)."""
     chain_dir = Path(chain_dir)

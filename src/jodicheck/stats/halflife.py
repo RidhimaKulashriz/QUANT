@@ -57,11 +57,15 @@ def fit_ou(spread: pd.Series, dt: float = 1.0) -> dict:
     mu = c / (1.0 - phi)
     # sigma from discrete OU variance: Var(eps) = sigma^2 (1-phi^2)/(2 theta)
     sigma = sigma_eps * np.sqrt(2.0 * theta / (1.0 - phi * phi))
+    # Stationary sd of the OU process: sigma / sqrt(2 theta) = sigma_eps / sqrt(1 - phi^2).
+    # This, not the diffusion sigma, is the unit of the z-score.
+    sigma_stat = sigma_eps / np.sqrt(1.0 - phi * phi)
     half_life = np.log(2.0) / theta if theta > 0 else float("inf")
     return {
         "theta": float(theta),
         "mu": float(mu),
         "sigma": float(sigma),
+        "sigma_stat": float(sigma_stat),
         "half_life": float(half_life),
         "phi": phi,
     }
