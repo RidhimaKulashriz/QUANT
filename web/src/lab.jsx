@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Lines } from './charts'
 const sample = Array.from({ length: 500 }, (_, i) => { const a = 100 + i * .05 + 6 * Math.sin(i / 40); return `${a.toFixed(2)},${(a * .8 + 2.5 * Math.sin(i / 7) + Math.sin(i / 3)).toFixed(2)}` }).join('\n')
 const avg = a => a.reduce((s, v) => s + v, 0) / a.length
-function run(text, entry, bps) {
+export function run(text, entry, bps) {
   const p = text.split('\n').map(l => l.split(/[,\t;]+/).slice(-2).map(Number)).filter(r => r.length === 2 && r.every(v => v > 0))
   if (p.length < 100) return null
   const y = p.map(r => Math.log(r[0])), x = p.map(r => Math.log(r[1])), cut = Math.floor(p.length * .6)

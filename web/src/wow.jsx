@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 
 export function Galaxy({ pairs, stocks }) {
-  const ref = useRef()
+  const ref = useRef(), paused = useRef(false), [stop, setStop] = useState(false)
   useEffect(() => {
     const c = ref.current, g = c.getContext('2d'), n = stocks.length
     const nodes = stocks.map((s, i) => { const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996; return { s, p: [r * Math.cos(a), y, r * Math.sin(a)] } })
     const at = Object.fromEntries(nodes.map(v => [v.s.symbol, v]))
     let ax = .3, ay = 0, drag = null, mouse = null, raf, t = 0
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const draw = () => {
-      const w = c.width = c.clientWidth * devicePixelRatio, h = c.height = c.clientHeight * devicePixelRatio, R = Math.min(w, h) * .4
-      if (!drag && !still) ay += .003
-      t += .006
+    let last = 0
+    const draw = (now = 0) => {
+      const dt = Math.min(now - last, 50) / 16.7; last = now
+      const w = Math.round(c.clientWidth * devicePixelRatio), h = Math.round(c.clientHeight * devicePixelRatio), R = Math.min(w, h) * .4
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h } else g.clearRect(0, 0, w, h)
+      if (!paused.current) { if (!drag) ay += .005 * dt; t += .008 * dt }
       for (const v of nodes) {
         const [x, y, z] = v.p, x1 = x * Math.cos(ay) - z * Math.sin(ay), z1 = x * Math.sin(ay) + z * Math.cos(ay)
         const y1 = y * Math.cos(ax) - z1 * Math.sin(ax), z2 = y * Math.sin(ax) + z1 * Math.cos(ax), k = 2.6 / (2.6 - z2)
@@ -38,7 +39,7 @@ export function Galaxy({ pairs, stocks }) {
     c.onpointerup = c.onpointercancel = () => (drag = null)
     draw(); return () => cancelAnimationFrame(raf)
   }, [])
-  return <figure className="galaxy"><canvas ref={ref} aria-label="3D network of stocks and accepted pairs" /><figcaption>Drag to spin. Dots are stocks, sized by volatility; lines are pairs accepted in development windows.</figcaption></figure>
+  return <figure className={stop ? 'galaxy stopped' : 'galaxy'}><canvas ref={ref} aria-label="3D network of stocks and accepted pairs" /><figcaption><button onClick={() => { paused.current = !stop; setStop(!stop) }}>{stop ? 'Play' : 'Pause'}</button> Drag to spin. Dots are stocks, sized by volatility; lines are pairs accepted in development windows.</figcaption></figure>
 }
 
 export function Search({ items }) {

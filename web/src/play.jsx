@@ -1,28 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Lines, Bars, INK, nice, num } from './charts'
 
-const fresh = () => ({ z: [0], pos: 0, pnl: 0, bot: 0, botPos: 0, hist: [0], botHist: [0] })
-function step(s, act) {
-  const last = s.z.at(-1), z = last * .94 + (Math.random() - .5) * .9, move = z - last
-  const botPos = Math.abs(z) > 1.5 ? -Math.sign(z) : z * s.botPos >= 0 ? 0 : s.botPos
-  const pnl = s.pnl + s.pos * move, bot = s.bot + s.botPos * move
-  return { ...s, z: [...s.z, z].slice(-120), pnl, bot, botPos, hist: [...s.hist, pnl].slice(-120), botHist: [...s.botHist, bot].slice(-120) }
-}
-export function Game() {
-  const [s, set] = useState(fresh), [on, run] = useState(false), [speed, setSpeed] = useState(5)
-  useEffect(() => { if (!on) return; const t = setInterval(() => set(step), 1000 / speed); return () => clearInterval(t) }, [on, speed])
-  const trade = pos => set(v => ({ ...v, pos, pnl: v.pnl - Math.abs(pos - v.pos) * .05 }))
-  useEffect(() => {
-    const key = e => { if (e.target.matches('input,textarea,select')) return; const p = { b: 1, s: -1, x: 0 }[e.key]; if (p !== undefined) trade(p) }
-    addEventListener('keydown', key); return () => removeEventListener('keydown', key)
-  }, [])
-  return <section id="play"><h2>Beat the bot</h2><p>A simulated gap moves live. Buy when you think it will rise, sell when you think it will fall. Keys: B buy, S sell, X close. Each change costs a little.</p>
-    <div className="tabs"><button onClick={() => run(!on)}>{on ? 'Pause' : 'Start'}</button><button onClick={() => trade(1)} aria-pressed={s.pos === 1}>Buy</button><button onClick={() => trade(-1)} aria-pressed={s.pos === -1}>Sell</button><button onClick={() => trade(0)}>Close</button><button onClick={() => { run(false); set(fresh()) }}>Reset</button></div>
-    <label>Speed {speed} ticks a second<input type="range" min="1" max="20" value={speed} onChange={e => setSpeed(+e.target.value)} /></label>
-    <div className="stats"><div><b>{num(s.pnl)}</b>your score</div><div><b>{num(s.bot)}</b>bot score</div><div><b>{['Short', 'Flat', 'Long'][s.pos + 1]}</b>your position</div></div>
-    <div className="two"><Lines series={[{ n: 'gap', c: '#0070f3', d: s.z }]} guides={[-1.5, 0, 1.5]} /><Lines series={[{ n: 'you', c: '#000', d: s.hist }, { n: 'bot', c: '#e5484d', d: s.botHist }]} guides={[0]} /></div></section>
-}
-
 const stats = r => {
   let v = 1, p = 1, dd = 0
   const eq = r.map(x => { v *= 1 + x; p = Math.max(p, v); dd = Math.min(dd, v / p - 1); return v })
