@@ -1,0 +1,414 @@
+{
+ "label": "REAL",
+ "scope": "development windows, 17 windows, 23 accepted pair-windows",
+ "view1_spread_of_luck": {
+  "trials": [
+   {
+    "method": "distance",
+    "entry": 2.0,
+    "stop": 4.0,
+    "sharpe": 0.4591
+   },
+   {
+    "method": "engle_granger",
+    "entry": 2.0,
+    "stop": 4.0,
+    "sharpe": -0.2574
+   },
+   {
+    "method": "kalman",
+    "entry": 2.0,
+    "stop": 4.0,
+    "sharpe": -0.5701
+   },
+   {
+    "method": "ou_bertram",
+    "entry": 2.0,
+    "stop": 4.0,
+    "sharpe": 0.0831
+   },
+   {
+    "method": "copula",
+    "entry": 2.0,
+    "stop": 4.0,
+    "sharpe": -0.3079
+   },
+   {
+    "method": "pca",
+    "entry": 2.0,
+    "stop": 4.0,
+    "sharpe": -0.1093
+   },
+   {
+    "method": "engle_granger",
+    "entry": 1.5,
+    "stop": 3.0,
+    "sharpe": -0.3497
+   },
+   {
+    "method": "engle_granger",
+    "entry": 1.5,
+    "stop": 4.0,
+    "sharpe": -0.4966
+   },
+   {
+    "method": "engle_granger",
+    "entry": 1.5,
+    "stop": 5.0,
+    "sharpe": -0.4966
+   },
+   {
+    "method": "engle_granger",
+    "entry": 2.0,
+    "stop": 3.0,
+    "sharpe": -0.2746
+   },
+   {
+    "method": "engle_granger",
+    "entry": 2.0,
+    "stop": 4.0,
+    "sharpe": -0.2574
+   },
+   {
+    "method": "engle_granger",
+    "entry": 2.0,
+    "stop": 5.0,
+    "sharpe": -0.2574
+   },
+   {
+    "method": "engle_granger",
+    "entry": 2.5,
+    "stop": 3.0,
+    "sharpe": 0.2815
+   },
+   {
+    "method": "engle_granger",
+    "entry": 2.5,
+    "stop": 4.0,
+    "sharpe": 0.2318
+   },
+   {
+    "method": "engle_granger",
+    "entry": 2.5,
+    "stop": 5.0,
+    "sharpe": 0.2318
+   }
+  ],
+  "n_trials": 15,
+  "best": {
+   "method": "distance",
+   "entry": 2.0,
+   "stop": 4.0,
+   "sharpe": 0.4591
+  },
+  "worst": {
+   "method": "kalman",
+   "entry": 2.0,
+   "stop": 4.0,
+   "sharpe": -0.5701
+  },
+  "engle_granger_range": [
+   -0.4966,
+   0.2815
+  ],
+  "note": "The Engle-Granger entry 2.0, stop 4.0 is logged twice (default run and grid); the count of 15 includes it twice (DECISIONS R3-20)."
+ },
+ "view2_spectrum_of_spreads": {
+  "n": 23,
+  "min": 8.8,
+  "median": 11.0,
+  "max": 16.3,
+  "bins": [
+   {
+    "from": 8,
+    "to": 9,
+    "count": 2
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "count": 4
+   },
+   {
+    "from": 10,
+    "to": 11,
+    "count": 5
+   },
+   {
+    "from": 11,
+    "to": 12,
+    "count": 3
+   },
+   {
+    "from": 12,
+    "to": 13,
+    "count": 2
+   },
+   {
+    "from": 13,
+    "to": 14,
+    "count": 4
+   },
+   {
+    "from": 14,
+    "to": 15,
+    "count": 1
+   },
+   {
+    "from": 15,
+    "to": 16,
+    "count": 1
+   },
+   {
+    "from": 16,
+    "to": 17,
+    "count": 1
+   },
+   {
+    "from": 17,
+    "to": 18,
+    "count": 0
+   }
+  ],
+  "definition": "Spectrum here means the spread of reversion half-lives (days) across accepted pairs. It is not a frequency transform.",
+  "empty_windows": 8,
+  "n_windows": 17
+ },
+ "view3_sector_spectrum": [
+  {
+   "sector": "metals",
+   "pair_windows": 5,
+   "median_half_life": 13.7,
+   "members": 6
+  },
+  {
+   "sector": "public_banks",
+   "pair_windows": 5,
+   "median_half_life": 9.2,
+   "members": 6
+  },
+  {
+   "sector": "energy",
+   "pair_windows": 3,
+   "median_half_life": 10.1,
+   "members": 7
+  },
+  {
+   "sector": "fmcg",
+   "pair_windows": 3,
+   "median_half_life": 11.3,
+   "members": 7
+  },
+  {
+   "sector": "it",
+   "pair_windows": 3,
+   "median_half_life": 12.0,
+   "members": 6
+  },
+  {
+   "sector": "pharma",
+   "pair_windows": 2,
+   "median_half_life": 13.2,
+   "members": 7
+  },
+  {
+   "sector": "auto",
+   "pair_windows": 1,
+   "median_half_life": 10.1,
+   "members": 6
+  },
+  {
+   "sector": "private_banks",
+   "pair_windows": 1,
+   "median_half_life": 11.0,
+   "members": 7
+  }
+ ],
+ "pairs": [
+  {
+   "window": "2017-10-19",
+   "x": "BPCL",
+   "y": "POWERGRID",
+   "eg_p": 0.0012,
+   "half_life": 8.9,
+   "sector": "energy"
+  },
+  {
+   "window": "2017-10-19",
+   "x": "DABUR",
+   "y": "NESTLEIND",
+   "eg_p": 0.0022,
+   "half_life": 11.8,
+   "sector": "fmcg"
+  },
+  {
+   "window": "2017-10-19",
+   "x": "BPCL",
+   "y": "NTPC",
+   "eg_p": 0.0028,
+   "half_life": 10.1,
+   "sector": "energy"
+  },
+  {
+   "window": "2018-10-26",
+   "x": "AXISBANK",
+   "y": "ICICIBANK",
+   "eg_p": 0.001,
+   "half_life": 11.0,
+   "sector": "private_banks"
+  },
+  {
+   "window": "2018-10-26",
+   "x": "HINDALCO",
+   "y": "TATASTEEL",
+   "eg_p": 0.0017,
+   "half_life": 9.0,
+   "sector": "metals"
+  },
+  {
+   "window": "2018-10-26",
+   "x": "EICHERMOT",
+   "y": "HEROMOTOCO",
+   "eg_p": 0.0018,
+   "half_life": 10.1,
+   "sector": "auto"
+  },
+  {
+   "window": "2019-05-07",
+   "x": "CANBK",
+   "y": "UNIONBANK",
+   "eg_p": 0.0005,
+   "half_life": 9.2,
+   "sector": "public_banks"
+  },
+  {
+   "window": "2019-05-07",
+   "x": "CANBK",
+   "y": "PNB",
+   "eg_p": 0.0009,
+   "half_life": 9.0,
+   "sector": "public_banks"
+  },
+  {
+   "window": "2019-11-11",
+   "x": "INFY",
+   "y": "TCS",
+   "eg_p": 0.0007,
+   "half_life": 15.8,
+   "sector": "it"
+  },
+  {
+   "window": "2019-11-11",
+   "x": "HINDALCO",
+   "y": "NATIONALUM",
+   "eg_p": 0.0011,
+   "half_life": 8.8,
+   "sector": "metals"
+  },
+  {
+   "window": "2019-11-11",
+   "x": "SAIL",
+   "y": "TATASTEEL",
+   "eg_p": 0.0026,
+   "half_life": 14.8,
+   "sector": "metals"
+  },
+  {
+   "window": "2019-11-11",
+   "x": "HINDALCO",
+   "y": "SAIL",
+   "eg_p": 0.0032,
+   "half_life": 13.7,
+   "sector": "metals"
+  },
+  {
+   "window": "2020-05-18",
+   "x": "INFY",
+   "y": "TCS",
+   "eg_p": 0.0011,
+   "half_life": 12.0,
+   "sector": "it"
+  },
+  {
+   "window": "2020-05-18",
+   "x": "HINDUNILVR",
+   "y": "NESTLEIND",
+   "eg_p": 0.0015,
+   "half_life": 11.3,
+   "sector": "fmcg"
+  },
+  {
+   "window": "2020-05-18",
+   "x": "JSWSTEEL",
+   "y": "NATIONALUM",
+   "eg_p": 0.0029,
+   "half_life": 16.3,
+   "sector": "metals"
+  },
+  {
+   "window": "2020-11-12",
+   "x": "LUPIN",
+   "y": "SUNPHARMA",
+   "eg_p": 0.0,
+   "half_life": 12.5,
+   "sector": "pharma"
+  },
+  {
+   "window": "2020-11-12",
+   "x": "BIOCON",
+   "y": "SUNPHARMA",
+   "eg_p": 0.0009,
+   "half_life": 13.8,
+   "sector": "pharma"
+  },
+  {
+   "window": "2020-11-12",
+   "x": "HINDUNILVR",
+   "y": "NESTLEIND",
+   "eg_p": 0.0011,
+   "half_life": 10.9,
+   "sector": "fmcg"
+  },
+  {
+   "window": "2020-11-12",
+   "x": "HCLTECH",
+   "y": "TCS",
+   "eg_p": 0.0022,
+   "half_life": 10.0,
+   "sector": "it"
+  },
+  {
+   "window": "2020-11-12",
+   "x": "BANKBARODA",
+   "y": "CANBK",
+   "eg_p": 0.0025,
+   "half_life": 13.5,
+   "sector": "public_banks"
+  },
+  {
+   "window": "2021-05-20",
+   "x": "NTPC",
+   "y": "ONGC",
+   "eg_p": 0.0002,
+   "half_life": 10.6,
+   "sector": "energy"
+  },
+  {
+   "window": "2022-05-25",
+   "x": "INDIANB",
+   "y": "SBIN",
+   "eg_p": 0.0019,
+   "half_life": 9.1,
+   "sector": "public_banks"
+  },
+  {
+   "window": "2023-12-04",
+   "x": "CANBK",
+   "y": "UNIONBANK",
+   "eg_p": 0.0004,
+   "half_life": 13.7,
+   "sector": "public_banks"
+  }
+ ],
+ "caveat": "Small sample: 23 pair-windows across 17 windows, and 8 windows had no accepted pair. Results are development-period only."
+}
