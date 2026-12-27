@@ -1,0 +1,8 @@
+{
+  "page": "site/luck_machine_3d.html",
+  "label": "REAL (summary only)",
+  "three_ready": true,
+  "status_text": "3D view running. Drag to orbit. Bars: observed Sharpe. Amber plates: null mean. Summary only, not a null distribution.",
+  "console_errors": [],
+  "screenshot": "docs/visual/luck_machine_3d_desktop.png"
+}
