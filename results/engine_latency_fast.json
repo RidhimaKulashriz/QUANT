@@ -1,0 +1,47 @@
+{
+ "label": "SYNTHETIC",
+ "workload": "10% cancel, 70% resting limit orders, 20% aggressive orders (may cross)",
+ "ops": 1000000,
+ "timed_ops": 900000,
+ "seed": 12345,
+ "total_seconds": 0.172741,
+ "ops_per_second": 5789030,
+ "fills": 361765,
+ "resting_orders_end": 475477,
+ "allocations_in_timed_loop": 0,
+ "note": "same workload and seed as results/engine_latency.json; prices shifted into the window; 5 runs; medians and per-run values reported; timer overhead not separately measured; the timed loop counts heap allocations with a replaced operator new",
+ "runs": 5,
+ "ops_per_second_runs": [
+  5789030,
+  5437153,
+  5795686,
+  5667161,
+  6883234
+ ],
+ "ops_per_second_median": 5789030,
+ "latency_ns_median_of_runs": {
+  "p50": 114.0,
+  "p90": 225.0,
+  "p99": 408.0,
+  "p99_9": 603.0
+ },
+ "latency_ns_first_run": {
+  "p50": 110.0,
+  "p90": 226.0,
+  "p99": 411.0,
+  "p99_9": 603.0
+ },
+ "allocations_in_timed_loop_all_runs": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "fills_match_baseline": true,
+ "book": "FastBook: fixed 256-tick window, preallocated pool, open-addressing index, intrusive FIFO per level",
+ "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+ "flags": "-std=c++20 -O2 -DNDEBUG",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+ "machine": "x86_64"
+}
