@@ -73,7 +73,7 @@ A label that asked whether the pair still passed the test was dropped. It fired 
   - Fix: hedge = last training close ratio y/x (Distance, Copula); hedge = beta_returns * y/x (PCA, beta exposed in fit_info).
   - Proof: 6 hedge tests pass; full suite 119 passed; ruff clean.
   - NOT DONE yet: study rerun with old vs new numbers side by side; README and chart corrections for this change.
-- Tasks A2 to D16: NOT DONE (A2 is the next task).
+- Remaining work from the brief: NOT DONE. The labels "A2 to D16" used in earlier replies were shorthand, not a written plan; no task list exists in the repo. Open items: copula and PCA on returns and sectors (exact requirement unclear, needs user confirmation); the universe and trade-count explanations; fresh-clone rerun; risk limits; research methods; C++ engine and WASM; Verilog top-of-book; remaining TETHER scenes and charts; screenshots; paper; DEFENCE.md; static site; CI on GitHub; Dockerfile.
 - Push: not pushed. The branch is local only. Pushing to main is not permitted by the rules of this request, and the token provided in chat was not used.
 
 ## TETHER: e-value alarm (SYNTHETIC; guarantee does not hold as implemented)
