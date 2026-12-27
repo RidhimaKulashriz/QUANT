@@ -1,0 +1,65 @@
+{
+  "label": "REAL",
+  "scope": "development period only (not out-of-sample)",
+  "entries": [
+    1.5,
+    2.0,
+    2.5
+  ],
+  "stops": [
+    3.0,
+    4.0,
+    5.0
+  ],
+  "cells": [
+    {
+      "entry": 1.5,
+      "stop": 3.0,
+      "sharpe": -0.3496890352099587
+    },
+    {
+      "entry": 1.5,
+      "stop": 4.0,
+      "sharpe": -0.4966113176963647
+    },
+    {
+      "entry": 1.5,
+      "stop": 5.0,
+      "sharpe": -0.4966113176963647
+    },
+    {
+      "entry": 2.0,
+      "stop": 3.0,
+      "sharpe": -0.274598029575781
+    },
+    {
+      "entry": 2.0,
+      "stop": 4.0,
+      "sharpe": -0.25737658764718496
+    },
+    {
+      "entry": 2.0,
+      "stop": 5.0,
+      "sharpe": -0.25737658764718496
+    },
+    {
+      "entry": 2.5,
+      "stop": 3.0,
+      "sharpe": 0.2814733062074212
+    },
+    {
+      "entry": 2.5,
+      "stop": 4.0,
+      "sharpe": 0.2318375728063095
+    },
+    {
+      "entry": 2.5,
+      "stop": 5.0,
+      "sharpe": 0.2318375728063095
+    }
+  ],
+  "min": -0.4966113176963647,
+  "max": 0.2814733062074212,
+  "positive_cells": 3,
+  "takeaway": "Engle-Granger's development Sharpe runs from -0.50 to +0.28 across 9 entry and stop settings, and only 3 of them are positive. The sign depends on the thresholds."
+}
