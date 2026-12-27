@@ -12,6 +12,8 @@ JodiCheck is a research project about Indian listed companies. It asks a simple 
 
 ![Two stocks drift apart and the gap closes](docs/visual/idea_animation.svg)
 
+![How each result is produced](docs/visual/readme/pipeline.svg)
+
 Two stocks that usually move together can drift apart. A "pair trade" bets that the gap will close again. JodiCheck tests that bet honestly, using only information that was available at the time.
 
 ---
@@ -43,25 +45,25 @@ The "before" column is from before the hedge sizing fix. The copula's "now" valu
 
 ## 1. Costs: how much is left after trading costs?
 
-![Total return as costs rise](docs/charts/01_cost_sweep.png)
+![Total return by method at 0x, 1x, 2x and 3x costs](docs/visual/readme/costs.svg)
 
 Costs are shown as a multiple of the default. Every method gets worse as costs rise. The distance method stays positive at 1× costs (12.5%) and 2× costs (8.9%), and is still positive at 3× (5.2%).
 
 ## 2. Risk-adjusted return, and the luck check
 
-![Sharpe ratio by method](docs/charts/02_sharpe_by_method.png)
+![Deflated Sharpe probability against the 0.95 bar](docs/visual/readme/scorecard.svg)
 
 The Sharpe ratio is return per unit of risk. The deflated Sharpe ratio (DSR) is the chance the result is real after allowing for the 15 settings we tried. The usual bar is 0.95. The distance method reaches 0.37, so the result is weaker than it first looked and is not confirmed.
 
 ## 3. Random timing: could the same bets, at random dates, do as well?
 
-![Random timing test](docs/charts/03_random_timing_null.png)
+![Histogram of random-timing results with the real strategy marked](docs/visual/readme/timing_null.svg)
 
 The grey bars show what happens when each strategy's trades are moved to random dates. The coloured marker is the real strategy. Only the distance method sits clearly to the right of its grey bars, so its timing carries some information. That is weak evidence, not proof.
 
 ## 4. Health labels and warnings: the negative result
 
-![Health labels and warning check](docs/charts/04_health_negative_result.png)
+![Stay rate by health label](docs/visual/readme/health.svg)
 
 We tested whether the project's "Healthy / Weakening / Broken" labels predict which pairs are still linked 126 trading days later. They do not. The warning flag is no better than guessing that most pairs break. This is the most important limit of the current work.
 
@@ -73,7 +75,7 @@ We tested whether the project's "Healthy / Weakening / Broken" labels predict wh
 
 We planted 15 true pairs, 15 fake pairs and 15 pairs that break at day 600, then ran the plain cointegration test. Because we wrote the answers in, we can count its misses and false alarms exactly.
 
-![Synthetic universe detection](docs/charts/06_universe_detection.png)
+![Share of planted pairs flagged](docs/visual/readme/detection_synthetic.svg)
 
 - Default setting (spread persistence 0.97): the test flags 12.5% of true pairs and 6.0% of fake pairs. The 6% false-alarm rate is close to the 5% it is set to.
 - Faster setting (persistence 0.90): it flags 57% of true pairs and 66% of breaking pairs.
@@ -131,6 +133,7 @@ python -m jodicheck.data.fetch          # downloads prices into data_cache/ (git
 PYTHONPATH=src python -m jodicheck.study
 PYTHONPATH=src python -m jodicheck.health_test
 python scripts/make_charts.py           # draws the charts from saved results only
+python scripts/build_readme_visuals.py  # draws the animated SVGs in docs/visual/readme/ from saved results
 PYTHONPATH=src pytest                   # 147 tests
 ```
 
