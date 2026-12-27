@@ -106,12 +106,12 @@ def timing_null(study, null):
     )
     body.append(f'<line x1="{x0}" y1="{y0+ph}" x2="{x0+pw}" y2="{y0+ph}" stroke="{INK}"/>')
     body.append(
-        f'<text class="t" x="20" y="34" font-size="20" font-weight="bold">'
-        f"Could random timing do as well? (distance method)</text>"
+        '<text class="t" x="20" y="34" font-size="20" font-weight="bold">'
+        "Could random timing do as well? (distance method)</text>"
     )
     body.append(
-        f'<text class="s" x="20" y="58" font-size="14">Grey: the same trades moved to 5,000 random dates. '
-        f"Blue: the real strategy.</text>"
+        '<text class="s" x="20" y="58" font-size="14">Grey: the same trades moved to 5,000 random dates. '
+        "Blue: the real strategy.</text>"
     )
     body.append(
         f'<text class="t" x="{x0}" y="{y0+ph+40}" font-size="15">'
@@ -148,12 +148,12 @@ def costs(study):
 
     body, css = [], []
     body.append(
-        f'<text class="t" x="20" y="34" font-size="20" font-weight="bold">'
-        f"Trading costs: total return by method</text>"
+        '<text class="t" x="20" y="34" font-size="20" font-weight="bold">'
+        "Trading costs: total return by method</text>"
     )
     body.append(
-        f'<text class="s" x="20" y="58" font-size="14">Each group is one cost level. '
-        f"Blue is the distance method. Grey bars are the other methods.</text>"
+        '<text class="s" x="20" y="58" font-size="14">Each group is one cost level. '
+        "Blue is the distance method. Grey bars are the other methods.</text>"
     )
     body.append(_tag(W - 90, 14, "REAL"))
     zero = ypix(0)
@@ -166,7 +166,7 @@ def costs(study):
     k = 0
     for li, lev in enumerate(levels):
         gx = x0 + li * gw + 15
-        for mi, (key, label) in enumerate(names):
+        for mi, (key, _label) in enumerate(names):
             v = study["cost_sweep"][key][lev]
             bx = gx + mi * bw
             top = min(ypix(v), zero)
@@ -214,12 +214,12 @@ def scorecard(study):
     x0, pw = 190, 480
     body, css = [], []
     body.append(
-        f'<text class="t" x="20" y="34" font-size="20" font-weight="bold">'
-        f"Is the risk-adjusted result confirmed?</text>"
+        '<text class="t" x="20" y="34" font-size="20" font-weight="bold">'
+        "Is the risk-adjusted result confirmed?</text>"
     )
     body.append(
-        f'<text class="s" x="20" y="58" font-size="14">Deflated Sharpe ratio (DSR): the chance the result is real '
-        f"after allowing for 15 settings. The bar is 0.95.</text>"
+        '<text class="s" x="20" y="58" font-size="14">Deflated Sharpe ratio (DSR): the chance the result is real '
+        "after allowing for 15 settings. The bar is 0.95.</text>"
     )
     body.append(_tag(W - 90, 14, "REAL"))
     rows = list(names.items())
@@ -270,11 +270,11 @@ def health(hd):
     st = hd["stay_rate_by_label"]
     order = ["Healthy", "Weakening", "Broken"]
     W, H = 720, 340
-    x0, y0, pw, ph = 170, 90, 480, 180
+    x0, y0, pw = 170, 90, 480
     body, css = [], []
     body.append(
-        f'<text class="t" x="20" y="34" font-size="20" font-weight="bold">'
-        f"Do Healthy labels predict which pairs keep working?</text>"
+        '<text class="t" x="20" y="34" font-size="20" font-weight="bold">'
+        "Do Healthy labels predict which pairs keep working?</text>"
     )
     body.append(
         f'<text class="s" x="20" y="58" font-size="14">Share of pairs still linked {hd["forward_days"]} '
@@ -321,19 +321,19 @@ def detection(univ):
     settings = [("default_phi_0.97", "Persistence 0.97", COBALT), ("faster_phi_0.90", "Persistence 0.90", AMBER)]
     body, css = [], []
     body.append(
-        f'<text class="t" x="20" y="34" font-size="20" font-weight="bold">'
-        f"Can the test find planted pairs? (known answers)</text>"
+        '<text class="t" x="20" y="34" font-size="20" font-weight="bold">'
+        "Can the test find planted pairs? (known answers)</text>"
     )
     body.append(
-        f'<text class="s" x="20" y="58" font-size="14">We wrote 15 true, 15 fake and 15 broken pairs into a '
-        f"simulated market. Share flagged by the test.</text>"
+        '<text class="s" x="20" y="58" font-size="14">We wrote 15 true, 15 fake and 15 broken pairs into a '
+        "simulated market. Share flagged by the test.</text>"
     )
     body.append(_tag(W - 110, 14, "SYNTHETIC"))
     gw = pw / len(groups)
     k = 0
     for gi, (gl, key, field) in enumerate(groups):
         gx = x0 + gi * gw
-        for si, (sk, sl, col) in enumerate(settings):
+        for si, (sk, _sl, col) in enumerate(settings):
             v = univ["settings"][sk]["score"][key][field]
             bw = gw / 3.2
             bx = gx + 14 + si * (bw + 8)
@@ -354,7 +354,7 @@ def detection(univ):
             f'<text class="s" x="{gx+gw/2:.1f}" y="{y0+ph+22}" font-size="12" text-anchor="middle">{gl}</text>'
         )
     body.append(f'<line x1="{x0}" y1="{y0+ph}" x2="{x0+pw}" y2="{y0+ph}" stroke="{INK}"/>')
-    for si, (sk, sl, col) in enumerate(settings):
+    for si, (_sk, sl, col) in enumerate(settings):
         body.append(
             f'<rect x="{x0+si*170}" y="78" width="14" height="14" fill="{col}"/>'
             f'<text class="t" x="{x0+si*170+22}" y="90" font-size="13">{sl}</text>'
@@ -394,7 +394,7 @@ def pipeline():
     W, H = 760, 230
     body, css = [], []
     body.append(
-        f'<text class="t" x="20" y="34" font-size="20" font-weight="bold">How each result is produced</text>'
+        '<text class="t" x="20" y="34" font-size="20" font-weight="bold">How each result is produced</text>'
     )
     body.append(_tag(W - 90, 14, "REAL"))
     bw, gap = 108, 12
