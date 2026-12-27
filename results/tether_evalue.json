@@ -1,0 +1,22 @@
+{
+  "label": "SYNTHETIC",
+  "alpha": 0.05,
+  "train_days": 250,
+  "series_days": 1000,
+  "break_day": 600,
+  "planted": {
+    "phi": 0.9,
+    "innovation_sd": 0.02
+  },
+  "paths": 1000,
+  "null_false_alarm_rate_true_params": 0.044,
+  "null_false_alarm_rate_estimated_250d": 0.182,
+  "null_mc_standard_error": 0.012201475320632338,
+  "null_false_alarm_rate_estimated_500d": 0.099,
+  "finding": "With the true parameters the alarm holds its alpha. With parameters estimated from past data the false-alarm rate is inflated (see the estimated rates). The anytime guarantee does not hold on real data as implemented.",
+  "break_detection_rate": 0.863,
+  "break_alarm_after_break_rate": 0.743,
+  "break_median_delay_days": 137.0,
+  "break_alarm_before_break_rate": 0.13904982618771727,
+  "note": "Parameters are estimated on the first 250 days only. Ville's bound is exact only with known parameters."
+}
