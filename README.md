@@ -118,6 +118,10 @@ python verify.py record_chain --key <key>   # checks the sealed record chain
 
 Results are written to `results/`. The file `results/study.json` holds every number quoted above. The charts read only from saved files, so they cannot drift from the results.
 
+## Live page (first TETHER scene)
+
+`site/index.html` is a static page with the first scene: two synthetic pairs, one that holds and one that breaks, plus the test results and the score verdict. Open it in any browser. Everything on it is synthetic.
+
 ## Project files
 
 | Path | What it holds |

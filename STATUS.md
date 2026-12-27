@@ -12,7 +12,7 @@ Last updated: 2026-12-27. Branch `round-3-audit-fixes`.
 
 - `PYTHONPATH=src pytest`: **108 passed** (with the price cache present; 2 tests skip without it).
 - `ruff check src tests verify.py app.py scripts`: clean.
-- **Intermittent failure:** one full run failed early in round 3 (test name not captured). Eight later full runs passed, three of them in this round. It is still open and not explained.
+- **Intermittent failure:** one full run failed early in round 3 (test name not captured). Eleven later full runs passed. It is still open and not explained.
 - Not run: fresh-clone test with data download; Docker build (Docker not installed here); the reveal workflow in GitHub.
 
 ## Round-3 fixes (applied and tested)
@@ -55,7 +55,17 @@ The first holdout run is **void**. Its file is `results/void/holdout_run1_VOID.j
 
 A label that asked whether the pair still passed the test was dropped. It fired on pairs that never broke (71–82% of rows), because the test has low power. It is kept as a check only.
 
+## TETHER: first scene built (static page)
+
+- `site/index.html`: the **Tether** scene as a static page. Two synthetic pairs (one holds, one breaks, with the break marked), the plain test's results, and the Bond Fragility Score verdict with its interval. Palette and fonts follow the brief. Labelled SYNTHETIC. No external resources.
+- Tests: `tests/test_site.py` checks that the page builds, loads nothing external, carries the palette and labels, and states the verdict.
+- **Not checked:** a visual screenshot (no browser is set up here), so overlaps and mobile layout are unverified.
+
 ## TETHER: not built
+
+Still not built, and not claimed: the other eight scenes; 3D views; the shareable moments (Snap the Tether, Beat Random, poster export, 60-second tour); the supporting charts with tooltips, zoom and maths drawers; survival analysis; e-values; adaptive conformal intervals; HJB; path signatures; Hawkes; the C++ engine; the Verilog top-of-book; the WASM engine; the deeper engine; the research paper; DEFENCE.md; the live site beyond the single page.
+
+## Earlier list (kept for reference)
 
 - **Tether scene** (the interactive pair-state view), the Constellation, Luck Machine, Parameter Terrain, Spectrum, Order Book City, Autopsy, Strategy Graveyard and Symbol Atlas scenes.
 - **Shareable moments:** Snap the Tether, Beat Random, poster PNG export, 60-second autoplay tour.
