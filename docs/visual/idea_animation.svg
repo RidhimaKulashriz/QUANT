@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="Two stock prices move together, drift apart, then the gap closes">
+  <style>
+    .a { fill:none; stroke:#4C6FFF; stroke-width:3; stroke-linecap:round; stroke-dasharray:900; stroke-dashoffset:900; animation: draw 6s ease-in-out infinite; }
+    .b { fill:none; stroke:#0A1128; stroke-width:3; stroke-linecap:round; stroke-dasharray:900; stroke-dashoffset:900; animation: draw 6s ease-in-out infinite; }
+    .gap { fill:#FFB020; opacity:.85; animation: gap 6s ease-in-out infinite; transform-origin: 470px 150px; }
+    .lbl { font: 14px sans-serif; fill:#0A1128; }
+    @keyframes draw { 0% {stroke-dashoffset:900} 60% {stroke-dashoffset:0} 100% {stroke-dashoffset:0} }
+    @keyframes gap { 0%,25% {transform:scaleY(0.1)} 55% {transform:scaleY(1)} 85%,100% {transform:scaleY(0.1)} }
+  </style>
+  <rect width="640" height="260" fill="#F5F7FB"/>
+  <text x="20" y="28" class="lbl">Two stocks that usually move together</text>
+  <path class="a" d="M20,120 C120,90 180,150 260,120 S400,80 470,110 S560,140 620,120"/>
+  <path class="b" d="M20,140 C120,110 180,170 260,140 S400,100 470,130 S560,160 620,140"/>
+  <rect class="gap" x="478" y="60" width="14" height="110" rx="3"/>
+  <text x="20" y="235" class="lbl">When the gap grows wide, the method bets it will close. The test asks: did it, after costs?</text>
+</svg>
