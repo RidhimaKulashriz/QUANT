@@ -1,0 +1,14 @@
+[
+  {
+    "page": "index",
+    "view": "desktop",
+    "file": "docs/visual/index_desktop.png",
+    "errors": []
+  },
+  {
+    "page": "index",
+    "view": "phone",
+    "file": "docs/visual/index_phone.png",
+    "errors": []
+  }
+]
