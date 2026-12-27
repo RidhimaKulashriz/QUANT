@@ -29,6 +29,8 @@ export function Docs() {
 
 export function Book() {
   const api = useRef(), id = useRef(1), [, tick] = useState(0), [log, setLog] = useState([]), [price, setP] = useState(100), [qty, setQ] = useState(10), [err, setErr] = useState('')
+  const [live, setLive] = useState(false)
+  useEffect(() => { if (!live) return; const t = setInterval(() => { const side = Math.random() < .5 ? 0 : 1; add(side, 100 + Math.round((Math.random() - .5) * 10) + (side ? 1 : -1), 1 + Math.floor(Math.random() * 12)) }, 250); return () => clearInterval(t) }, [live])
   const add = (side, p, q) => {
     const a = api.current, me = id.current++, n = a.book_add(BigInt(me), side, BigInt(p), BigInt(q))
     const fills = Array.from({ length: n }, (_, i) => `Order ${me} filled ${a.book_fill_qty(i)} at ${a.book_fill_price(i)} against order ${a.book_fill_maker(i)}`)
@@ -46,7 +48,7 @@ export function Book() {
   const levels = api.current ? Array.from({ length: 25 }, (_, i) => 112 - i).map(p => [p, Number(api.current.book_qty_at(0, BigInt(p))), Number(api.current.book_qty_at(1, BigInt(p)))]).filter(l => l[1] || l[2]) : []
   return <section id="book"><h2>Trade on the C++ order book</h2><p>This is the engine from engine/, compiled to WebAssembly. Prices are whole ticks and the orders are simulated.</p>
     <p>{err}</p><div className="tabs"><label>Price<input type="number" value={price} onChange={e => setP(+e.target.value)} /></label><label>Quantity<input type="number" value={qty} onChange={e => setQ(+e.target.value)} /></label>
-      {['Buy', 'Sell'].map((s, i) => <button key={s} disabled={!api.current || !(price > 0 && qty > 0)} onClick={() => add(i, Math.round(price), Math.round(qty))}>{s}</button>)}<button disabled={!api.current} onClick={reset}>Reset</button></div>
+      {['Buy', 'Sell'].map((s, i) => <button key={s} disabled={!api.current || !(price > 0 && qty > 0)} onClick={() => add(i, Math.round(price), Math.round(qty))}>{s}</button>)}<button disabled={!api.current} onClick={reset}>Reset</button><button disabled={!api.current} aria-pressed={live} onClick={() => setLive(!live)}>{live ? 'Stop live orders' : 'Start live orders'}</button></div>
     <div className="two"><div>{levels.map(([p, b, a]) => <div className="level" key={p} onClick={() => setP(p)}><span><b style={{ width: Math.min(b * 3, 100) + '%' }}>{b || ''}</b></span><em>{p}</em><span><s style={{ width: Math.min(a * 3, 100) + '%' }}>{a || ''}</s></span></div>)}</div>
       <div><h3>Fills</h3>{log.length ? log.map((l, i) => <div key={i}>{l}</div>) : <p>Send a buy at 101 or higher to get a fill.</p>}</div></div></section>
 }
