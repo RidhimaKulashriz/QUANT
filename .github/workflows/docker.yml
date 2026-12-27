@@ -1,0 +1,38 @@
+name: docker
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t quant-app:ci .
+
+      - name: Start container
+        run: docker run -d --name quant -p 8501:8501 quant-app:ci
+
+      - name: Wait for the app and check it responds
+        run: |
+          set -u
+          ok=0
+          for i in $(seq 1 60); do
+            health=$(curl -s -o /tmp/health.txt -w '%{http_code}' http://127.0.0.1:8501/_stcore/health || true)
+            if [ "$health" = "200" ] && [ "$(cat /tmp/health.txt)" = "ok" ]; then ok=1; break; fi
+            sleep 2
+          done
+          if [ "$ok" != "1" ]; then
+            echo "app did not report healthy"; docker logs quant; exit 1
+          fi
+          root=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8501/)
+          echo "health=ok root=$root"
+          if [ "$root" != "200" ]; then echo "root page returned $root"; docker logs quant; exit 1; fi
+
+      - name: Stop container
+        if: always()
+        run: docker rm -f quant || true
