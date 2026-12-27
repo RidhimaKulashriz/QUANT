@@ -1,0 +1,96 @@
+{
+  "pages": [
+    {
+      "page": "autopsy.html",
+      "svg_charts": 1,
+      "toolbars": 1,
+      "zoom_changes_view": true,
+      "reset_restores_view": true,
+      "png_bytes": 118589,
+      "errors": []
+    },
+    {
+      "page": "constellation.html",
+      "svg_charts": 1,
+      "toolbars": 1,
+      "zoom_changes_view": true,
+      "reset_restores_view": true,
+      "png_bytes": 76260,
+      "errors": []
+    },
+    {
+      "page": "index.html",
+      "svg_charts": 2,
+      "toolbars": 2,
+      "zoom_changes_view": true,
+      "reset_restores_view": true,
+      "png_bytes": 75990,
+      "errors": []
+    },
+    {
+      "page": "luck_machine.html",
+      "svg_charts": 1,
+      "toolbars": 1,
+      "zoom_changes_view": true,
+      "reset_restores_view": true,
+      "png_bytes": 97137,
+      "errors": []
+    },
+    {
+      "page": "order_book_city.html",
+      "svg_charts": 1,
+      "toolbars": 1,
+      "zoom_changes_view": true,
+      "reset_restores_view": true,
+      "png_bytes": 27910,
+      "errors": []
+    },
+    {
+      "page": "parameter_terrain.html",
+      "svg_charts": 1,
+      "toolbars": 1,
+      "zoom_changes_view": true,
+      "reset_restores_view": true,
+      "png_bytes": 52994,
+      "errors": []
+    },
+    {
+      "page": "spectrum.html",
+      "svg_charts": 4,
+      "toolbars": 4,
+      "zoom_changes_view": true,
+      "reset_restores_view": true,
+      "png_bytes": 47153,
+      "errors": []
+    },
+    {
+      "page": "strategy_graveyard.html",
+      "svg_charts": 1,
+      "toolbars": 1,
+      "zoom_changes_view": true,
+      "reset_restores_view": true,
+      "png_bytes": 141973,
+      "errors": []
+    },
+    {
+      "page": "symbol_atlas.html",
+      "svg_charts": 1,
+      "toolbars": 1,
+      "zoom_changes_view": true,
+      "reset_restores_view": true,
+      "png_bytes": 93025,
+      "errors": []
+    },
+    {
+      "page": "tether_3d.html",
+      "svg_charts": 1,
+      "toolbars": 1,
+      "zoom_changes_view": true,
+      "reset_restores_view": true,
+      "png_bytes": 48020,
+      "errors": []
+    }
+  ],
+  "failed": [],
+  "label": "tool check only; chart values not checked"
+}
