@@ -93,7 +93,7 @@ A label that asked whether the pair still passed the test was dropped. It fired 
   - Price-time priority, partial fills, cancels, input rejection. Differential test vs a brute-force reference (20 runs x 2,000 random ops, every fill and invariant checked).
   - Build: g++ -std=c++20 with -Werror and AddressSanitizer + UndefinedBehaviorSanitizer. Result: all tests passed, exit 0.
   - Mutation check: a last-in-first-out bug is caught by the price-time test (exit 1).
-  - NOT DONE in the engine: the hot path still allocates (std::map, std::deque); no cache-aligned ladder, no intrusive queues, no SPSC queue, no binary feed handler, no pre-trade risk or kill switch, no deterministic replay, no latency measurement (p50/p99/p99.9 not measured), no hardware counters, no fuzzing beyond the differential test, no WASM build.
+  - NOT DONE in the engine: the hot path still allocates (std::map, std::deque); no cache-aligned ladder, no intrusive queues, no SPSC queue, no binary feed handler, no pre-trade risk or kill switch, no deterministic replay, latency measured for the baseline only (see below; not for an optimised design), no hardware counters, no fuzzing beyond the differential test, no WASM build.
   - Verilog top-of-book: NOT DONE (iverilog and verilator are not installed; no simulator to test against).
 - **Spectrum: DEFINED by the user as ALL THREE views (not built).** (1) Spread of luck: how results vary across random seeds and settings. (2) Spectral view: frequency content of each pair's spread (cycles and half-lives). (3) Sector spectrum: how pair results vary by sector. Each needs its own data and tests.
 - **Spectrum scene: BUILT (REAL, development period only), with two gaps against the definition.** site/spectrum.html; results/spectrum.json; scripts/build_spectrum.py; tests/test_spectrum.py (6 tests, all numbers recomputed from saved files). Hub link added; hub test count updated 6 to 7.
@@ -152,3 +152,11 @@ Still not built, and not claimed: the other eight scenes; 3D views; the shareabl
 - **Fresh-clone run with the data download:** not done.
 - **`results/holdout_locked.json`:** moved to `results/void/` with the name `holdout_run1_VOID.json`. It is still in the git history and is still readable.
 - **Holdout:** you approved the protocol thresholds. The protocol is not yet locked, because the code is still changing. Lock it once the code is frozen.
+
+## Engine latency (SYNTHETIC workload, measured on the baseline book)
+
+- Build: g++ 14.2.0, -std=c++20 -O2 -DNDEBUG, Intel Xeon 2.60 GHz, x86_64. Script: engine/bench/run_bench.sh. Output: results/engine_latency.json. Test: tests/test_engine_latency.py (2 tests).
+- Workload: 1,000,000 ops, fixed seed. 10% cancel, 70% resting limit orders, 20% aggressive orders that may cross. First 10% of ops are not timed.
+- Five runs. Median throughput 2.07 million ops/s (range 1.97M to 2.25M). Median latency across runs: p50 167 ns, p90 432 ns, p99 6.9 µs, p99.9 14.0 µs.
+- Not measured: timer overhead (steady_clock per op). Not corrected for coordinated omission. Hot path still allocates, so these are baseline numbers, not the target design.
+- The benchmark uses random orders, not a market replay. No claim about live latency.

@@ -1,0 +1,38 @@
+{
+ "label": "SYNTHETIC",
+ "workload": "10% cancel, 70% resting limit orders, 20% aggressive orders (may cross)",
+ "ops": 1000000,
+ "timed_ops": 900000,
+ "seed": 12345,
+ "total_seconds": 0.482083,
+ "ops_per_second": 2074332,
+ "fills": 361765,
+ "resting_orders_end": 475477,
+ "allocates_on_hot_path": true,
+ "note": "each op is timed with steady_clock; the timer overhead was not measured separately; measured as-is, not optimised; 5 runs, same seed, same workload; medians and range reported, not one run",
+ "runs": 5,
+ "ops_per_second_runs": [
+  2074332,
+  2251474,
+  2060094,
+  2081873,
+  1970571
+ ],
+ "ops_per_second_median": 2074332,
+ "latency_ns_median_of_runs": {
+  "p50": 167.0,
+  "p90": 432.0,
+  "p99": 6898.0,
+  "p99_9": 13959.0
+ },
+ "latency_ns_first_run": {
+  "p50": 167.0,
+  "p90": 435.0,
+  "p99": 6898.0,
+  "p99_9": 11836.0
+ },
+ "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+ "flags": "-std=c++20 -O2 -DNDEBUG",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+ "machine": "x86_64"
+}
