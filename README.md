@@ -168,45 +168,13 @@ Every picture below was made from files in this repository. The label on each on
 | ![Health](docs/visual/readme/health.svg) | Stay rate by health label | REAL |
 | ![Detection](docs/visual/readme/detection_synthetic.svg) | Share of planted pairs flagged | SYNTHETIC |
 
-### Live pages (2D and 3D, screenshots)
+## Website
 
-Each live page is in `site/`. The screenshot is taken by the scripts in `scripts/`. The 3D views load Three.js 0.160.0 from a pinned CDN address only when asked, and each has a 2D fallback.
+The public website lives in `web/` (React, Vite, Tailwind CSS). Build it with:
 
-| Page | Desktop view | Phone view | Label |
-|---|---|---|---|
-| First scene, pair that holds and breaks (`site/index.html`) | ![](docs/visual/index_desktop.png) | ![](docs/visual/index_phone.png) | SYNTHETIC |
-| Constellation (`site/constellation.html`) | ![](docs/visual/constellation_desktop.png) | ![](docs/visual/constellation_phone.png) | SYNTHETIC |
-| Luck Machine (`site/luck_machine.html`) | ![](docs/visual/luck_machine_desktop.png) | ![](docs/visual/luck_machine_phone.png) | REAL (development) |
-| Parameter Terrain (`site/parameter_terrain.html`) | ![](docs/visual/parameter_terrain_desktop.png) | ![](docs/visual/parameter_terrain_phone.png) | REAL (development) |
-| Spectrum (`site/spectrum.html`) | ![](docs/visual/spectrum_desktop.png) | ![](docs/visual/spectrum_phone.png) | REAL (development) |
-| Strategy Graveyard (`site/strategy_graveyard.html`) | ![](docs/visual/strategy_graveyard_desktop.png) | ![](docs/visual/strategy_graveyard_phone.png) | REAL (development) |
-| Autopsy (`site/autopsy.html`) | ![](docs/visual/autopsy_desktop.png) | ![](docs/visual/autopsy_phone.png) | SYNTHETIC |
-| Symbol Atlas (`site/symbol_atlas.html`) | ![](docs/visual/symbol_atlas_desktop.png) | ![](docs/visual/symbol_atlas_phone.png) | REAL (development) |
-| Order Book City (`site/order_book_city.html`) | ![](docs/visual/order_book_city_desktop.png) | ![](docs/visual/order_book_city_phone.png) | SYNTHETIC |
-| Hub (`site/scenes.html`) | ![](docs/visual/scenes_desktop.png) | ![](docs/visual/scenes_phone.png) | — |
-| **3D:** Tether (`site/tether_3d.html`) | ![](docs/visual/tether_3d_desktop.png) | — | SYNTHETIC |
-| **3D summary:** Luck Machine (`site/luck_machine_3d.html`) | ![](docs/visual/luck_machine_3d_desktop.png) | — | REAL (summary only, not a null distribution) |
-
-Not yet built as 3D: Constellation, Parameter Terrain, Spectrum, Autopsy, Strategy Graveyard, Symbol Atlas, Order Book City. Their 2D views are above.
-
-## Live pages (static, open in any browser)
-
-| Page | What it shows | Label |
-|---|---|---|
-| `site/index.html` | First scene: a pair that holds and a pair that breaks | SYNTHETIC |
-| `site/constellation.html` | Which planted pairs the test finds | SYNTHETIC |
-| `site/luck_machine.html` | Distance method against random-timing nulls | REAL (development) |
-| `site/luck_machine_3d.html` | Luck Machine 3D summary (six numbers, not a distribution) | REAL (development) |
-| `site/parameter_terrain.html` | Engle-Granger settings grid | REAL (development) |
-| `site/spectrum.html` | Luck in the settings, reversion speed, sectors | REAL (development) |
-| `site/strategy_graveyard.html` | All 15 logged trials | REAL (development) |
-| `site/autopsy.html` | One planted pair, day by day | SYNTHETIC |
-| `site/symbol_atlas.html` | Stock price history checks | REAL (development) |
-| `site/order_book_city.html` | C++ order book in WebAssembly, in the browser | SYNTHETIC |
-| `site/tether_3d.html` | Planted pairs as spheres on ropes (3D, with 2D fallback) | SYNTHETIC |
-| `site/scenes.html` | Hub linking all pages | — |
-
-Every chart page has zoom buttons, keyboard focus on each mark, and a "Save PNG" button.
+```bash
+cd web && npm install && npm run build   # output: web/dist
+```
 
 ## Licence
 

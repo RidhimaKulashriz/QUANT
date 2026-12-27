@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0b0b0c;
+  --paper: #f6f5f1;
+  --line: rgba(11, 11, 12, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", "Noto Sans JP", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Spectrum vortex */
+.vortex {
+  background: conic-gradient(
+    from 0deg,
+    #ff3b30,
+    #ff9500,
+    #ffd60a,
+    #34c759,
+    #00c7be,
+    #0a84ff,
+    #5e5ce6,
+    #bf5af2,
+    #ff2d92,
+    #ff3b30
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 0%, #000 22%, #000 62%, transparent 70%);
+  mask-image: radial-gradient(circle, transparent 0%, #000 22%, #000 62%, transparent 70%);
+  filter: blur(28px) saturate(1.2);
+  animation: spin 28s linear infinite;
+}
+.vortex-sharp {
+  background: repeating-conic-gradient(from 0deg, #0b0b0c 0deg 1deg, transparent 1deg 6deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 12%, #000 13%, #000 55%, transparent 56%);
+  mask-image: radial-gradient(circle, transparent 12%, #000 13%, #000 55%, transparent 56%);
+  animation: spin 60s linear infinite reverse;
+  opacity: 0.35;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.spectrum-bar {
+  background: linear-gradient(
+    90deg,
+    #ff3b30,
+    #ff9500,
+    #ffd60a,
+    #34c759,
+    #00c7be,
+    #0a84ff,
+    #5e5ce6,
+    #bf5af2,
+    #ff2d92
+  );
+  background-size: 200% 100%;
+  animation: shift 12s linear infinite;
+}
+@keyframes shift {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+.line-mask > span {
+  display: block;
+  transform: translateY(105%);
+  animation: rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes rise {
+  to {
+    transform: none;
+  }
+}
+
+.disc-row .tags span {
+  transition: color 0.3s;
+}
+.disc-row:hover .tags span {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vortex,
+  .vortex-sharp,
+  .marquee,
+  .spectrum-bar {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
