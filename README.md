@@ -266,13 +266,6 @@ Every decision, with the reasons and the mistakes that were corrected along the 
 
 ---
 
-## What surprised me
-
-_(Left blank for the author.)_
-
-## What failed
-
-_(Left blank for the author.)_
 
 ---
 
