@@ -46,7 +46,7 @@ def test_largest_moves_are_reported_not_hidden():
     assert len(d["largest_one_day_moves"]) == 3
     assert max(abs(m["move"]) for m in d["largest_one_day_moves"]) > 0.4
     html = (ROOT / "site" / "symbol_atlas.html").read_text()
-    assert "Open data-quality item" in html and "Not verified" in html
+    assert "Checked against news reports" in html and "Not an exact match" in html
 
 
 def test_page_label_and_no_emoji():

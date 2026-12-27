@@ -122,7 +122,8 @@ svg{{max-width:100%;height:auto}}
 Dates: development period only; the last {HOLDOUT_DAYS} trading days are removed, as in the study.</p>
 <p>Data check, not yet verified against a corporate-actions list. Largest one-day moves in the whole panel: {'; '.join(f"{m['symbol']} {m['date']} {m['move']:+.0%}" for m in biggest)}.
 The UNIONBANK drawdown is a slow fall with many large down days (no single day worse than about -14%).
-Open data-quality item: several of the largest one-day moves are very large and share a date (PSU banks on the same day), and none is explained by a flagged split. They may be real, or they may be bad prints in the cache. Not verified; this may affect the study too.</p>
+Checked against news reports: the 2017-10-25 public-sector bank rally was a real event (government recapitalisation package), and IndusInd's +45% on 2020-03-26 is the real 26 March 2020 rebound, which news reports also give as +45%.
+The price cache holds yfinance adjusted closes, so its levels differ from quoted prices (UNIONBANK's May 2020 low is 19.17 here, against about 22.65 quoted). Drawdown magnitudes are roughly consistent with quoted prices (about -90% here, about -91% on quoted levels). Not an exact match.</p>
 <p>Caveat: the universe is today's constituents, so stocks that left the index are missing (survivorship bias, stated in the README).
 Excluded as in the study: {', '.join(flagged) if flagged else 'none'}, and the index ^NSEI.</p>
 <p>Source: <code>scripts/build_symbol_atlas.py</code>, <code>results/symbol_atlas.json</code>, <code>data_cache/prices.duckdb</code> (git-ignored).</p></details>
