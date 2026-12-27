@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Lines, Bars, Heat, charts, nice, INK } from './charts'
 import Lab from './lab'
 import Desk from './desk'
+import Quant from './quant'
 import Pitch from './pitch'
 import { Search } from './search'
 import Tape from './tape'
@@ -79,15 +80,15 @@ function Explorer() {
     <h2>Study visuals</h2><div className="two">{Object.entries(visuals).map(([k, u]) => <img key={k} src={u} loading="lazy" alt={nice(k.split('/').pop())} />)}</div></section>
 }
 
-const nav = [['summary', 'Summary'], ['desk', 'Desk'], ['replay', 'Replay'], ['mix', 'Mixer'], ['methods', 'Methods'], ['lab', 'Pair lab'], ['book', 'Order book'], ['code', 'Code'], ['docs', 'Reports'], ['network', 'Pairs'], ['stocks', 'Stocks'], ['research', 'Research']]
+const nav = [['summary', 'Summary'], ['desk', 'Desk'], ['replay', 'Replay'], ['mix', 'Mixer'], ['quant', 'Analytics'], ['methods', 'Methods'], ['lab', 'Pair lab'], ['book', 'Order book'], ['code', 'Code'], ['docs', 'Reports'], ['network', 'Pairs'], ['stocks', 'Stocks'], ['research', 'Research']]
 function App() {
   return <><Search items={[...nav.map(([i, l]) => [l, i]), ...atlas.rows.map(r => [r.symbol, 'stocks', r.symbol]), ...paths.map(p => [p.replace('../../', ''), 'code', p])]} />
     <header><h1>A research lab for stocks that move together.</h1>
     <p>JodiCheck tests six pairs-trading methods on Indian listed companies, with costs, luck checks and a C++ order book behind it. The distance method beat random timing; its edge is not yet confirmed.</p>
     <Tape />
-    <div className="index">{nav.map(([i, l]) => <a key={i} href={'#' + i}><b>{l}</b>{{ summary: 'Results, speed and mistakes', desk: 'Scan pairs on NSE prices', replay: 'Watch history unfold', mix: 'Blend methods, test luck', methods: 'Equity, drawdown, costs, heatmaps', lab: 'Upload prices, paper backtest', book: 'Live C++ engine in your browser', code: 'Python, C++, Verilog and tests', docs: 'Paper, decisions, Q&A', network: 'Interactive pair network', stocks: 'Risk map and search', research: 'Every data file, charted' }[i]}</a>)}</div>
+    <div className="index">{nav.map(([i, l]) => <a key={i} href={'#' + i}><b>{l}</b>{{ summary: 'Results, speed and mistakes', desk: 'Scan pairs on NSE prices', quant: '3D surfaces, risk, correlation', replay: 'Watch history unfold', mix: 'Blend methods, test luck', methods: 'Equity, drawdown, costs, heatmaps', lab: 'Upload prices, paper backtest', book: 'Live C++ engine in your browser', code: 'Python, C++, Verilog and tests', docs: 'Paper, decisions, Q&A', network: 'Interactive pair network', stocks: 'Risk map and search', research: 'Every data file, charted' }[i]}</a>)}</div>
     <dl>{[['Project', 'JodiCheck'], ['Researcher', 'Ridhima Kulashri'], ['Data', 'Indian listed companies, development period'], ['Deflated Sharpe', '0.37 (bar 0.95)']].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></header>
-    <main><Pitch /><Desk pairs={spectrum.pairs} symbols={atlas.rows.map(r => r.symbol).sort()} /><Replay rets={rets} dates={dates} /><Mixer rets={rets} dates={dates} /><Compare /><Lab /><Book /><Code /><Network /><Stocks /><Explorer /><Docs /></main>
+    <main><Pitch /><Desk pairs={spectrum.pairs} symbols={atlas.rows.map(r => r.symbol).sort()} /><Replay rets={rets} dates={dates} /><Mixer rets={rets} dates={dates} /><Quant rets={rets} dates={dates} terrain={get('parameter_terrain')} symbols={[...new Set(spectrum.pairs.flatMap(p => [p.x, p.y]))].sort()} /><Compare /><Lab /><Book /><Code /><Network /><Stocks /><Explorer /><Docs /></main>
     <footer><a href="https://github.com/RidhimaKulashriz/QUANT">Source code</a>. Historical research, not trading advice.</footer>
     <nav>{nav.map(([i, l]) => <a key={i} href={'#' + i}>{l}</a>)}</nav></>
 }

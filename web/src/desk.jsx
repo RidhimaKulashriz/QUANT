@@ -1,17 +1,19 @@
 import { useState, useEffect } from 'react'
 import { Lines } from './charts'
 import { run } from './lab'
+import { Surface } from './quant'
 
+const ENTRIES = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3], COSTS = [0, 10, 20, 30, 40, 50]
 const cache = {}
-const load = s => cache[s] ||= fetch('/api/prices?symbol=' + encodeURIComponent(s)).then(r => r.json()).then(j => new Map(j.days)).catch(() => { delete cache[s]; return null })
+export const load = s => cache[s] ||= fetch('/api/prices?symbol=' + encodeURIComponent(s)).then(r => r.json()).then(j => new Map(j.days)).catch(() => { delete cache[s]; return null })
 const demo = (k, i) => { const a = 100 + i * .05 + 6 * Math.sin(i / 40 + k); return [a, a * .8 + 2.5 * Math.sin(i / 7 + k) + Math.sin(i / 3)] }
 async function evaluate(x, y, k, entry, bps) {
   const [a, b] = await Promise.all([load(x), load(y)])
   let dates = a && b ? [...a.keys()].filter(d => b.has(d)) : [], real = dates.length >= 100
   const px = real ? dates.map(d => [a.get(d), b.get(d)]) : Array.from({ length: 500 }, (_, i) => demo(k, i))
   if (!real) dates = px.map((_, i) => 'day ' + (i + 1))
-  const r = run(px.map(p => p.join(',')).join('\n'), entry, bps)
-  return r && { ...r, x, y, real, last: px.at(-1), kf: kalman(px), dates: dates.slice(-r.z.length), now: r.z.at(-1) }
+  const text = px.map(p => p.join(',')).join('\n'), r = run(text, entry, bps)
+  return r && { ...r, text, x, y, real, last: px.at(-1), kf: kalman(px), dates: dates.slice(-r.z.length), now: r.z.at(-1) }
 }
 function kalman(px) {
   let a = Math.log(px[0][0]) - Math.log(px[0][1]), b = 1, p = 1, q = 0, s = 1
@@ -48,6 +50,7 @@ export default function Desk({ pairs, symbols }) {
             <p>With ₹{money.toLocaleString('en-IN')}: about {Math.floor(legA / cur.last[0])} shares of {cur.x} and {Math.floor((money - legA) / cur.last[1])} of {cur.y}, on opposite sides{cur.beta < 0 ? ' (negative hedge ratio: avoid this pair)' : ''}. Holding a short overnight in India needs futures, which trade in fixed lots.</p>
             <h3>Gap (z-score)</h3><Lines series={[{ n: 'z', c: '#0070f3', d: cur.z.slice(0, shown) }]} x={cur.dates} guides={[-entry, 0, entry]} />
             <h3>Paper profit and loss after costs</h3><Lines series={[{ n: 'equity', c: '#000', d: cur.curve.slice(0, shown) }]} x={cur.dates} guides={[1]} />
+            <h3>Which settings would have worked on this pair?</h3><Surface xs={ENTRIES} ys={COSTS} z={COSTS.map(c => ENTRIES.map(e => (run(cur.text, e, c).curve.at(-1) - 1) * 100))} xName="entry z" yName="cost in bps" format={v => v.toFixed(1) + '%'} />
             <h3>Kalman filter hedge ratio, updated day by day</h3><Lines series={[{ n: 'beta', c: '#8e4ec6', d: cur.kf }]} /></>}</div></div></>}
   </section>
 }
