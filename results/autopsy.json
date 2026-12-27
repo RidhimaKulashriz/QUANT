@@ -1,0 +1,10 @@
+{
+  "label": "SYNTHETIC",
+  "pair": "broken_24",
+  "break_day": 600,
+  "flagged_before": 5,
+  "n_before": 18,
+  "flagged_after": 1,
+  "n_after": 20,
+  "takeaway": "The planted link breaks on day 600. The plain test flagged broken_24 on 5 of 18 days before the break and on 1 of 20 days after it. The break is clear in the spread, but the test's flags do not follow it."
+}
