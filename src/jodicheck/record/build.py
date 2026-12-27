@@ -26,7 +26,10 @@ def todays_pairs(panel, sector_of, cfg) -> list[dict]:
     over the last 504 days, with the hedge ratio from that window.
     """
 
+    from ..backtest.engine import rolling_z
+    from ..backtest.walkforward import _z_window_for
     from ..stats.cointegration import engle_granger
+    from ..stats.halflife import half_life_ols
 
     train = panel.iloc[-cfg["backtest"]["train_days"]:]
     chosen, _ = pick_pairs(train, sector_of, cfg)
@@ -36,7 +39,9 @@ def todays_pairs(panel, sector_of, cfg) -> list[dict]:
         common = x.index.intersection(y.index)
         eg = engle_granger(y.loc[common], x.loc[common])
         sp = eg.spread
-        z = float((sp.iloc[-1] - sp.mean()) / sp.std(ddof=1))
+        # Same z the engine uses: rolling window from the half-life, not the full training window.
+        win = _z_window_for(half_life_ols(sp), cfg)
+        z = float(rolling_z(sp, win, False).iloc[-1])
         entry = cfg["backtest"]["z_entry"]
         state = "above normal" if z >= entry else ("below normal" if z <= -entry else "within normal range")
         hl = health_label(panel[c.x], panel[c.y])

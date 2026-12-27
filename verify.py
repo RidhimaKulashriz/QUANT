@@ -77,6 +77,22 @@ def check(chain_dir: Path, key: str | None) -> list[tuple[str, bool, list[str]]]
     return results
 
 
+def head_check(chain_dir: Path) -> list[str]:
+    """Compare the public chain with public/head.json. Standalone: no package import."""
+    head_path = chain_dir / "public" / "head.json"
+    if not head_path.exists():
+        return ["head anchor is missing"]
+    head = json.loads(head_path.read_text())
+    lines = [json.loads(x) for x in (chain_dir / "public" / "chain.jsonl").read_text().splitlines() if x.strip()]
+    problems = []
+    if len(lines) != head["count"]:
+        problems.append(f"chain has {len(lines)} records, head anchor says {head['count']}")
+    last = lines[-1]["record_sha256"] if lines else "0" * 64
+    if last != head["last_hash"]:
+        problems.append("last record does not match the head anchor")
+    return problems
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify the JodiCheck sealed record.")
     ap.add_argument("chain_dir", nargs="?", default="record_chain")
@@ -87,7 +103,11 @@ def main() -> int:
     if not results:
         print(f"No records found in {chain_dir}/public/chain.jsonl")
         return 0
+    head_problems = head_check(chain_dir)
     failed = 0
+    if head_problems:
+        failed += 1
+        print("HEAD  FAIL  " + "; ".join(head_problems))
     for date, ok, problems in results:
         if ok:
             print(f"{date}  PASS")
@@ -95,7 +115,7 @@ def main() -> int:
             failed += 1
             print(f"{date}  FAIL  " + "; ".join(problems))
     mode = "with key (encrypted copies decrypted)" if args.key else "without key (hashes and links only)"
-    print(f"\n{len(results)} records checked {mode}. Failed: {failed}.")
+    print(f"\n{len(results)} records checked {mode}. Head anchor: {'FAIL' if head_problems else 'ok'}. Failed: {failed}.")
     return 1 if failed else 0
 
 

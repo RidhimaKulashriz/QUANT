@@ -44,7 +44,7 @@ src/jodicheck/
   study.py              Full development study and holdout lock. Writes results/study.json
   record/               Sealed daily record: build, encrypted publish, delayed reveal
   app/                  Streamlit pages, plain-language text, cached data access, safety guard
-tests/                  68 tests (lookahead, hand-calculated trade, costs, BH, luck tools, record, safety, reproducibility)
+tests/                  80 tests (lookahead, hand-calculated trade, costs, BH, luck tools, record and truncation, copula densities, SPA, health-warning lift, safety, reproducibility)
 results/                Study output, health-test output, freeze manifest, void-holdout note, draft protocol
 DECISIONS.md            Numbered decisions (D1–D60) with reasons. Read this before trusting any number
 .github/workflows/      CI (tests), daily record, daily reveal
@@ -109,21 +109,22 @@ The final study universe has **50 stocks**, plus the ^NSEI benchmark column.
 
 The development study has 17 walk-forward windows. The holdout is void (see below), so no holdout result is reported.
 
-Sharpe ratio, development data, default settings, final 50-stock universe:
+Sharpe ratio, development data, default settings, final 50-stock universe (after the audit fixes, see STATUS.md):
 
 | Method | Sharpe | Trades | Total return, 0× costs | Total return, 1× costs | DSR probability | Random-timing p |
 |---|---|---|---|---|---|---|
-| Distance | 0.729 | 121 | 60.5% | 48.2% | 0.58 | 0.001 |
-| PCA | 0.122 | 120 | 13.1% | 5.5% | 0.06 | 0.141 |
-| Copula | 0.054 | 89 | 7.5% | 1.2% | 0.04 | 0.544 |
-| Kalman | 0.001 | 128 | 7.4% | −1.1% | 0.03 | 0.059 |
-| Engle-Granger | −0.272 | 121 | −6.0% | −13.3% | 0.00 | 0.285 |
-| OU (Bertram) | −0.499 | 246 | 0.9% | −10.9% | 0.00 | 0.349 |
+| Distance | 0.729 | 166 | 60.5% | 48.2% | 0.559 | 0.001 |
+| PCA | 0.297 | 161 | 25.9% | 17.3% | 0.131 | 0.050 |
+| Copula | 0.007 | 122 | 5.3% | -0.8% | 0.025 | 0.462 |
+| Kalman | 0.001 | 172 | 7.3% | -1.1% | 0.024 | 0.059 |
+| Engle-Granger | -0.272 | 167 | -6.0% | -13.2% | 0.003 | 0.285 |
+| OU (Bertram) | -0.499 | 256 | 0.9% | -10.9% | 0.000 | 0.349 |
 
-- **SPA test** (distance as the benchmark, five challengers): p = 0.92. No method beats the distance baseline.
-- **PBO** (probability of backtest overfitting, 252 splits, 15 trials): 0.15.
-- **DSR** is the probability that the true Sharpe is above zero after correcting for the 15 trials logged. Distance gives 0.58, which is well short of the usual 0.95 bar.
-- **Sensitivity to the universe.** The earlier 49-stock run gave distance Sharpe 0.635, with copula and PCA negative. The ranking changed when the universe changed. That universe change was made after the first numbers had been seen, so treat the ranking as unstable (D58).
+- **SPA test** (distance as the benchmark, five challengers): p = 1.00. No challenger beats the distance baseline.
+- **PBO** (probability of backtest overfitting, 252 splits, 15 trials): 0.17.
+- **DSR** is the probability that the true Sharpe is above zero after correcting for the 15 trials logged. Distance gives 0.56, which is well short of the usual 0.95 bar.
+- **Trade counts** include positions force-closed at the end of a test window. Before the audit these were dropped from the trade list.
+- **Sensitivity.** Between audit rounds the numbers moved. The PCA Sharpe changed because it had been fitted with the index in its basket. The copula Sharpe changed because of the density fix. The method ranking is not stable across these changes, so treat it as provisional.
 
 ### Health label test
 
@@ -133,9 +134,9 @@ The health label scores each pair 0–4 on recent stability. The test asks wheth
 - Pairs labelled Broken stayed at **0.088** (n = 533).
 - Difference +0.010, p = 0.79.
 
-**The label does not separate the two groups.** A separate "warning" flag does predict breaks well (precision 0.91, recall 0.98), but that is a different claim, and it was not what the label was meant to do.
+**The label does not separate the two groups.**
 
----
+**The warning flag has no skill.** About 91% of pair-windows in this sample lose cointegration within 126 days. A flag that fires on almost everything therefore has high precision for that reason alone. The correct comparison is lift against the base rate: 0.909 precision against a base rate of 0.909, a lift of 1.00 (p = 0.85). An earlier version of this README said the flag predicts breaks. That claim was false and is withdrawn.
 
 ## Holdout: void
 

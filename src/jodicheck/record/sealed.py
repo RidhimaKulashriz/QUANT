@@ -97,7 +97,29 @@ def append_record(chain_dir: Path, record: dict, key: str) -> dict:
     }
     with (pub_dir / "chain.jsonl").open("a") as f:
         f.write(json.dumps(line, sort_keys=True) + "\n")
+    # Head anchor: the record count and last hash. A truncated chain no longer matches it.
+    # Limit: anyone who can rewrite both files can rewrite both. Keep a copy outside the repo
+    # (for example the git history of the record workflow) to close that gap.
+    head = {"count": len(chain) + 1, "last_hash": line["record_sha256"]}
+    (pub_dir / "head.json").write_text(json.dumps(head, sort_keys=True) + "\n")
     return line
+
+
+def verify_head(chain_dir: Path) -> list[str]:
+    """Compare the public chain with the head anchor. Returns a list of problems (empty = ok)."""
+    chain_dir = Path(chain_dir)
+    head_path = chain_dir / "public" / "head.json"
+    if not head_path.exists():
+        return ["head anchor is missing"]
+    head = json.loads(head_path.read_text())
+    chain = read_chain(chain_dir)
+    problems = []
+    if len(chain) != head["count"]:
+        problems.append(f"chain has {len(chain)} records, head anchor says {head['count']}")
+    last = chain[-1]["record_sha256"] if chain else GENESIS
+    if last != head["last_hash"]:
+        problems.append("last record does not match the head anchor")
+    return problems
 
 
 def verify_chain(chain_dir: Path, key: str | None = None) -> list[dict]:

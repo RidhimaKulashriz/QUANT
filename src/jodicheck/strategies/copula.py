@@ -36,6 +36,29 @@ def _kendall_tau(u: np.ndarray, v: np.ndarray) -> float:
     return float(tau)
 
 
+def gumbel_cdf(u, v, theta: float):
+    """Gumbel copula CDF: exp(-(a^theta + b^theta)^(1/theta)), with a=-ln u, b=-ln v."""
+    a, b = -np.log(u), -np.log(v)
+    return np.exp(-((a ** theta + b ** theta) ** (1.0 / theta)))
+
+
+def gumbel_density(u, v, theta: float):
+    """Gumbel copula density (Nelsen, 2006):
+    C/(uv) * (ab)^(theta-1) * A^(1/theta-2) * (A^(1/theta) + theta - 1), with A = a^theta + b^theta."""
+    a, b = -np.log(u), -np.log(v)
+    A = a ** theta + b ** theta
+    C = np.exp(-(A ** (1.0 / theta)))
+    return C / (u * v) * (a * b) ** (theta - 1) * A ** (1.0 / theta - 2) * (A ** (1.0 / theta) + theta - 1)
+
+
+def student_t_density(u, v, rho: float, nu: float):
+    """Bivariate Student-t copula density: t2(x, y) / (t(x) t(y)), with x = t^-1(u), y = t^-1(v)."""
+    x, y = stats.t.ppf(u, nu), stats.t.ppf(v, nu)
+    joint = stats.multivariate_t(loc=[0.0, 0.0], shape=[[1.0, rho], [rho, 1.0]], df=nu).pdf(
+        np.stack([x, y], axis=-1))
+    return joint / (stats.t.pdf(x, nu) * stats.t.pdf(y, nu))
+
+
 def _fit_families(u: np.ndarray, v: np.ndarray, tau: float) -> dict:
     out: dict[str, dict] = {}
     # Gaussian
@@ -49,15 +72,11 @@ def _fit_families(u: np.ndarray, v: np.ndarray, tau: float) -> dict:
     logc -= stats.norm.logpdf(zu) + stats.norm.logpdf(zv)
     ll_g = np.sum(logc)
     out["gaussian"] = {"aic": 2 * 1 - 2 * ll_g, "rho": float(rho), "ll": float(ll_g)}
-    # Student-t (nu on a small grid)
+    # Student-t (nu on a small grid). Density is the bivariate t over the product of the marginals.
     best_t = None
     for nu in (4, 6, 8, 10, 15, 25):
-        tu, tv = stats.t.ppf(u, nu), stats.t.ppf(v, nu)
         rho_t = np.clip(np.sin(np.pi * tau / 2.0), -0.95, 0.95)
-        covt = np.array([[1, rho_t], [rho_t, 1]])
-        logc = mvn.logpdf(np.column_stack([tu, tv]), mean=[0, 0], cov=covt)
-        logc -= stats.t.logpdf(tu, nu) + stats.t.logpdf(tv, nu)
-        ll = np.sum(logc)
+        ll = float(np.sum(np.log(np.clip(student_t_density(u, v, rho_t, nu), 1e-300, None))))
         aic = 2 * 2 - 2 * ll
         if best_t is None or aic < best_t["aic"]:
             best_t = {"aic": aic, "rho": float(rho_t), "nu": nu, "ll": float(ll)}
@@ -71,13 +90,7 @@ def _fit_families(u: np.ndarray, v: np.ndarray, tau: float) -> dict:
     out["clayton"] = {"aic": 2 * 1 - 2 * ll_c, "theta": float(theta_c), "ll": float(ll_c)}
     # Gumbel (theta>=1)
     theta_g = np.clip(1.0 / (1 - tau), 1.0, 20) if abs(tau) < 0.95 else 1.5
-    a = ((-np.log(u)) ** theta_g + (-np.log(v)) ** theta_g) ** (1.0 / theta_g)
-    C = np.exp(-a)
-    c_g = (
-        C / (u * v) * a ** (2 - 2 / theta_g)
-        * ((-np.log(u)) * (-np.log(v))) ** (theta_g - 1)
-        * ((theta_g - 1) + a)
-    )
+    c_g = gumbel_density(u, v, theta_g)
     ll_gum = np.sum(np.log(np.clip(c_g, 1e-12, None)))
     out["gumbel"] = {"aic": 2 * 1 - 2 * ll_gum, "theta": float(theta_g), "ll": float(ll_gum)}
     return out

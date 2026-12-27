@@ -23,6 +23,17 @@
     "p_value_two_sided": 0.7916148827870826
   },
   "warning": {
+    "lift_vs_base_rate": {
+      "base_rate": 0.9087373606429868,
+      "precision": 0.9088514225500527,
+      "precision_without_warning": 0.9016393442622951,
+      "lift": 1.0001255169117127,
+      "z": 0.1940429767196628,
+      "p_value": 0.8461422308267463,
+      "n_warn": 3796,
+      "n_no_warn": 61,
+      "has_skill": false
+    },
     "precision_break_given_warning": 0.9088514225500527,
     "recall_warning_given_break": 0.9843081312410842,
     "warnings": 3796,

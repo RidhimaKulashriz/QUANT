@@ -26,6 +26,31 @@ FORWARD = 126                    # about six months of trading days
 CHECKPOINTS = list(range(21, FORWARD + 1, 21))
 
 
+def warning_lift(warn, broke) -> dict:
+    """Does a warning flag predict breaks better than the base rate?
+
+    Precision alone is not enough: if most pairs break anyway, a flag that
+    always fires has high precision and no skill. The lift is P(break | warn)
+    divided by the base rate. The flag has skill only if the lift is at least
+    1.5 AND a two-proportion z-test gives p < 0.01.
+    """
+    warn = np.asarray(warn, dtype=bool)
+    broke = np.asarray(broke, dtype=bool)
+    base = float(broke.mean()) if len(broke) else float("nan")
+    n1, n0 = int(warn.sum()), int((~warn).sum())
+    p1 = float(broke[warn].mean()) if n1 else float("nan")
+    p0 = float(broke[~warn].mean()) if n0 else float("nan")
+    lift = p1 / base if base and np.isfinite(p1) else float("nan")
+    pooled = float(broke.mean())
+    se = math.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n0)) if n1 and n0 and 0 < pooled < 1 else float("nan")
+    z = (p1 - p0) / se if se and se > 0 else float("nan")
+    p_val = float(2 * sps.norm.sf(abs(z))) if np.isfinite(z) else float("nan")
+    has_skill = bool(np.isfinite(lift) and np.isfinite(p_val) and lift >= 1.5 and p_val < 0.01)
+    return {"base_rate": base, "precision": p1, "precision_without_warning": p0,
+            "lift": lift, "z": z, "p_value": p_val, "n_warn": n1, "n_no_warn": n0,
+            "has_skill": has_skill}
+
+
 def _coint_p(y: pd.Series, x: pd.Series) -> float:
     return float(engle_granger(np.log(y), np.log(x)).coint_p)
 
@@ -92,6 +117,7 @@ def run(step: int = 63) -> dict:
     broke = ~df.still_cointegrated
     tp = int((warned & broke).sum())
     out["warning"] = {
+        "lift_vs_base_rate": warning_lift(warned.values, broke.values),
         "precision_break_given_warning": float(tp / warned.sum()) if warned.sum() else float("nan"),
         "recall_warning_given_break": float(tp / broke.sum()) if broke.sum() else float("nan"),
         "warnings": int(warned.sum()), "breaks": int(broke.sum()),

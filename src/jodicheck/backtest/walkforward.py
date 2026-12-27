@@ -22,7 +22,7 @@ from ..selection import select_pairs
 from ..stats.cointegration import engle_granger
 from ..stats.halflife import half_life_ols
 from ..strategies.registry import make
-from .engine import dollar_weights, run_event, run_vectorised
+from .engine import Trade, dollar_weights, run_event, run_vectorised
 
 
 @dataclass
@@ -83,6 +83,21 @@ def _force_close(out, cost: CostModel, wy_last: float, wx_last: float) -> None:
     out.returns = rets
     out.equity = (1.0 + rets).cumprod()
     out.total_cost += close_cost
+    # Record the open trade. It was closed by the window end, not by a rule.
+    pos = out.positions.values
+    j = len(pos) - 1
+    while j > 0 and pos[j - 1] != 0.0:
+        j -= 1
+    idx = out.positions.index
+    z = out.z.values
+    out.trades.append(Trade(
+        side=int(np.sign(last)), signal_date=idx[max(j - 1, 0)], entry_date=idx[j],
+        exit_date=idx[-1],
+        entry_z=float(z[j - 1]) if j > 0 and np.isfinite(z[j - 1]) else 0.0,
+        exit_z=float(z[-1]) if np.isfinite(z[-1]) else 0.0,
+        pnl=float(rets.iloc[j:].sum()), reason="forced_window_end",
+    ))
+    out.n_trades = len(out.trades)
     out.positions.iloc[-1] = 0.0
 
 
@@ -94,6 +109,8 @@ def run_pair_window(
     # ``capital`` only scales the cost-per-unit ratio, so returns stay per unit.
     """Fit on the window's training days and trade its test days."""
     basket = panel if basket is None else basket
+    # The index is a benchmark, not a tradable leg. It must never enter a basket fit.
+    basket = basket.drop(columns=[c for c in ("^NSEI",) if c in basket.columns])
     tr = panel.loc[window.train_start:window.train_end]
     te = panel.loc[window.test_start:window.test_end]
     tx, ty = tr[x], tr[y]

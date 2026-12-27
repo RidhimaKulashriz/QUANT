@@ -144,7 +144,10 @@ def spa_pvalue(loss_diffs: np.ndarray, n_boot: int = 1000, block: int = 21, seed
         idx[0] = rng.integers(T)
         for t in range(1, T):
             idx[t] = rng.integers(T) if rng.random() < p else (idx[t - 1] + 1) % T
-        db = d[idx]
+        # Demean before resampling. The null is then centred at zero, and only the
+        # recentring term mu_c moves it. Resampling the raw differences centres the
+        # bootstrap on the observed mean, which made clearly better methods look average.
+        db = d[idx] - mu
         mb = db.mean(axis=0)
         tb = np.sqrt(T) * (mb - mu_c) / sd
         boots[b] = np.nanmax(tb) if np.isfinite(tb).any() else 0.0

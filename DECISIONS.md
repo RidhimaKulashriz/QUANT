@@ -219,3 +219,18 @@ The universe change was made after the first study results had been seen. The re
 
 **D60. Freeze and out-of-sample protocol.** `results/freeze_manifest.json` hashes the code, config, dependencies and data snapshot. `results/oos_protocol_DRAFT.md` is a draft with proposed thresholds. The thresholds are not locked until the user approves them. Purged or CPCV walk-forward, PBO and DSR on development data come before any new test.
 
+**D61. Audit fixes (2026-12-27), each with a test that failed before the fix** (`tests/test_audit_fixes.py`).
+- PCA basket included the ^NSEI index. Now `run_pair_window` drops the index before any basket fit. PCA Sharpe moved from 0.122 to 0.297.
+- A position force-closed at the end of a test window was costed but never recorded as a trade. `_force_close` now appends a trade with reason `forced_window_end`. Trade counts rose (distance 121 → 166).
+- The record's gap z used a full-training-window z. The engine uses a rolling z with window `_z_window_for(half-life)`. The record now uses the same rolling z.
+- Chain truncation was not detected. `public/head.json` now records the count and last hash, and `verify_head` and `verify.py` check it. Limit: someone who can rewrite both files can rewrite both. A copy outside the repo is needed to close that.
+- Student-t copula used a Gaussian bivariate density on t-quantiles. Now the bivariate t density over the marginals.
+- Gumbel density used the wrong exponent. Now the standard Nelsen form. Verified by integration to 1 and by a finite-difference mixed derivative of the CDF.
+- SPA bootstrap resampled the raw differences, so the null centred on the observed mean and clearly better methods looked average (p = 0.47 for a method with t = 17). Now demeaned before resampling. Pure noise across three methods gives p = 0.44.
+
+**D62. Health warning claim withdrawn.** The README said the warning flag "predicts breaks" with precision 0.91. The base rate of breaks is also 0.909, so the lift is 1.00 (p = 0.85). The flag has no skill. `health_test.warning_lift` now reports lift against the base rate, and the README uses it.
+
+**D63. Open: copula fitted on price levels.** `CopulaMethod.fit` takes pseudo-observations of raw price levels. Levels trend, so their ranks are not stationary, and the Kendall tau that drives the copula choice can be spurious. The Gumbel and Student-t maths are fixed (D61). The levels design is NOT changed. Switching to returns or spreads is a design change, and the user has to decide it.
+
+**D64. Checked, not found wrong, not yet tested.** Kalman state is saved between fit and generate (`_last_x`, `_last_P`), so the "unsaved state" concern does not apply. The Kalman smoother covariance, OU z-scale and cost units, hedge-weight units, and the order of multiple testing relative to filtering are NOT yet checked. See STATUS.md.
+
