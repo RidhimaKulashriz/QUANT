@@ -10,7 +10,7 @@ Last updated: 2026-12-27. Branch `round-3-audit-fixes`.
 
 ## Tests
 
-- `PYTHONPATH=src pytest`: **106 passed, 2 skipped** (the skips need the price database).
+- `PYTHONPATH=src pytest`: **108 passed** (with the price cache present; 2 tests skip without it).
 - `ruff check src tests verify.py app.py scripts`: clean.
 - **Intermittent failure:** one full run failed early in round 3 (test name not captured). Eight later full runs passed, three of them in this round. It is still open and not explained.
 - Not run: fresh-clone test with data download; Docker build (Docker not installed here); the reveal workflow in GitHub.
@@ -72,8 +72,8 @@ A label that asked whether the pair still passed the test was dropped. It fired 
 
 ## Other open items
 
-- **TATAMOTORS:** still needs a clear choice between TMPV and TMCV. The last answer, "both", did not pick one. TMCV has data only from 2025-11-12.
-- **Remote README edit:** commit `4388372` (user) removes the "What surprised me" and "What failed" headings. The branch fills them in. Which version stays is the user's decision.
+- **TATAMOTORS:** you chose TMPV. The study excludes it under the same rule as VEDL (40% price break on 2025-10-14, price history not adjusted). Results are unchanged. Whether to allow an exception is still open. TMCV is not used.
+- **README:** you chose to keep your version. The "What surprised me" and "What failed" sections are removed from the branch README.
 - **Project record chain (`record_chain/`):** not started. It waits until the code is frozen.
 - **Workflows:** the three YAML files parse, and the CI commands pass locally. They have not run on GitHub.
 - **Dockerfile:** not built (no Docker here).

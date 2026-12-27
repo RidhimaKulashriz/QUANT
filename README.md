@@ -92,23 +92,6 @@ Two things we found on the way:
 - A label based on the test's own verdict (did the pair stop passing the test?) was wrong. It fired on pairs that never broke, because the test has low power on these spreads. We dropped it from fitting and kept it only as a check.
 - The planted-break label is the one used. It is only available in synthetic data. On real data no such label exists, so the score cannot be validated there yet.
 
-## What surprised me
-
-- **The simplest method was the best one.** The distance method (match stocks by how closely their normalised prices track each other) beat the more elaborate methods: the Kalman filter, copulas, PCA and the Ornstein-Uhlenbeck bands. More machinery did not help here.
-- **The earlier numbers were wrong, and fixing them moved the picture.** Before the audit fixes, the distance method's development Sharpe was 0.73. After fixing bugs in the copula maths, the Kalman smoother, the z-score scale, the hedge sign and the statistical test, it is 0.85. Several other methods got worse. Fixing bugs can move a result in either direction, so a single good-looking number should not be trusted.
-- **A test that says "not rejected" can be an artifact.** Under the corrected resampling rule, a clearly bad method alone gets p ≈ 0.47. That is not evidence the method works. It is a weakness of that test on small samples, so we report it that way.
-- **A nice-looking warning flag can have zero skill.** Its precision (90.9%) looked decent until we compared it to the base rate of breaks, which is also 90.9%.
-
-## What failed
-
-- **Predicting breaks.** The Healthy label does not separate pairs that survive from pairs that break (difference +1.0 points, p = 0.79). The warning flag has lift 1.000 (p = 0.85). We have not found a working break predictor.
-- **Engle-Granger, Kalman hedge and OU bands** lose money in the development period at the default cost. The Kalman hedge is negative even with no costs.
-- **The old holdout test is void.** An early run used the holdout data before the method was frozen, so its numbers cannot be used as a finding. We have not reported them as one.
-- **A strong result is not yet confirmed.** The distance method's DSR is 0.68, below the 0.95 bar, and it has been tested only on past data. The prospective out-of-sample protocol is drafted but has not been run.
-- **Two earlier bugs produced invalid numbers** (a copula look-ahead leak and a PCA look-ahead leak). Those numbers have been removed from the results.
-
----
-
 ## Honest limits
 
 - **Survivorship bias.** The stock list is a set of names that are large today. Companies that were removed from the index, or that failed, are not in it. This flatters every result.
@@ -117,6 +100,7 @@ Two things we found on the way:
 - **Costs are estimates.** Brokerage, STT, stamp duty, GST and slippage are set to reasonable defaults, not to what a particular broker charges.
 - **Not a live test.** Nothing here has traded real money. The next stage is shadow trading on live prices, under a protocol fixed in advance.
 - **VEDL is excluded permanently.** The reason is recorded in `config.yaml`. Its price history is not adjusted.
+- **TMPV (Tata Motors passenger vehicles) is excluded by the same rule.** It has a 40% price break on 2025-10-14, which the corporate-action check flags. The price history is not adjusted. The reason is in `config.yaml`. Including it would need an exception to the rule, which is still open.
 
 ---
 
@@ -128,7 +112,7 @@ python -m jodicheck.data.fetch        # downloads prices into data_cache/ (git-i
 PYTHONPATH=src python -m jodicheck.study
 PYTHONPATH=src python -m jodicheck.health_test
 python scripts/make_charts.py          # draws the charts in docs/charts/ from saved results only
-PYTHONPATH=src pytest                  # 106 tests (2 skipped without the price database)
+PYTHONPATH=src pytest                  # 108 tests
 python verify.py record_chain --key <key>   # checks the sealed record chain
 ```
 
