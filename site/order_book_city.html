@@ -18,7 +18,9 @@ svg{width:100%;height:auto;display:block;margin-top:8px}
 .bar{transform-box:fill-box;transform-origin:50% 100%}
 @media (prefers-reduced-motion: reduce){.bar{transition:none}}
 .bar{transition:height .15s ease-out,y .15s ease-out}
-</style></head>
+</style><link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="interact.css">
+</head>
 <body><main>
 <span class="tag">SYNTHETIC · runs in your browser</span>
 <h1>Order Book City</h1>
@@ -144,4 +146,6 @@ init().catch(e => { document.getElementById("status").textContent = "Could not l
 <!-- chart-tools -->
 <style>.ct-bar{display:flex;gap:6px;align-items:center;margin:4px 0 2px;font:500 13px "IBM Plex Mono",monospace}.ct-btn{background:#fff;border:1px solid #0A1128;border-radius:6px;padding:3px 9px;cursor:pointer;font:inherit;color:#0A1128}.ct-btn:hover{background:#E8EEFF}.ct-btn:focus-visible,[tabindex]:focus-visible{outline:3px solid #FFB020;outline-offset:2px}.ct-zoom-label{min-width:48px;color:#4A5573}</style>
 <script src="chart_tools.js" defer></script>
+<script src="theme.js"></script>
+<script src="interact.js"></script>
 </body></html>
