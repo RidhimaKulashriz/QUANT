@@ -140,7 +140,7 @@ HOW_SECTIONS = [
     ("Random timing", "Shifts each position to random days and checks whether the real timing is better."),
     ("SPA test", "Hansen's test: does the best method beat the simple baseline, after allowing for the search?"),
     ("PBO", "Probability of backtest overfitting: how often the best in-sample method ranks in the bottom half out of sample."),
-    ("Holdout", "The last 252 days. Run once. The result is locked in results/holdout_locked.json."),
+    ("Holdout", "The last 252 days. Run once. The result is kept, marked void, in results/void/."),
     ("Survivorship bias", "Using today's stock list means delisted or merged stocks are missing, so past results look better than they were."),
 ]
 

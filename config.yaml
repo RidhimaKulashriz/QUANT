@@ -18,13 +18,14 @@ data:
     private_banks: [HDFCBANK, ICICIBANK, KOTAKBANK, AXISBANK, INDUSINDBK, FEDERALBNK, IDFCFIRSTB]
     public_banks:  [SBIN, PNB, BANKBARODA, CANBK, UNIONBANK, INDIANB]
     it:            [INFY, TCS, WIPRO, HCLTECH, TECHM, LTM]        # LTIM renamed LTM, 2026-02-27 (LTI history continuous)
-    auto:          [MARUTI, "M&M", BAJAJ-AUTO, EICHERMOT, HEROMOTOCO, TVSMOTOR]  # TATAMOTORS pending: choose TMPV or TMCV
+    auto:          [MARUTI, "M&M", BAJAJ-AUTO, EICHERMOT, HEROMOTOCO, TVSMOTOR]  # TATAMOTORS: user chose TMPV (2026-12-27); TMPV is excluded below (price break)
     metals:        [TATASTEEL, JSWSTEEL, HINDALCO, SAIL, NATIONALUM, NMDC]  # VEDL: see manual_exclude
     pharma:        [SUNPHARMA, DRREDDY, CIPLA, LUPIN, AUROPHARMA, DIVISLAB, BIOCON]
     energy:        [RELIANCE, ONGC, NTPC, POWERGRID, COALINDIA, GAIL, BPCL]
     fmcg:          [HINDUNILVR, ITC, NESTLEIND, BRITANNIA, DABUR, MARICO, TATACONSUM]
   # Stocks removed on purpose, with the reason. Applied in study.load_study_panel.
   manual_exclude:
+    TMPV: "Price break of -40.2% on 2025-10-14 (ratio 0.5985), flagged by the corporate-action check. Same rule as VEDL: price history is not adjusted, so the stock is excluded. User chose TMPV on 2026-12-27; whether to allow an exception is a decision still open."
     VEDL: "1:1 demerger into four companies, ex-date 2026-04-30 (NSE circular 49/2026). The -64.9% move is a price reset, not a loss. No clean continuous series exists. Kept excluded permanently (user decision)."
   # Data-quality rules (see src/jodicheck/data/checks.py).
   max_missing_days_pct: 2.0     # exclude a stock with more missing days

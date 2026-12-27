@@ -125,7 +125,7 @@ The grid is for display. The default settings are the ones from the spec.
 
 **D29. Holdout: the last 252 days, run once.**
 The windows are anchored at the end, so the holdout is exactly the last 252 rows.
-The first run writes `results/holdout_locked.json`. Later runs read that file and do not re-run.
+The first run writes `results/void/holdout_run1_VOID.json`. Later runs read that file and do not re-run.
 The first run wrote beta, holding days and turnover as NaN. Those fields were added to the code after the holdout run, and I did not re-run the holdout to fill them. Stated plainly in the app.
 
 **D30. Bootstrap.** Stationary block bootstrap, average block 21 days, 1,000 paths.
@@ -204,7 +204,7 @@ pyproject range was widened from `<1.0` to `<3.0`.
 **D55. Repository.** The code is written so it can be pushed by the user with the user's own git credentials.
 No access token was used or stored in this workspace.
 
-**D56. The locked holdout is void.** The holdout in `results/holdout_locked.json` was run once, before three bugs were fixed:
+**D56. The locked holdout is void.** The holdout in `results/void/holdout_run1_VOID.json` was run once, before three bugs were fixed:
 the Benjamini-Hochberg step-up rule (so pair selection did not match the spec), copula ranks computed inside the test window, and PCA loadings fitted on the test window.
 No holdout number from that lock is reported as a finding. `results/holdout_void_note.json` records this. `study.py` and the app mark the holdout as void.
 User ruling (2026-12-27): use it only as a regression sanity check. A valid out-of-sample test needs new data after the code is frozen (`results/freeze_manifest.json`). Its protocol is a draft (`results/oos_protocol_DRAFT.md`) until the user approves the thresholds.
@@ -248,4 +248,10 @@ The universe change was made after the first study results had been seen. The re
 - R3-8. The study now saves dev_returns.csv and timing_null.csv; charts are drawn only from saved files (scripts/make_charts.py).
 - R3-9. Results after the round-3 rerun replace the pre-fix numbers (distance dev Sharpe 0.845, was 0.729; see results/study.json). Pre-fix numbers are not cited.
 - R3-10. VEDL stays excluded permanently (reason in config.yaml). Price history is not adjusted.
-- R3-11. The old holdout is void. results/holdout_locked.json is not cited and was not re-run.
+- R3-11. The old holdout is void. results/void/holdout_run1_VOID.json is not cited and was not re-run.
+- R3-12. Holdout file moved to `results/void/holdout_run1_VOID.json`. The study guard reads that path, so the holdout still cannot re-run. The file stays in git history.
+- R3-13. Synthetic universe: optional random break days per broken pair (`random_breaks`). Default off, so earlier results are unchanged.
+- R3-14. Bond Fragility Score: break label is the planted break day (synthetic only). A data-based label (EG p >= 0.10 at t+H) was tried first and rejected: it fired on 71–82% of true and fake rows, because of low test power. It is kept as a check only.
+- R3-15. BFS evaluation: purged split (rows with t + H >= split are dropped), two pre-declared spread settings (0.97 default, 0.90 faster), pair-level bootstrap for Brier differences. Result: the score does not clearly beat the base rate or the p-value model.
+- R3-16. Test for the reveal workflow added (`tests/test_reveal.py`). Records older than 31 days are published; newer ones stay sealed.
+- R3-17. TATAMOTORS: user chose TMPV.NS (2026-12-27). TMPV has a 40% price break on 2025-10-14 (ratio 0.5985), flagged by the corporate-action check. Excluded by the same rule as VEDL; price history not adjusted. Results unchanged (the study already dropped TMPV). Exception to the rule is an open user decision. TMCV not used.

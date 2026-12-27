@@ -1,0 +1,197 @@
+{
+  "label": "SYNTHETIC",
+  "horizon_days": 126,
+  "split_day": 1200,
+  "definitions": {
+    "break": "planted break day in (t, t+H], for pairs cointegrated at t (EG p<0.05, trailing 250d)",
+    "features": "cp, drift, hl, vol (see src/jodicheck/tether/bfs.py)"
+  },
+  "settings": {
+    "default_phi_0.97": {
+      "spec": {
+        "spread_phi": 0.97,
+        "seed": 1,
+        "n_days": 2000
+      },
+      "data_label_check": {
+        "true_pairs_rate": 0.7124463519313304,
+        "fake_pairs_rate": 0.8181818181818182,
+        "note": "a valid break label would be near 0 for true and fake pairs"
+      },
+      "rows": {
+        "train": 431,
+        "test": 287,
+        "test_positives": 6,
+        "test_break_rate": 0.020905923344947737,
+        "train_break_rate": 0.03944315545243619
+      },
+      "coefficients_standardised": {
+        "const": -4.235324590577351,
+        "cp": 0.5951632598201936,
+        "drift": -3.557016075280145,
+        "hl": -0.007504215747209266,
+        "vol": -0.13431822693680062
+      },
+      "models": {
+        "bfs": {
+          "brier": 0.0233190151017696,
+          "log_loss": 0.11343914028621545,
+          "ece": 0.021920657057480468,
+          "reliability": [
+            {
+              "bin": 0,
+              "mean_p": 0.030170406446318045,
+              "obs_rate": 0.023255813953488372,
+              "n": 258
+            },
+            {
+              "bin": 1,
+              "mean_p": 0.1393858886522601,
+              "obs_rate": 0.0,
+              "n": 26
+            },
+            {
+              "bin": 2,
+              "mean_p": 0.25462066814489914,
+              "obs_rate": 0.0,
+              "n": 2
+            },
+            {
+              "bin": 3,
+              "mean_p": 0.3739892710982781,
+              "obs_rate": 0.0,
+              "n": 1
+            }
+          ]
+        },
+        "pvalue": {
+          "brier": 0.020684498165459333,
+          "log_loss": 0.10492045017326312,
+          "ece": 0.01751310979648258,
+          "reliability": [
+            {
+              "bin": 0,
+              "mean_p": 0.03841903314143032,
+              "obs_rate": 0.020905923344947737,
+              "n": 287
+            }
+          ]
+        },
+        "base_rate": {
+          "brier": 0.020812494688249805,
+          "log_loss": 0.10698746742343192,
+          "ece": 0.01853723210748847,
+          "reliability": [
+            {
+              "bin": 0,
+              "mean_p": 0.03944315545243621,
+              "obs_rate": 0.020905923344947737,
+              "n": 287
+            }
+          ]
+        }
+      },
+      "bootstrap": {
+        "brier_bfs_minus_base_rate": {
+          "mean": 0.00252517632848734,
+          "ci95": [
+            0.001118211947498925,
+            0.004388466422214324
+          ]
+        },
+        "brier_bfs_minus_pvalue": {
+          "mean": 0.002650729979340517,
+          "ci95": [
+            0.001280481014160334,
+            0.004488881030630724
+          ]
+        },
+        "reps": 500
+      }
+    },
+    "faster_phi_0.90": {
+      "spec": {
+        "spread_phi": 0.9,
+        "seed": 1,
+        "n_days": 2000
+      },
+      "data_label_check": {
+        "true_pairs_rate": 0.16129032258064516,
+        "fake_pairs_rate": 0.8181818181818182,
+        "note": "a valid break label would be near 0 for true and fake pairs"
+      },
+      "rows": {
+        "train": 1969,
+        "test": 890,
+        "test_positives": 59,
+        "test_break_rate": 0.06629213483146068,
+        "train_break_rate": 0.05891315388522093
+      },
+      "coefficients_standardised": {
+        "const": -2.7809459945694215,
+        "cp": -0.07817101397396142,
+        "drift": -0.0257560913571737,
+        "hl": 0.1316319229509358,
+        "vol": -0.109680525743973
+      },
+      "models": {
+        "bfs": {
+          "brier": 0.061699280241275786,
+          "log_loss": 0.24208270420598454,
+          "ece": 0.007835069131035072,
+          "reliability": [
+            {
+              "bin": 0,
+              "mean_p": 0.05845706570042561,
+              "obs_rate": 0.06629213483146068,
+              "n": 890
+            }
+          ]
+        },
+        "pvalue": {
+          "brier": 0.06183967254148159,
+          "log_loss": 0.24322086409774393,
+          "ece": 0.005177260124974048,
+          "reliability": [
+            {
+              "bin": 0,
+              "mean_p": 0.06111487470648663,
+              "obs_rate": 0.06629213483146068,
+              "n": 890
+            }
+          ]
+        },
+        "base_rate": {
+          "brier": 0.0619519370507531,
+          "log_loss": 0.24441343783192382,
+          "ece": 0.007378980946239767,
+          "reliability": [
+            {
+              "bin": 0,
+              "mean_p": 0.05891315388522091,
+              "obs_rate": 0.06629213483146068,
+              "n": 890
+            }
+          ]
+        }
+      },
+      "bootstrap": {
+        "brier_bfs_minus_base_rate": {
+          "mean": -0.00025476103797387816,
+          "ci95": [
+            -0.0006090171587495467,
+            6.593810844607877e-05
+          ]
+        },
+        "brier_bfs_minus_pvalue": {
+          "mean": -0.00013664230405007903,
+          "ci95": [
+            -0.0008425590225914264,
+            0.0005086183868061561
+          ]
+        },
+        "reps": 500
+      }
+    }
+  }
+}
