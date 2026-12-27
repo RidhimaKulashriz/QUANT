@@ -170,7 +170,7 @@ Every picture below was made from files in this repository. The label on each on
 
 ## Website
 
-The public website lives in `web/` (React, Vite, Tailwind CSS). Build it with:
+The public website lives in `web/` (React and Vite). Build it with:
 
 ```bash
 cd web && npm install && npm run build   # output: web/dist
