@@ -1,0 +1,330 @@
+{
+  "label": "REAL",
+  "scope": "development period only; current constituents (survivorship bias)",
+  "holdout_days_removed": 252,
+  "excluded": [
+    "TMPV",
+    "VEDL"
+  ],
+  "n_symbols": 50,
+  "takeaway": "Across 50 stocks in the development period, annualised volatility runs from 22% (HINDUNILVR) to 45% (INDIANB). The deepest fall was -90% (UNIONBANK).",
+  "largest_one_day_moves": [
+    {
+      "symbol": "PNB",
+      "date": "2017-10-25",
+      "move": 0.4620114726892972
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "date": "2020-03-26",
+      "move": 0.44673103493485083
+    },
+    {
+      "symbol": "CANBK",
+      "date": "2017-10-25",
+      "move": 0.3872597861531416
+    }
+  ],
+  "rows": [
+    {
+      "symbol": "INDIANB",
+      "vol_ann": 0.448825,
+      "max_drawdown": -0.896355,
+      "n_days": 2706
+    },
+    {
+      "symbol": "UNIONBANK",
+      "vol_ann": 0.440007,
+      "max_drawdown": -0.90379,
+      "n_days": 2706
+    },
+    {
+      "symbol": "SAIL",
+      "vol_ann": 0.436419,
+      "max_drawdown": -0.793469,
+      "n_days": 2706
+    },
+    {
+      "symbol": "NATIONALUM",
+      "vol_ann": 0.424879,
+      "max_drawdown": -0.646901,
+      "n_days": 2706
+    },
+    {
+      "symbol": "PNB",
+      "vol_ann": 0.419463,
+      "max_drawdown": -0.875921,
+      "n_days": 2706
+    },
+    {
+      "symbol": "CANBK",
+      "vol_ann": 0.415968,
+      "max_drawdown": -0.829371,
+      "n_days": 2706
+    },
+    {
+      "symbol": "BANKBARODA",
+      "vol_ann": 0.414913,
+      "max_drawdown": -0.833293,
+      "n_days": 2706
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "vol_ann": 0.404736,
+      "max_drawdown": -0.850279,
+      "n_days": 2706
+    },
+    {
+      "symbol": "HINDALCO",
+      "vol_ann": 0.384669,
+      "max_drawdown": -0.682046,
+      "n_days": 2706
+    },
+    {
+      "symbol": "NMDC",
+      "vol_ann": 0.367383,
+      "max_drawdown": -0.534023,
+      "n_days": 2706
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "vol_ann": 0.363706,
+      "max_drawdown": -0.661509,
+      "n_days": 2706
+    },
+    {
+      "symbol": "TATASTEEL",
+      "vol_ann": 0.360866,
+      "max_drawdown": -0.644963,
+      "n_days": 2706
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "vol_ann": 0.352543,
+      "max_drawdown": -0.697262,
+      "n_days": 2706
+    },
+    {
+      "symbol": "BPCL",
+      "vol_ann": 0.335561,
+      "max_drawdown": -0.501297,
+      "n_days": 2706
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "vol_ann": 0.333978,
+      "max_drawdown": -0.657362,
+      "n_days": 2706
+    },
+    {
+      "symbol": "ONGC",
+      "vol_ann": 0.332923,
+      "max_drawdown": -0.711197,
+      "n_days": 2706
+    },
+    {
+      "symbol": "BIOCON",
+      "vol_ann": 0.332261,
+      "max_drawdown": -0.58846,
+      "n_days": 2706
+    },
+    {
+      "symbol": "AXISBANK",
+      "vol_ann": 0.330957,
+      "max_drawdown": -0.631105,
+      "n_days": 2706
+    },
+    {
+      "symbol": "GAIL",
+      "vol_ann": 0.327386,
+      "max_drawdown": -0.616621,
+      "n_days": 2706
+    },
+    {
+      "symbol": "SBIN",
+      "vol_ann": 0.325763,
+      "max_drawdown": -0.594925,
+      "n_days": 2706
+    },
+    {
+      "symbol": "TVSMOTOR",
+      "vol_ann": 0.316104,
+      "max_drawdown": -0.672302,
+      "n_days": 2706
+    },
+    {
+      "symbol": "DIVISLAB",
+      "vol_ann": 0.315068,
+      "max_drawdown": -0.59543,
+      "n_days": 2706
+    },
+    {
+      "symbol": "EICHERMOT",
+      "vol_ann": 0.309094,
+      "max_drawdown": -0.606646,
+      "n_days": 2706
+    },
+    {
+      "symbol": "ICICIBANK",
+      "vol_ann": 0.304781,
+      "max_drawdown": -0.515305,
+      "n_days": 2706
+    },
+    {
+      "symbol": "M&M",
+      "vol_ann": 0.300425,
+      "max_drawdown": -0.722771,
+      "n_days": 2706
+    },
+    {
+      "symbol": "TATACONSUM",
+      "vol_ann": 0.299178,
+      "max_drawdown": -0.443047,
+      "n_days": 2706
+    },
+    {
+      "symbol": "LUPIN",
+      "vol_ann": 0.298474,
+      "max_drawdown": -0.733887,
+      "n_days": 2706
+    },
+    {
+      "symbol": "TECHM",
+      "vol_ann": 0.29312,
+      "max_drawdown": -0.465972,
+      "n_days": 2706
+    },
+    {
+      "symbol": "COALINDIA",
+      "vol_ann": 0.28831,
+      "max_drawdown": -0.646492,
+      "n_days": 2706
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "vol_ann": 0.286442,
+      "max_drawdown": -0.714606,
+      "n_days": 2706
+    },
+    {
+      "symbol": "HEROMOTOCO",
+      "vol_ann": 0.276152,
+      "max_drawdown": -0.5818,
+      "n_days": 2706
+    },
+    {
+      "symbol": "MARUTI",
+      "vol_ann": 0.27241,
+      "max_drawdown": -0.582647,
+      "n_days": 2706
+    },
+    {
+      "symbol": "RELIANCE",
+      "vol_ann": 0.271085,
+      "max_drawdown": -0.450884,
+      "n_days": 2706
+    },
+    {
+      "symbol": "HCLTECH",
+      "vol_ann": 0.266246,
+      "max_drawdown": -0.347221,
+      "n_days": 2706
+    },
+    {
+      "symbol": "INFY",
+      "vol_ann": 0.264755,
+      "max_drawdown": -0.365498,
+      "n_days": 2706
+    },
+    {
+      "symbol": "DRREDDY",
+      "vol_ann": 0.26447,
+      "max_drawdown": -0.558871,
+      "n_days": 2706
+    },
+    {
+      "symbol": "NTPC",
+      "vol_ann": 0.261964,
+      "max_drawdown": -0.468301,
+      "n_days": 2706
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "vol_ann": 0.26125,
+      "max_drawdown": -0.36499,
+      "n_days": 2706
+    },
+    {
+      "symbol": "CIPLA",
+      "vol_ann": 0.260132,
+      "max_drawdown": -0.478965,
+      "n_days": 2706
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "vol_ann": 0.255327,
+      "max_drawdown": -0.423135,
+      "n_days": 2706
+    },
+    {
+      "symbol": "WIPRO",
+      "vol_ann": 0.254937,
+      "max_drawdown": -0.500158,
+      "n_days": 2706
+    },
+    {
+      "symbol": "POWERGRID",
+      "vol_ann": 0.249758,
+      "max_drawdown": -0.29559,
+      "n_days": 2706
+    },
+    {
+      "symbol": "MARICO",
+      "vol_ann": 0.246657,
+      "max_drawdown": -0.381377,
+      "n_days": 2706
+    },
+    {
+      "symbol": "ITC",
+      "vol_ann": 0.245537,
+      "max_drawdown": -0.552811,
+      "n_days": 2706
+    },
+    {
+      "symbol": "BRITANNIA",
+      "vol_ann": 0.24167,
+      "max_drawdown": -0.376758,
+      "n_days": 2706
+    },
+    {
+      "symbol": "DABUR",
+      "vol_ann": 0.232645,
+      "max_drawdown": -0.320299,
+      "n_days": 2706
+    },
+    {
+      "symbol": "TCS",
+      "vol_ann": 0.232275,
+      "max_drawdown": -0.34449,
+      "n_days": 2706
+    },
+    {
+      "symbol": "NESTLEIND",
+      "vol_ann": 0.228199,
+      "max_drawdown": -0.319584,
+      "n_days": 2706
+    },
+    {
+      "symbol": "HDFCBANK",
+      "vol_ann": 0.222006,
+      "max_drawdown": -0.41055,
+      "n_days": 2706
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "vol_ann": 0.221928,
+      "max_drawdown": -0.304558,
+      "n_days": 2706
+    }
+  ]
+}
