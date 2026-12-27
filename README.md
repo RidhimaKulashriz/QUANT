@@ -118,6 +118,10 @@ python verify.py record_chain --key <key>   # checks the sealed record chain
 
 Results are written to `results/`. The file `results/study.json` holds every number quoted above. The charts read only from saved files, so they cannot drift from the results.
 
+## An alarm that is not yet trustworthy (SYNTHETIC)
+
+We built an alarm for "this pair has broken", using an e-process: a running score that is designed to stay below a set level while nothing changes. The design promises at most a 5% false-alarm rate, however long we watch. That promise only holds when the model's parameters are known. With parameters estimated from 250 days of history, the false-alarm rate rises to about 18%. We report this as a limitation rather than fix it quietly. On simulated data the alarm caught 86% of planted breaks, with a median delay of 137 days, and 14% of breaking pairs alarmed before their break.
+
 ## Live page (first TETHER scene)
 
 `site/index.html` is a static page with the first scene: two synthetic pairs, one that holds and one that breaks, plus the test results and the score verdict. Open it in any browser. Everything on it is synthetic.

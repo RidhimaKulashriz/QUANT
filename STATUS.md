@@ -61,6 +61,15 @@ A label that asked whether the pair still passed the test was dropped. It fired 
 - Tests: `tests/test_site.py` checks that the page builds, loads nothing external, carries the palette and labels, and states the verdict.
 - **Not checked:** a visual screenshot (no browser is set up here), so overlaps and mobile layout are unverified.
 
+## TETHER: e-value alarm (SYNTHETIC; guarantee does not hold as implemented)
+
+- `src/jodicheck/tether/evalue.py`: AR(1) fit on past data; two-sided e-process on standardised one-step residuals; alarm at e >= 1/alpha.
+- `tests/test_evalue.py`: known log e-value for zero residuals; large shock triggers alarm; AR(1) parameter recovery; false-alarm rate controlled with the TRUE parameters.
+- `scripts/tether_evalue_report.py` -> `results/tether_evalue.json`, chart 08. Results (1000 simulated paths, alpha 0.05):
+  - null false-alarm rate with true parameters: 4.4% (holds alpha)
+  - null false-alarm rate with parameters estimated from 250 days: 18.2%; from 500 days: 9.9%. **The anytime guarantee does not hold on real data as implemented.**
+  - break at day 600: detected in 86%, median delay 137 days, but 14% of break paths alarm before the break.
+
 ## TETHER: not built
 
 Still not built, and not claimed: the other eight scenes; 3D views; the shareable moments (Snap the Tether, Beat Random, poster export, 60-second tour); the supporting charts with tooltips, zoom and maths drawers; survival analysis; e-values; adaptive conformal intervals; HJB; path signatures; Hawkes; the C++ engine; the Verilog top-of-book; the WASM engine; the deeper engine; the research paper; DEFENCE.md; the live site beyond the single page.
