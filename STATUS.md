@@ -8,9 +8,18 @@ Last updated: 2026-12-27 (round-3 audit fixes and rerun).
 - **TETHER brief:** **not started.** The brief is very large. Only the bug-fix stage of its build order is complete (see below). Nothing in the TETHER list is built, tested or verified.
 - **Git:** the last push (commit `1e55d6f`) predates this round. The round-3 changes are in the local project only. They are not pushed. Pushing needs a credential the user provides for this purpose; the earlier token was not stored and is not reused.
 
+## TETHER: stage 2 (synthetic universe), done and tested
+
+- `src/jodicheck/tether/universe.py`: planted true, fake and broken pairs with ground truth (SYNTHETIC).
+- `src/jodicheck/tether/detect.py`: plain Engle-Granger detector on trailing windows, and a scorer for misses, false alarms and break detection.
+- `tests/test_tether_universe.py`: six tests (determinism, label counts, AR(1) parameter recovery, unit root after break, fake independence, scorer known answer).
+- `scripts/tether_universe_report.py` writes `results/tether_universe.json` and `docs/charts/06_universe_detection.png`.
+- Result (SYNTHETIC): default persistence 0.97 flags 12% of true pairs and 6% of fake pairs; faster 0.90 flags 57% of true and 66% of broken pairs before the break. Detection delay is not informative and is caveated in the results file.
+
 ## Tests
 
-- `PYTHONPATH=src pytest`: **96 passed** (includes 15 round-3 tests in `tests/test_round3.py`).
+- `PYTHONPATH=src pytest`: **100 passed, 2 skipped** (the skips need the price database).
+- One unexplained failure in one full run (test name not captured). Not reproduced in five later full runs. Treat as an open intermittent failure.
 - `ruff check src tests verify.py app.py scripts`: clean.
 - Not run: fresh-clone run, GitHub workflows, Docker build, project record chain verification.
 
@@ -45,13 +54,13 @@ The first holdout run is **void**. Its file (`results/holdout_locked.json`) is n
 
 ## Not done
 
-- **TATAMOTORS:** waiting on the user's choice between TMPV and TMCV. TMCV has data only from 2025-11-12.
+- **TATAMOTORS:** still waiting on a clear choice between TMPV and TMCV (the last answer was not a choice). TMCV has data only from 2025-11-12.
 - **Protocol thresholds:** not approved.
 - **Project record chain (`record_chain/`):** not started. It waits until the code is frozen.
-- **Version mismatch:** `pyproject.toml` says 1.0.0; `_metadata.py` says 0.1.0.
-- **`fetch.py` docstring** still mentions `data_cache` incorrectly.
 - **Intermittent tamper-test failure:** seen once in a full run, not reproduced in later runs. Not claimed fixed.
-- **Licence:** the README states MIT, which the user has not confirmed. `pyproject.toml` already says MIT; there is no LICENSE file yet.
+- **Licence:** MIT confirmed by the user; LICENSE file added.
+- **Version:** `pyproject.toml` set to 0.1.0 to match `_metadata.py`. Rule version 1.0.0 is separate.
+- **fetch.py docstring** fixed (log is `results/fetch_log.json`).
 - **Reveal of an aged record**, **workflows**, **Dockerfile build**: not run.
 - **Pushed README:** the local README is new; the GitHub copy is old.
 
@@ -62,8 +71,8 @@ Build order from the brief: bug fixes, data, Tether scene, research, other scene
 | Stage | State |
 |---|---|
 | 1. Bug fixes | Done for the JodiCheck audit items above. The TETHER brief's own bug list is not separately tracked yet. |
-| 2. Data | Partly done: JodiCheck data pipeline exists (51 stocks). The synthetic universe with known answers is **not built**. |
-| 3. Tether scene | **Not started.** Pair-state visuals, Bond Fragility Score, calibration and baselines are **not built**. |
+| 2. Data | JodiCheck data pipeline (51 stocks) done. Synthetic universe with known answers **done and tested** (stage 2 above). |
+| 3. Tether scene | **Not started** (no scene, no Bond Fragility Score, no calibration). Pair-state visuals, Bond Fragility Score, calibration and baselines are **not built**. |
 | 4. Research | Not started (survival, e-values, conformal, HJB, signatures, Hawkes, etc.). |
 | 5. Other scenes | Not started. |
 | 6. Engine (C++ order book, Verilog, WASM) | Not started. |

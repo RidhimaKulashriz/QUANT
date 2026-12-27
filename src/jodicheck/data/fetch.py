@@ -2,7 +2,7 @@
 
 Run with:  python -m jodicheck.data.fetch
 
-Every failed download is logged in the database and in data_cache/fetch_log.json.
+Every failed download is logged in the database and in results/fetch_log.json.
 Nothing is invented: a failed ticker is simply left out and reported.
 """
 

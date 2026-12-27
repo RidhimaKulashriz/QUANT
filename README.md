@@ -65,6 +65,16 @@ We also tested whether the project's "Healthy / Weakening / Broken" labels predi
 
 ---
 
+### 6. Synthetic universe with known answers (SYNTHETIC)
+
+We planted 15 true pairs, 15 fake pairs and 15 pairs that break at day 600, then asked the plain cointegration test what it finds. Because we wrote the answers in, we can count its misses and false alarms exactly.
+
+![Synthetic universe detection](docs/charts/06_universe_detection.png)
+
+- Default setting (spread persistence 0.97): the test flags only 12% of true pairs, and 6% of fake pairs are false alarms, close to the 5% level it is set to.
+- Faster setting (persistence 0.90): it flags 57% of true pairs and 66% of broken pairs before their break.
+- Detection delay is not reported as a finding: the test rarely flags pairs before the break, so the delay figure says little.
+
 ## What surprised me
 
 - **The simplest method was the best one.** The distance method (match stocks by how closely their normalised prices track each other) beat the more elaborate methods: the Kalman filter, copulas, PCA and the Ornstein-Uhlenbeck bands. More machinery did not help here.
@@ -101,7 +111,7 @@ python -m jodicheck.data.fetch        # downloads prices into data_cache/ (git-i
 PYTHONPATH=src python -m jodicheck.study
 PYTHONPATH=src python -m jodicheck.health_test
 python scripts/make_charts.py          # draws the charts in docs/charts/ from saved results only
-PYTHONPATH=src pytest                  # 96 tests
+PYTHONPATH=src pytest                  # 100 tests (2 skipped without the price database)
 python verify.py record_chain --key <key>   # checks the sealed record chain
 ```
 
