@@ -22,7 +22,7 @@ PORT = 8766
 
 
 def serve():
-    handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "public"))
     handler.log_message = lambda *a, **k: None
     socketserver.TCPServer.allow_reuse_address = True
     httpd = socketserver.TCPServer(("127.0.0.1", PORT), handler)
@@ -35,7 +35,7 @@ def check_page(browser, page_path: Path, dl_dir: Path) -> dict:
     errors: list[str] = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-    page.goto(f"http://127.0.0.1:{PORT}/site/{page_path.name}", wait_until="load", timeout=60000)
+    page.goto(f"http://127.0.0.1:{PORT}/{page_path.name}", wait_until="load", timeout=60000)
     bars = page.locator(".ct-bar").count()
     svgs = page.evaluate("() => Array.from(document.querySelectorAll('svg')).filter(s => !s.closest('#view3d') && s.getAttribute('viewBox')).length")
     zoom_ok = reset_ok = False

@@ -22,7 +22,7 @@ PORT = 8768
 
 
 def main(names: list[str]) -> None:
-    handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "public"))
     handler.log_message = lambda *a, **k: None
     socketserver.TCPServer.allow_reuse_address = True
     httpd = socketserver.TCPServer(("127.0.0.1", PORT), handler)
@@ -37,7 +37,7 @@ def main(names: list[str]) -> None:
                     page = browser.new_page(viewport=vp, device_scale_factor=1)
                     page.on("pageerror", lambda e, errs=errors: errs.append(str(e)))
                     page.on("console", lambda m, errs=errors: errs.append(m.text) if m.type == "error" else None)
-                    page.goto(f"http://127.0.0.1:{PORT}/site/{name}.html", wait_until="load", timeout=60000)
+                    page.goto(f"http://127.0.0.1:{PORT}/{name}.html", wait_until="load", timeout=60000)
                     page.wait_for_timeout(800)
                     out = ROOT / "docs" / "visual" / f"{name}_{tag}.png"
                     page.screenshot(path=str(out), full_page=True, animations="disabled", timeout=60000)

@@ -118,7 +118,7 @@
 
   /* ---------- rich tooltips for chart marks ---------- */
   var tip = document.createElement("div");
-  tip.style.cssText = "position:fixed;z-index:400;pointer-events:none;background:#0D1526;border:1px solid #2A3B5F;color:#E8EEF9;font:12px 'IBM Plex Mono',monospace;padding:8px 11px;border-radius:8px;max-width:320px;display:none;box-shadow:0 12px 30px rgba(0,0,0,.5)";
+  tip.style.cssText = "position:fixed;z-index:400;pointer-events:none;background:#FFFFFF;border:1px solid #C9D2E6;color:#0A1128;font:12px 'IBM Plex Mono',monospace;padding:8px 11px;border-radius:8px;max-width:320px;display:none;box-shadow:0 12px 30px rgba(0,0,0,.5)";
   document.body.appendChild(tip);
   document.querySelectorAll("svg").forEach(function (svg) {
     svg.querySelectorAll("circle,rect,path,line").forEach(function (el) {
@@ -141,7 +141,7 @@
     '<div class="playground"><h3 style="margin-top:0">Live playground — stretch a pair, watch it snap back (or break)</h3>' +
     '<p class="muted" style="margin-top:0">A simulated spread. Drag the sliders: mean-reversion speed decides whether the pair heals; a break day cuts the link for good. The dashed lines are your entry bands.</p>' +
     '<div class="pg-grid"><div><svg id="pgChart" viewBox="0 0 720 330" role="img" aria-label="Simulated pair spread chart"></svg>' +
-    '<div class="legend"><span><i style="background:#8AA2FF"></i>spread</span><span><i style="background:#FFB020"></i>entry bands</span><span><i style="background:#FF5C5C"></i>break day</span></div></div>' +
+    '<div class="legend"><span><i style="background:#4C6FFF"></i>spread</span><span><i style="background:#FFB020"></i>entry bands</span><span><i style="background:#FF4D4D"></i>break day</span></div></div>' +
     '<div>' +
     ctl("pgTheta", "Mean-reversion speed θ", 0.01, 0.30, 0.005, 0.08, "0.000") +
     ctl("pgEntry", "Entry band (±σ)", 0.5, 3.5, 0.1, 2.0, "0.0") +
@@ -196,19 +196,19 @@
     function Y(v) { return padT + (H - padT - padB) * (1 - (v + LIM) / (2 * LIM)); }
     var s = "";
     [2, 1, 0, -1, -2].forEach(function (g) {
-      s += '<line x1="' + padL + '" y1="' + Y(g) + '" x2="' + (W - padR) + '" y2="' + Y(g) + '" stroke="' + (g === 0 ? "#2A3B5F" : "#1E2B47") + '" stroke-width="1"/>' +
-        '<text x="' + (padL - 8) + '" y="' + (Y(g) + 4) + '" font-size="11" fill="#7C8AA8" text-anchor="end" font-family="IBM Plex Mono,monospace">' + (g > 0 ? "+" : "") + g + "σ</text>";
+      s += '<line x1="' + padL + '" y1="' + Y(g) + '" x2="' + (W - padR) + '" y2="' + Y(g) + '" stroke="' + (g === 0 ? "#C9D2E6" : "#E3E8F3") + '" stroke-width="1"/>' +
+        '<text x="' + (padL - 8) + '" y="' + (Y(g) + 4) + '" font-size="11" fill="#4A5573" text-anchor="end" font-family="IBM Plex Mono,monospace">' + (g > 0 ? "+" : "") + g + "σ</text>";
     });
     [0, 180, 360, 540, 719].forEach(function (d) {
-      s += '<text x="' + X(d) + '" y="' + (H - 8) + '" font-size="11" fill="#7C8AA8" text-anchor="' + (d === 719 ? 'end' : 'middle') + '" font-family="IBM Plex Mono,monospace">day ' + d + "</text>";
+      s += '<text x="' + X(d) + '" y="' + (H - 8) + '" font-size="11" fill="#4A5573" text-anchor="' + (d === 719 ? 'end' : 'middle') + '" font-family="IBM Plex Mono,monospace">day ' + d + "</text>";
     });
     s += '<line x1="' + padL + '" y1="' + Y(entry) + '" x2="' + (W - padR) + '" y2="' + Y(entry) + '" stroke="#FFB020" stroke-width="1.5" stroke-dasharray="6 5"/>';
     s += '<line x1="' + padL + '" y1="' + Y(-entry) + '" x2="' + (W - padR) + '" y2="' + Y(-entry) + '" stroke="#FFB020" stroke-width="1.5" stroke-dasharray="6 5"/>';
-    if (brk > 0) s += '<line x1="' + X(brk) + '" y1="' + padT + '" x2="' + X(brk) + '" y2="' + (H - padB) + '" stroke="#FF5C5C" stroke-width="2"/>' +
-      '<text x="' + (X(brk) + 6) + '" y="' + (padT + 14) + '" font-size="11" fill="#FF5C5C" font-family="IBM Plex Mono,monospace">break · day ' + brk + "</text>";
+    if (brk > 0) s += '<line x1="' + X(brk) + '" y1="' + padT + '" x2="' + X(brk) + '" y2="' + (H - padB) + '" stroke="#FF4D4D" stroke-width="2"/>' +
+      '<text x="' + (X(brk) + 6) + '" y="' + (padT + 14) + '" font-size="11" fill="#FF4D4D" font-family="IBM Plex Mono,monospace">break · day ' + brk + "</text>";
     var d = "M" + X(0) + "," + Y(pts[0]);
     for (var q = 1; q < N; q++) d += " L" + X(q).toFixed(1) + "," + Y(pts[q]).toFixed(1);
-    s += '<path d="' + d + '" fill="none" stroke="#8AA2FF" stroke-width="2"/>';
+    s += '<path d="' + d + '" fill="none" stroke="#4C6FFF" stroke-width="2"/>';
     s += '<circle cx="' + X(240) + '" cy="' + Y(pts[240]) + '" r="4" fill="#FFB020"><title>Shock lands here: +' + shock + 'σ raw, ' + pts[240].toFixed(1) + 'σ after scaling</title></circle>';
     $("pgChart").innerHTML = s;
     var half = theta > 0 ? Math.log(0.5) / Math.log(1 - theta) : Infinity;
@@ -217,8 +217,8 @@
     $("pgDays").textContent = beyond + "d";
     var end = pts[N - 1];
     var v = $("pgVerdict");
-    if (brk > 0 && Math.abs(end) > entry) { v.textContent = "BROKEN"; v.style.color = "#FF5C5C"; }
-    else if (Math.abs(end) <= 0.5) { v.textContent = "HEALED"; v.style.color = "#3ED598"; }
+    if (brk > 0 && Math.abs(end) > entry) { v.textContent = "BROKEN"; v.style.color = "#FF4D4D"; }
+    else if (Math.abs(end) <= 0.5) { v.textContent = "HEALED"; v.style.color = "#1F9D6B"; }
     else { v.textContent = "STRETCHED"; v.style.color = "#FFB020"; }
     [["pgTheta", theta.toFixed(3)], ["pgEntry", "±" + entry.toFixed(1) + "σ"], ["pgBreak", brk === 0 ? "never" : "day " + brk]].forEach(function (pair) {
       var inp = $(pair[0]); $(pair[0] + "Out").textContent = pair[1];
