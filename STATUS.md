@@ -169,3 +169,14 @@ Still not built, and not claimed: the other eight scenes; 3D views; the shareabl
 - Tests: tests/test_order_book_wasm.py (hand-worked sequence, expected values derived by hand; reset) under wasmtime; tests/test_order_book_city.py (embedded module equals the built file; SYNTHETIC label).
 - Page: site/order_book_city.html. Runs the WASM in the browser, orders generated from a seeded PRNG (70% rest, 20% cross, 10% cancel). Checked in headless Chromium: 200 orders, 69 fills, no JavaScript errors.
 - Not done: WASM is not timed in the browser; the latency numbers on the page come from the native benchmark (different build). Hot path still allocates. Order Book City is a synthetic demo, not a market feed.
+
+## Final-round items (this session)
+
+- **Hot path (FastBook): BUILT and measured.** engine/include/fast_book.hpp, engine/src/fast_book.cpp. Fixed 256-tick window (orders outside are rejected: a stated difference from the baseline), preallocated pool, open-addressing index, intrusive FIFO per level. Differential test vs the baseline: 20 x 2000 random steps plus rejection and overflow tests, ASan/UBSan clean; planted mutation (fills at taker price) caught. Benchmark on the same 1M-op workload: same fills (361,765) and resting end (475,477) as the baseline; five-run medians 5.79M ops/s, p50 114 ns, p99 408 ns; allocations in the timed loop: 0 in every run (counted with a replaced operator new). Results: results/engine_latency_fast.json. Test: tests/test_engine_latency.py.
+- **Verilog top-of-book: NOT built.** yowasp-yosys (WASM Yosys, pip) was killed during its own setup in this sandbox (about 2 GB RAM); no other simulator is installable without root. Not claimed.
+- **CI: UPDATED, not run on GitHub.** .github/workflows/ci.yml now has three jobs: python (ruff, pytest), engine (engine/run_tests.sh with sanitizers), wasm (WASM tests). Record and reveal workflows now commit as QUANT AGENT. A clean clone of the branch (committed files only, no data_cache) passes the full pytest suite with exit 0; two tests skip for lack of local data. The GitHub run itself has not been observed.
+- **Dockerfile: NOT built (no Docker here).** The equivalent steps were run in a clean clone: pip install -r requirements.txt, then the same streamlit command. HTTP 200 and health "ok". This is not a container build.
+- **Paper: BUILT.** docs/paper/JodiCheck_paper.pdf (4 pages, 3 figures), built by scripts/build_paper.py from saved results. Negative results and limits are stated. Rendered and checked page by page.
+- **3D scenes: NOT built.** No 3D renderer is in the workspace; the README and site pages are 2D. Not started.
+- **Tether full stages: NOT built, and not defined.** The brief lists "Tether (full)" without stage definitions in the workspace. This needs the stage list from you before any work.
+
