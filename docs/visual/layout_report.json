@@ -1,0 +1,12 @@
+{
+  "desktop": {
+    "scrollW": 1280,
+    "clientW": 1280,
+    "overlaps": []
+  },
+  "phone": {
+    "scrollW": 390,
+    "clientW": 390,
+    "overlaps": []
+  }
+}

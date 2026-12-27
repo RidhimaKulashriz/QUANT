@@ -46,7 +46,7 @@ def pair_svg(prices, truth_row, title: str, note: str) -> str:
     parts.append(f'<text x="{PAD}" y="{PAD-14}" font-size="14" fill="{INK}" font-family="IBM Plex Mono, monospace">'
                  f'<tspan fill="{COBALT}">stock A</tspan>  <tspan fill="{AMBER}">stock B</tspan>  rebased to 100</text>')
     parts.append("</svg>")
-    return "".join(parts) + f'<p class="note">{html.escape(note)}</p>'
+    return '<div class="chart">' + "".join(parts) + '</div>' + f'<p class="note">{html.escape(note)}</p>'
 
 
 def main(out_dir: Path | None = None) -> Path:
@@ -82,7 +82,8 @@ def main(out_dir: Path | None = None) -> Path:
   table {{ border-collapse:collapse; width:100%; font-family:"IBM Plex Mono", monospace; font-size:14px; }}
   th, td {{ text-align:left; padding:6px 8px; border-bottom:1px solid var(--ink); }}
   .verdict {{ border-left:6px solid var(--vermilion); padding:8px 16px; background:#fff; }}
-  svg {{ display:block; border:1px solid var(--ink); }}
+  .chart {{ overflow-x:auto; }}
+  svg {{ display:block; border:1px solid var(--ink); min-width:640px; width:100%; height:auto; }}
   footer {{ margin-top:64px; font-size:13px; }}
   @media (prefers-reduced-motion: reduce) {{ * {{ animation:none !important; transition:none !important; }} }}
 </style></head>
