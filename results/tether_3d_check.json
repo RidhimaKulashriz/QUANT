@@ -1,0 +1,9 @@
+{
+  "page": "site/tether_3d.html",
+  "label": "SYNTHETIC",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "three_ready": true,
+  "status_text": "3D view running. Drag to orbit; scroll to zoom. Height is the share of evaluations flagged.",
+  "console_errors": [],
+  "screenshot": "docs/visual/tether_3d_desktop.png"
+}
