@@ -68,7 +68,10 @@ class PCAMethod(PairStrategy):
         beta, *_ = np.linalg.lstsq(
             np.vstack([rx.values, np.ones_like(rx.values)]).T, ry.values, rcond=None,
         )
-        hedge = float(beta[0])
+        beta_returns = float(beta[0])       # a return beta: dimensionless
+        # Price-unit hedge for the position: h * x_last == beta * y_last (equal dollars
+        # scaled by beta), using only the last training close.
+        hedge = beta_returns * float(train_y.iloc[-1] / train_x.iloc[-1])
         # Test-window residuals use the training fit. The spread is the CUMULATED
         # residual (a price-like path), started from the end of training, because
         # z-scores of single-day residuals would not mean-revert.
@@ -83,5 +86,5 @@ class PCAMethod(PairStrategy):
             spread=spread,
             hedge=hedge,
             meta={"z_window": z_window},
-            fit_info={"hedge": hedge, "components": self.n_components},
+            fit_info={"hedge": hedge, "beta_returns": beta_returns, "components": self.n_components},
         )

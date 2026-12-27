@@ -61,6 +61,17 @@ A label that asked whether the pair still passed the test was dropped. It fired 
 - Tests: `tests/test_site.py` checks that the page builds, loads nothing external, carries the palette and labels, and states the verdict.
 - **Not checked:** a visual screenshot (no browser is set up here), so overlaps and mobile layout are unverified.
 
+## Branch fix/hedge-sizing: task log
+
+- **A1 Hedge sizing (Distance, PCA, Copula): PARTLY.**
+  - Bug: Distance used a ratio of averages of normalised prices (about 1 for any pair), so pairs with very different prices were not hedged in dollars. Copula hard-coded hedge = 1. PCA used a return beta as a price-unit hedge.
+  - Test: `tests/test_hedge_sizing.py` uses stocks at Rs 10 and Rs 5000. Before the fix, 6 tests failed (Distance x2, Distance control, Copula x2, PCA).
+  - Fix: hedge = last training close ratio y/x (Distance, Copula); hedge = beta_returns * y/x (PCA, beta exposed in fit_info).
+  - Proof: 6 hedge tests pass; full suite 119 passed; ruff clean.
+  - NOT DONE yet: study rerun with old vs new numbers side by side; README and chart corrections for this change.
+- Tasks A2 to D16: NOT DONE (not started in this turn).
+- Push: not pushed. The branch is local only. Pushing to main is not permitted by the rules of this request, and the token provided in chat was not used.
+
 ## TETHER: e-value alarm (SYNTHETIC; guarantee does not hold as implemented)
 
 - `src/jodicheck/tether/evalue.py`: AR(1) fit on past data; two-sided e-process on standardised one-step residuals; alarm at e >= 1/alpha.

@@ -153,7 +153,9 @@ class CopulaMethod(PairStrategy):
         h = np.clip(_h_function(self._best, self._params, u, v), 1e-6, 1 - 1e-6)
         resid = v - h
         spread = pd.Series(resid, index=test_x.index)
-        hedge = 1.0  # copula trades the rank gap, not a price hedge
+        # The copula signal is a rank gap (dimensionless), but the position is still two
+        # legs. Size them in equal dollars at the last training close (known at entry).
+        hedge = float(train_y.iloc[-1] / train_x.iloc[-1])
         return StrategyResult(
             name=self.name,
             spread=spread,
