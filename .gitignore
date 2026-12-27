@@ -26,3 +26,7 @@ secrets/
 .idea/
 .vscode/
 engine/build_bench/
+
+# Vercel build output (generated during deploy)
+public/
+.vercel/
