@@ -54,6 +54,12 @@ flowchart LR
   Y --> D[Pair desk API] --> W
 ```
 
+## How a trade works
+
+![Gap crossing entry and exit levels](docs/visual/anim/zscore.svg)
+
+![Fit on the past, test on the next block](docs/visual/anim/walkforward.svg)
+
 ## The maths
 
 The gap between two stocks, fitted on past data only in each training window:
@@ -79,29 +85,25 @@ $SR$ is the daily Sharpe, $T$ the number of days, $\gamma_3$ skew, $\gamma_4$ ku
 - **p99 latency:** 99 out of 100 operations finish within this time.
 </details>
 
-## Sharpe by method (REAL, development period)
+## Results in motion
 
-```mermaid
-xychart-beta
-  x-axis [Distance, "OU bands", PCA, "Engle-Granger", Copula, Kalman]
-  y-axis "Sharpe" -0.7 --> 0.6
-  bar [0.46, 0.08, -0.11, -0.26, -0.31, -0.57]
-```
+![Equity curves drawing over time](docs/visual/anim/equity.svg)
 
-## Fast book latency in nanoseconds (SYNTHETIC)
+![Sharpe by method](docs/visual/anim/sharpe.svg)
 
-```mermaid
-xychart-beta
-  x-axis [p50, p90, p99, "p99.9"]
-  y-axis "ns" 0 --> 700
-  bar [114, 225, 408, 603]
-```
+![Return by year](docs/visual/anim/heatmap.svg)
+
+![Latency percentiles](docs/visual/anim/latency.svg)
+
+To redraw these: `python scripts/build_readme_animations.py`
 
 ## Mistakes that changed the results
 
 - **Hedge sizing.** Fixing it cut the distance method's Sharpe from 0.85 to 0.46.
 - **Copula signal.** The first version ranked prices, not returns. After the fixes its Sharpe went from 0.29 to −0.31.
 - **Holdout.** It is **void**. None of its results are cited, and no out-of-sample claim is made.
+
+![Sharpe before and after the hedge fix](docs/visual/anim/hedge.svg)
 
 ## Six methods, same rules
 
@@ -131,6 +133,8 @@ xychart-beta
 ![Equity curves, development period](docs/charts/05_equity_dev.png)
 
 ## Order book
+
+![A buy order matching against asks](docs/visual/anim/matching.svg)
 
 Two C++ implementations in `engine/`:
 
