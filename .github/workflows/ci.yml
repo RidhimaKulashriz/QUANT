@@ -15,7 +15,9 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - name: Tests (no local price data; the suite must pass on a clean clone)
-        run: PYTHONPATH=src pytest -q
+        run: |
+          set -o pipefail
+          PYTHONPATH=src pytest -q -rf 2>&1 | tee pytest.log || { grep -E "^(FAILED|ERROR|E )" pytest.log | head -10 | sed 's/^/::error::/'; exit 1; }
 
   engine:
     runs-on: ubuntu-latest
@@ -32,5 +34,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
-      - name: The embedded WASM module matches the build, and the book runs under wasmtime
-        run: PYTHONPATH=src pytest -q tests/test_order_book_wasm.py tests/test_order_book_city.py
+      - name: Order book WASM tests under wasmtime
+        run: PYTHONPATH=src pytest -q tests/test_order_book_wasm.py
