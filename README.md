@@ -1,5 +1,8 @@
 # JodiCheck
 
+[![CI](https://github.com/RidhimaKulashriz/QUANT/actions/workflows/ci.yml/badge.svg)](https://github.com/RidhimaKulashriz/QUANT/actions/workflows/ci.yml)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C) ![Python](https://img.shields.io/badge/Python-3.12-3776AB) ![WebAssembly](https://img.shields.io/badge/WebAssembly-654FF0) ![Licence](https://img.shields.io/badge/licence-MIT-green)
+
 **Do stocks that move together keep moving together, and can you trade it after costs?**
 A pairs-trading research study on Indian listed companies, with a C++ order book and an interactive website that audits backtests.
 
@@ -16,6 +19,54 @@ One method, the **distance** method, beat random timing (p = 0.03). Its **deflat
 | Fast order book throughput | 5.8M operations a second (median of 5 runs) | SYNTHETIC |
 | Latency p50 / p99 / p99.9 | 114 / 408 / 603 ns, timer cost included | SYNTHETIC |
 | Fast book against reference book | 5,000 seeds × 2,000 steps, no mismatches | SYNTHETIC |
+
+## See it
+
+**C++ order book running in the browser** (simulated orders)
+
+![Order book liquidity heatmap](docs/screens/orderbook.png)
+
+| Project summary | Backtest auditor |
+|---|---|
+| ![Summary of results and latency](docs/screens/summary.png) | ![Backtest auditor checks](docs/screens/auditor.png) |
+
+<details><summary><b>Quant analytics screen</b></summary>
+
+![Rolling Sharpe, tail risk and correlations](docs/screens/analytics.png)
+
+The stock correlation map needs the live price feed, so it is empty in this capture.
+</details>
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  Y[Yahoo Finance prices] --> P[Python study<br/>6 methods + luck checks]
+  P --> R[(results/)]
+  R --> W[Website<br/>React]
+  C[C++ order books] --> T[Differential tests<br/>and benchmarks]
+  T --> R
+  C --> A[WebAssembly] --> W
+  Y --> D[Pair desk API] --> W
+```
+
+## Sharpe by method (REAL, development period)
+
+```mermaid
+xychart-beta
+  x-axis [Distance, "OU bands", PCA, "Engle-Granger", Copula, Kalman]
+  y-axis "Sharpe" -0.7 --> 0.6
+  bar [0.46, 0.08, -0.11, -0.26, -0.31, -0.57]
+```
+
+## Fast book latency in nanoseconds (SYNTHETIC)
+
+```mermaid
+xychart-beta
+  x-axis [p50, p90, p99, "p99.9"]
+  y-axis "ns" 0 --> 700
+  bar [114, 225, 408, 603]
+```
 
 ## Mistakes that changed the results
 
@@ -47,6 +98,8 @@ One method, the **distance** method, beat random timing (p = 0.03). Its **deflat
 - "Healthy" pairs stayed linked 9.8% of the time and "Broken" pairs 8.8% (p = 0.79). The labels do not predict survival.
 - The Bond Fragility Score did not clearly beat the base rate (SYNTHETIC).
 - The break alarm promises at most 5% false alarms only with known parameters. With estimated ones it is about 18% (SYNTHETIC).
+
+![Equity curves, development period](docs/charts/05_equity_dev.png)
 
 ## Order book
 
