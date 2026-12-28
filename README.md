@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/screens/banner.svg" alt="JodiCheck: do stocks that move together stay together?" width="100%"></p>
+
 # JodiCheck
 
 [![CI](https://github.com/RidhimaKulashriz/QUANT/actions/workflows/ci.yml/badge.svg)](https://github.com/RidhimaKulashriz/QUANT/actions/workflows/ci.yml)
@@ -7,6 +9,8 @@
 A pairs-trading research study on Indian listed companies, with a C++ order book and an interactive website that audits backtests.
 
 ![Two stocks drift apart and the gap closes](docs/visual/idea_animation.svg)
+
+<p align="center"><a href="#the-answer">Answer</a> · <a href="#see-it">Demo</a> · <a href="#how-it-fits-together">Architecture</a> · <a href="#the-maths">Maths</a> · <a href="#order-book">Order book</a> · <a href="#reproduce-the-study">Run it</a> · <a href="#limits">Limits</a></p>
 
 ## The answer
 
@@ -24,7 +28,7 @@ One method, the **distance** method, beat random timing (p = 0.03). Its **deflat
 
 **C++ order book running in the browser** (simulated orders)
 
-![Order book liquidity heatmap](docs/screens/orderbook.png)
+![Animated order book liquidity heatmap](docs/screens/orderbook.gif)
 
 | Project summary | Backtest auditor |
 |---|---|
@@ -49,6 +53,31 @@ flowchart LR
   C --> A[WebAssembly] --> W
   Y --> D[Pair desk API] --> W
 ```
+
+## The maths
+
+The gap between two stocks, fitted on past data only in each training window:
+
+```math
+z_t = \frac{\ln A_t - \alpha - \beta \ln B_t}{\sigma}
+```
+
+The deflated Sharpe ratio asks whether the result beats the best that luck would produce from $N$ tries:
+
+```math
+DSR = \Phi\left(\frac{(SR - SR_0)\sqrt{T-1}}{\sqrt{1 - \gamma_3 SR + \frac{\gamma_4 - 1}{4} SR^2}}\right)
+```
+
+$SR$ is the daily Sharpe, $T$ the number of days, $\gamma_3$ skew, $\gamma_4$ kurtosis and $SR_0$ the luck benchmark.
+
+<details><summary><b>The terms in plain words</b></summary>
+
+- **Pair trade:** buy one stock and sell a related one, betting the gap between them closes.
+- **Sharpe ratio:** return for each unit of risk.
+- **Deflated Sharpe:** a Sharpe score marked down for how many things were tried.
+- **Differential test:** run a fast program and a simple one on the same input and compare every step.
+- **p99 latency:** 99 out of 100 operations finish within this time.
+</details>
 
 ## Sharpe by method (REAL, development period)
 
@@ -151,6 +180,20 @@ PYTHONPATH=src pytest
 - **Estimated costs,** not a specific broker's rates.
 - **No real money** has been traded.
 - VEDL and TMPV are excluded; reasons are in `config.yaml`.
+
+## Project map
+
+```text
+src/jodicheck/   data, strategies, backtest, statistics
+engine/          C++ order books, tests, benchmarks, WebAssembly API
+hw/              Verilog sources and testbench
+web/             React website and backtest auditor
+api/             daily price endpoint
+tests/           Python tests
+results/         saved outputs of each run
+record_chain/    where the scheduled job seals daily records
+docs/            paper, charts and screenshots
+```
 
 ## Read more
 
