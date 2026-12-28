@@ -1,0 +1,1 @@
+{"label":"SYNTHETIC","differential_seeds":5000,"steps_per_seed":2000,"sanitizer_seeds":500,"mismatches":0,"timer_overhead_ns":{"p50":26,"p99":27},"timer_note":"measured on a different machine from engine_latency_fast.json, so do not subtract it from those figures","compiler":"g++ 13.3.0"}

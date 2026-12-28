@@ -1,5 +1,6 @@
 // Differential test: FastBook must match the baseline Book step by step.
 // Label: SYNTHETIC random workload, fixed seeds.
+#include <string>
 #include "book.hpp"
 #include "fast_book.hpp"
 
@@ -91,10 +92,11 @@ static void test_fill_buffer_overflow_counts_all() {
     CHECK(out[0].qty == 1 && out[2].qty == 1);
 }
 
-int main() {
+int main(int argc, char** argv) {
+    const std::uint64_t seeds = argc > 1 ? std::stoull(argv[1]) : 20;
     test_rejections();
     test_fill_buffer_overflow_counts_all();
-    for (std::uint64_t seed = 1; seed <= 20; ++seed) run_seed(seed, 2000);
-    std::printf("fast book: rejections, overflow count, and 20 x 2000-step differential runs passed\n");
+    for (std::uint64_t seed = 1; seed <= seeds; ++seed) run_seed(seed, 2000);
+    std::printf("fast book: rejections, overflow count, and %llu x 2000-step differential runs passed\n", static_cast<unsigned long long>(seeds));
     return 0;
 }
