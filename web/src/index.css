@@ -25,6 +25,6 @@ details{border-top:1px solid #000;padding:12px 0}summary{cursor:pointer;font-wei
 .tape canvas{width:100%;height:clamp(260px,45vw,520px);border:2px solid #000;border-radius:16px}.tabs span{align-self:center}header h1{margin-top:4vh}
 .index,.two,.stats{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}.stats{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}.two>*{min-width:0}
 .surface{width:100%}.surface polygon:hover{stroke-width:3}.matrix{display:grid;gap:1px;min-width:640px;font-size:11px;line-height:16px}.matrix i{min-height:16px}.matrix i:hover{outline:2px solid #000}
-.short>section:not(#summary,#fool,#money,#quant,#book){display:none}.qq{width:100%;max-width:460px;background:#f7f7f7}.qq circle{fill:#0070f3}
+.short>section:not(#summary,#check,#fool,#money,#quant,#book){display:none}.qq{width:100%;max-width:460px;background:#f7f7f7}.qq circle{fill:#0070f3}
 .city{width:100%;background:#000;border-radius:16px;touch-action:pan-y;cursor:grab}.city text{fill:#aaa;font-size:18px}.city g{cursor:pointer}.math{background:#f7f7f7;font-size:.95rem;white-space:pre-wrap}
 .six{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}.six>div{border:2px solid #000;border-radius:16px;padding:10px;cursor:pointer}.six figure svg{height:160px}.six figcaption{display:none}.six .right{border-color:#0f9d7a;background:#e6f8f3}.six .wrong{border-color:#d9363e;background:#fdecec}.six .dim{opacity:.4}
