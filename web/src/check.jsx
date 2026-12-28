@@ -1,33 +1,37 @@
 import { useState, useMemo } from 'react'
-import { Lines } from './charts'
-import { normal } from './more'
+import { Lines, Bars, nice } from './charts'
+import { parse, sharpe, deflated, pbo, walkForward, bootstrap } from './audit'
 
-const mean = a => a.reduce((s, v) => s + v, 0) / a.length
-// standard normal CDF (Abramowitz and Stegun 26.2.17)
-const cdf = x => { const t = 1 / (1 + .2316419 * Math.abs(x)), p = 1 - .3989423 * Math.exp(-x * x / 2) * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? p : 1 - p }
-
-export function audit(r, trials) {
-  const n = r.length, m = mean(r), sd = Math.sqrt(mean(r.map(v => (v - m) ** 2)))
-  if (n < 60 || !sd) return null
-  const sr = m / sd, skew = mean(r.map(v => ((v - m) / sd) ** 3)), kurt = mean(r.map(v => ((v - m) / sd) ** 4))
-  // best Sharpe expected from luck alone, taking the variance across trials as 1/(n-1)
-  const bar = trials > 1 ? (.4228 * normal(1 - 1 / trials) + .5772 * normal(1 - 1 / (trials * Math.E))) / Math.sqrt(n - 1) : 0
-  const dsr = cdf((sr - bar) * Math.sqrt(n - 1) / Math.sqrt(Math.max(1e-9, 1 - skew * sr + (kurt - 1) / 4 * sr * sr)))
-  const boot = Array.from({ length: 500 }, () => { let s = 0; for (let i = 0; i < n;) { const a = Math.floor(Math.random() * (n - 21)); for (let j = 0; j < 21 && i < n; j++, i++) s += r[a + j] } return s / n / sd * Math.sqrt(252) }).sort((a, b) => a - b)
-  let v = 1
-  return { n, sharpe: sr * Math.sqrt(252), dsr, lo: boot[12], hi: boot[487], skew, kurt, curve: r.map(x => (v *= 1 + x)) }
-}
-
+const COSTS = [0, 2, 5, 10, 20]
 export default function Check({ sample }) {
-  const [text, set] = useState(''), [trials, setT] = useState(10)
-  const own = text.split(/\r?\n/).map(l => l.split(/[,;\t]/).at(-1).trim()).filter(v => v !== '' && Number.isFinite(+v)).map(Number)
-  const bad = text && (own.length < 60 || own.some(v => Math.abs(v) > 1))
-  const r = useMemo(() => bad ? null : audit(text ? own : sample, trials), [text, trials])
+  const example = useMemo(() => ({ names: Object.keys(sample), cols: Object.values(sample) }), [])
+  const [data, setData] = useState(null), [col, setCol] = useState(0), [extra, setExtra] = useState(15), [error, setError] = useState('')
+  const d = data || example, r = d.cols[col] || d.cols[0], trials = Math.max(extra, d.cols.length)
+  const load = async file => { const p = parse(await file.text()); setError(p.error || ''); if (!p.error) { setData(p); setCol(0); setExtra(p.cols.length) } }
+  const out = useMemo(() => {
+    const ci = bootstrap(r), ds = deflated(r, trials, d.cols.length > 1 ? d.cols.map(sharpe) : null)
+    return { ...ds, ci, year: sharpe(r) * Math.sqrt(252), over: d.cols.length > 1 ? pbo(d.cols) : null, walk: walkForward(d.cols.length > 1 ? d.cols : [r]), costs: COSTS.map(c => [`${c} bps`, sharpe(r.map(v => v ? v - c / 1e4 : 0)) * Math.sqrt(252)]) }
+  }, [data, col, trials])
+  const checks = [
+    ['Deflated Sharpe', out.dsr.toFixed(2), out.dsr >= .95, `Chance the result beats the best you would expect from ${trials} lucky tries. The bar is 0.95.`],
+    ['Bootstrap range', `${out.ci[0].toFixed(2)} to ${out.ci[1].toFixed(2)}`, out.ci[0] > 0, 'Yearly Sharpe across reshuffled histories. A range that includes zero means luck is still possible.'],
+    ...(out.over === null ? [] : [['Overfitting probability', out.over.toFixed(2), out.over < .5, 'How often the best version on one half ranks in the bottom half on the other. Lower is better.']]),
+    ['Unseen blocks', `${out.walk.filter(w => w.sharpe > 0).length} of ${out.walk.length} positive`, out.walk.filter(w => w.sharpe > 0).length > out.walk.length / 2, d.cols.length > 1 ? 'The best version so far, scored on the next block it had not seen.' : 'Sharpe in later time blocks. With one version this checks stability only.'],
+    ['Cost stress, 10 bps', out.costs[3][1].toFixed(2), out.costs[3][1] > 0, 'Yearly Sharpe after taking 10 basis points off every day with a return.']]
+  const passed = checks.filter(c => c[2]).length
+  const download = () => {
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    const html = `<!doctype html><meta charset="utf-8"><title>Backtest audit</title><body style="font:16px/1.5 system-ui;max-width:700px;margin:40px auto"><h1>Backtest audit: ${esc(d.names[col])}</h1><p>${r.length} days, ${trials} versions tried. ${passed} of ${checks.length} checks passed.</p>${checks.map(c => `<h3>${c[2] ? 'Pass' : 'Fail'}: ${c[0]} ${c[1]}</h3><p>${c[3]}</p>`).join('')}<p>This audits past returns only. It is not investment advice and does not predict profit.</p>`
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = 'backtest-audit.html'; a.click(); URL.revokeObjectURL(a.href)
+  }
   return <section id="check"><h2>Is your strategy skill or luck?</h2>
-    <p>Upload daily returns as decimals (0.01 means 1%), one per row. The file stays in your browser. Until you upload, this shows the distance strategy.</p>
-    <div className="tabs"><input type="file" accept=".csv,.txt" onChange={async e => e.target.files[0] && set(await e.target.files[0].text())} />{text && <button onClick={() => set('')}>Back to the example</button>}</div>
-    <label>How many versions did you try? {trials}<input type="range" min="1" max="500" value={trials} onChange={e => setT(+e.target.value)} /></label>
-    {r ? <><div className="stats"><div><b>{r.sharpe.toFixed(2)}</b>yearly Sharpe</div><div><b>{r.lo.toFixed(2)} to {r.hi.toFixed(2)}</b>95% bootstrap range</div><div><b>{r.dsr.toFixed(2)}</b>deflated Sharpe score</div><div><b>{r.skew.toFixed(1)} / {r.kurt.toFixed(1)}</b>skew / kurtosis</div></div>
-      <p className={r.dsr >= .95 ? 'note' : 'warn'}><b>{r.dsr >= .95 ? 'Passes the 0.95 bar.' : 'Not proven: it does not clear the 0.95 bar.'}</b> {r.n} days checked. This approximates the deflated Sharpe ratio, so it can differ from the study's figure, and passing does not promise future profit.</p>
-      <Lines series={[{ n: 'growth', c: '#000', d: r.curve }]} guides={[1]} /></> : <p>The file needs at least 60 rows of decimal returns that are not all the same.</p>}</section>
+    <p>Upload a CSV of daily returns as decimals. Add one column for each version you tried to also measure overfitting. Your file stays in your browser. {data ? '' : 'Showing the six methods from this study.'}</p>
+    <div className="tabs"><input type="file" accept=".csv,.txt" onChange={e => e.target.files[0] && load(e.target.files[0])} />{data && <button onClick={() => { setData(null); setCol(0); setExtra(15); setError('') }}>Back to the example</button>}<button onClick={download}>Download report</button></div>
+    {error && <p className="warn">{error}</p>}
+    <div className="tabs">{d.names.map((n, i) => <button key={i} aria-pressed={i === col} onClick={() => setCol(i)}>{nice(n)}</button>)}</div>
+    <label>Total versions you tried, including dropped ones: {trials}<input type="range" min={d.cols.length} max="500" value={trials} onChange={e => setExtra(+e.target.value)} /></label>
+    <p className={passed === checks.length ? 'note' : 'warn'}><b>{passed} of {checks.length} checks passed.</b> Yearly Sharpe {out.year.toFixed(2)} over {r.length} days.{passed < checks.length && ' Do not treat this as a proven edge.'}</p>
+    <div className="stats">{checks.map(c => <div key={c[0]}><b style={{ color: c[2] ? '#0f9d7a' : '#d9363e' }}>{c[1]}</b>{c[0]}<p className="note">{c[3]}</p></div>)}</div>
+    <div className="two"><div><h3>Sharpe in unseen blocks</h3><Bars items={out.walk.map((w, i) => [`block ${i + 2}`, w.sharpe])} /></div><div><h3>Sharpe as costs rise</h3><Bars items={out.costs} /></div></div>
+    <h3>Growth of 1 unit</h3><Lines series={[{ n: 'growth', c: '#000', d: r.reduce((a, v) => [...a, (a.at(-1) ?? 1) * (1 + v)], []) }]} guides={[1]} /></section>
 }

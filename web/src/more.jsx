@@ -1,11 +1,9 @@
 import { useState, useMemo } from 'react'
 import { Lines, Bars, Heat, nice } from './charts'
+import { normal } from './audit'
 
 const months = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length
-// inverse of the normal CDF (Abramowitz and Stegun 26.2.23)
-export const normal = p => { const t = Math.sqrt(-2 * Math.log(Math.min(p, 1 - p))), x = t - (2.515517 + .802853 * t + .010328 * t * t) / (1 + 1.432788 * t + .189269 * t * t + .001308 * t ** 3); return p < .5 ? -x : x }
-
 export default function More({ rets, dates, spectrum }) {
   const names = Object.keys(rets), [m, set] = useState('distance'), r = rets[m]
   const years = [...new Set(dates.map(d => d.slice(0, 4)))]
