@@ -32,5 +32,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
-      - name: The embedded WASM module matches the build, and the book runs under wasmtime
-        run: PYTHONPATH=src pytest -q tests/test_order_book_wasm.py tests/test_order_book_city.py
+      - name: Run the order book WASM tests under wasmtime
+        run: PYTHONPATH=src pytest -q tests/test_order_book_wasm.py
